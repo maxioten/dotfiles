@@ -1,5 +1,7 @@
+colord-kde
 github-desktop-bin
 hyprshade
+lib32-sdl2-compat
 logmein-hamachi
 minecraft-launcher
 mpvpaper
@@ -9,4 +11,3 @@ visual-studio-code-bin
 wlogout
 xone-dkms
 yay-bin
-yay-bin-debug

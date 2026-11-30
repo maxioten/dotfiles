@@ -43,6 +43,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sleep 1 && hyprctl hyprpaper preload /home/maxioten/Downloads/anime2.jpg")
     hl.exec_cmd("sleep 1.2 && hyprctl hyprpaper wallpaper eDP-1,/home/maxioten/Downloads/anime2.jpg")
     hl.exec_cmd("swayosd-server")
+    hl.exec_cmd("~/.config/hypr/scripts/fix_audio.sh")
 end)
 
 ----------------------
@@ -133,7 +134,7 @@ hl.bind("SUPER + P", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"))
 
 -- Música (mpc)
 hl.bind("SUPER + M",     hl.dsp.exec_cmd("mpc clear && mpc add / && mpc play"))
-hl.bind("SUPER + O",     hl.dsp.exec_cmd("mpc play"))
+hl.bind("SUPER + O",     hl.dsp.exec_cmd("mpc playlist | grep -q . || mpc add /; mpc play"))
 hl.bind("SUPER + X",     hl.dsp.exec_cmd("mpc stop"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("mpc toggle"))
 hl.bind("SUPER + RIGHT", hl.dsp.exec_cmd("mpc next"))

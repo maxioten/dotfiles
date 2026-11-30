@@ -76,7 +76,6 @@ isoimagewriter
 itinerary
 iwd
 jdk21-openjdk
-jre-openjdk
 juk
 k3b
 kaddressbook
@@ -297,7 +296,6 @@ xdg-user-dirs
 xone-dkms
 yakuake
 yay-bin
-yay-bin-debug
 zanshin
 zerotier-one
 zram-generator

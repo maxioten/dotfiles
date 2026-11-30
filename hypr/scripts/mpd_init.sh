@@ -40,3 +40,9 @@ for _ in $(seq 1 20); do
 done
 
 mpc update >/dev/null 2>&1 || true
+
+# Si la cola está vacía, cargar toda la biblioteca para que SUPER+O
+# tenga algo para reproducir.
+if ! mpc playlist 2>/dev/null | grep -q .; then
+    mpc add / >/dev/null 2>&1 || true
+fi
