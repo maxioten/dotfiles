@@ -11,7 +11,7 @@ SUPER + B → Helium
 SUPER + Y → Youtube
 SUPER + U → Eva Undelar
 SUPER + S → WhatsApp
-SUPER + H → Mangayomi
+SUPER + H → Seanime
 
 󰍹  VENTANAS
 SUPER + Q → Cerrar ventana

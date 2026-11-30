@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Seanime
+Comment=Anime and Manga
+Exec=/home/maxioten/Applications/Seanime/Seanime.AppImage --gtk-version=3
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Helium
+Comment=Helium Browser
+Exec=/home/maxioten/Applications/Helium.AppImage %U
+Icon=helium
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;
+StartupNotify=true
+MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;

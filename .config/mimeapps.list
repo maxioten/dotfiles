@@ -1,0 +1,30 @@
+[Added Associations]
+application/vnd.microsoft.portable-executable=ru.linux_gaming.PortProton.desktop;wine.desktop;
+application/x-bat=ru.linux_gaming.PortProton.desktop;wine.desktop;org.kde.kate.desktop;org.kde.kwrite.desktop;org.kde.calligrawords_ascii.desktop;org.kde.ghostwriter.desktop;okularApplication_txt.desktop;
+application/x-ips-patch=org.kde.kate.desktop;
+application/x-msdownload=ru.linux_gaming.PortProton.desktop;wine.desktop;
+application/zip=org.kde.ark.desktop;
+audio/x-mod=org.kde.kate.desktop;
+image/x-dds=gimp.desktop;
+text/plain=org.kde.kate.desktop;org.kde.kwrite.desktop;
+video/mp4=mpv.desktop;org.shotcut.Shotcut.desktop;org.kde.dragonplayer.desktop;org.kde.koko.desktop;
+
+[Default Applications]
+application/vnd.microsoft.portable-executable=ru.linux_gaming.PortProton.desktop;
+application/x-bat=ru.linux_gaming.PortProton.desktop;
+application/x-ips-patch=org.kde.kate.desktop;
+application/x-msdownload=ru.linux_gaming.PortProton.desktop;
+application/zip=org.kde.ark.desktop;
+audio/x-mod=org.kde.kate.desktop;
+image/x-dds=gimp.desktop;
+inode/directory=org.kde.dolphin.desktop
+text/html=helium.desktop
+text/plain=org.kde.kate.desktop;
+video/mp4=mpv.desktop;
+x-scheme-handler/about=helium.desktop
+x-scheme-handler/http=helium.desktop
+x-scheme-handler/https=helium.desktop
+x-scheme-handler/unknown=helium.desktop
+
+[Removed Associations]
+application/zip=org.prismlauncher.PrismLauncher.desktop;

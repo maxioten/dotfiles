@@ -1,0 +1,12 @@
+github-desktop-bin
+hyprshade
+logmein-hamachi
+minecraft-launcher
+mpvpaper
+opencode-beta
+ventoy-bin
+visual-studio-code-bin
+wlogout
+xone-dkms
+yay-bin
+yay-bin-debug

@@ -1,0 +1,6 @@
+com.parsecgaming.parsec
+io.github.mimbrero.WhatsAppDesktop
+org.openshot.OpenShot
+org.prismlauncher.PrismLauncher
+org.vinegarhq.Sober
+ru.linux_gaming.PortProton

@@ -1,66 +1,67 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Restaura la configuración de Hyprland en una máquina nueva.
+set -euo pipefail
 
-echo "🚀 Instalando dotfiles..."
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_DIRS=(hypr waybar wofi wlogout kitty fastfetch btop mpd)
 
-# Crear carpetas necesarias
-mkdir -p ~/.config
+echo "🚀 Instalando dotfiles de Hyprland..."
+
+mkdir -p "$HOME/.config" "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/Downloads" "$HOME/Music"
 
 echo "📂 Copiando configs..."
+for cfg in "${CONFIG_DIRS[@]}"; do
+    cp -a "$ROOT/$cfg/." "$HOME/.config/$cfg/"
+done
+for file in mimeapps.list gtkrc gtkrc-2.0 user-dirs.dirs; do
+    cp -a "$ROOT/.config/$file" "$HOME/.config/$file"
+done
+cp -a "$ROOT/.bashrc" "$HOME/.bashrc"
+cp -a "$ROOT/.local/bin/bateria.sh" "$HOME/.local/bin/bateria.sh"
+for desktop in seanime.desktop helium.desktop; do
+    cp -a "$ROOT/.local/share/applications/$desktop" "$HOME/.local/share/applications/$desktop"
+done
+cp -a "$ROOT/assets/anime2.jpg" "$HOME/Downloads/anime2.jpg"
 
-cp -r ~/dotfiles/hypr ~/.config/
-cp -r ~/dotfiles/hyprlock ~/.config/
-cp -r ~/dotfiles/hypridle ~/.config/
-cp -r ~/dotfiles/kitty ~/.config/
-cp -r ~/dotfiles/waybar ~/.config/
-cp -r ~/dotfiles/wofi ~/.config/
-cp -r ~/dotfiles/wlogout ~/.config/
-cp -r ~/dotfiles/fastfetch ~/.config/
+# Ajustar rutas absolutas al usuario actual.
+grep -rIl '/home/maxioten' "$HOME/.config/hypr" "$HOME/.config/waybar" \
+    "$HOME/.config/mpd" "$HOME/.local/share/applications" 2>/dev/null | \
+    xargs -r sed -i "s|/home/maxioten|$HOME|g"
 
-cp ~/dotfiles/.bashrc ~/
+chmod +x "$HOME/.config/hypr/"*.sh \
+         "$HOME/.config/hypr/scripts/"*.sh \
+         "$HOME/.config/waybar/"*.sh \
+         "$HOME/.config/waybar/scripts/"*.sh \
+         "$HOME/.local/bin/bateria.sh" 2>/dev/null || true
 
-echo "✅ Configs instaladas"
-
-# -------------------------
-# Instalar paquetes
-# -------------------------
-
-echo "📦 Instalando paquetes..."
-
+echo "📦 Instalando paquetes base..."
 sudo pacman -S --needed \
-    hyprland \
-    hyprlock \
-    hypridle \
-    hyprpaper \
-    kitty \
-    waybar \
-    wofi \
-    wlogout \
-    fastfetch \
-    mpd \
-    mpc \
-    ncmpcpp \
-    blueman \
-    nano \
-    archlinux-xdg-menu \
-    pipewire \
-    wireplumber \
-    xdg-desktop-portal-hyprland
+    hyprland hyprlock hypridle hyprpaper hyprshade \
+    kitty waybar wofi wlogout fastfetch btop \
+    dunst mako swayosd grim slurp wl-clipboard \
+    mpd mpc ncmpcpp pipewire wireplumber pipewire-pulse \
+    xdg-desktop-portal-hyprland qpwgraph \
+    dolphin discord flatpak ttf-jetbrains-mono-nerd python-mutagen
 
-# -------------------------
-# Fuentes
-# -------------------------
+if command -v yay &>/dev/null; then
+    echo "📦 Instalando paquetes AUR..."
+    yay -S --needed pamixer
+else
+    echo "⚠️  yay no está instalado; instalamos pamixer desde AUR manualmente"
+fi
 
-echo "🎨 Instalando fuentes..."
+echo "🎨 Fuentes y Bluetooth..."
+sudo systemctl enable --now bluetooth || true
 
-sudo pacman -S --needed \
-    ttf-jetbrains-mono-nerd
+if [[ "${1:-}" == "--all" ]]; then
+    echo "📦 Restaurando TODOS los paquetes desde pkglist*.txt..."
+    sudo pacman -S --needed - < "$ROOT/pkglist.txt"
+    if command -v yay &>/dev/null; then
+        yay -S --needed - < "$ROOT/pkglist-aur.txt"
+    fi
+    while read -r app; do
+        [[ -n "$app" ]] && flatpak install -y flathub "$app"
+    done < "$ROOT/flatpak-list.txt"
+fi
 
-# -------------------------
-# Bluetooth
-# -------------------------
-
-sudo systemctl enable bluetooth
-sudo systemctl start bluetooth
-
-echo "🔥 Listo."
-echo "👉 Reiniciá la PC y ejecutá Hyprland."
+echo "✅ Listo. Cerrá sesión y entrá en Hyprland."
