@@ -6,7 +6,7 @@ Configuración completa del entorno Hyprland: window manager, barra, launcher, l
 
 | Ruta | Qué es |
 |------|--------|
-| `hypr/` | `hyprland.conf`, `hyprpaper.conf`, `hyprlock*.conf`, `hypridle.conf`, scripts (keybinds, media, lock, `mpd_init.sh`, etc.) |
+| `hypr/` | `hyprland.lua` (Hyprland 0.57+), `hyprpaper.conf`, `hyprlock*.conf`, `hypridle.conf`, scripts (keybinds, media, lock, `mpd_init.sh`, etc.) |
 | `waybar/` | `config`, `style.css`, scripts (mpd, taskbar) |
 | `wofi/` | `config`, `style.css` (launcher y menú de keybinds) |
 | `wlogout/` | `layout`, `style.css` |
