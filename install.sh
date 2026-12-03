@@ -23,8 +23,12 @@ for desktop in seanime.desktop helium.desktop; do
 done
 cp -a "$ROOT/assets/anime2.jpg" "$HOME/Downloads/anime2.jpg"
 
-# Fondos por tema (se pueden reemplazar después por imágenes propias).
+# Fondos por tema versionados en el repo (sin pisar los existentes).
 mkdir -p "$HOME/temas"
+if [[ -d "$ROOT/temas" ]]; then
+    cp -an "$ROOT/temas/." "$HOME/temas/" 2>/dev/null || true
+fi
+# Fallback mínimo si el repo no trae fondos.
 for n in 1 2; do
     if ! ls "$HOME/temas/tema $n".* >/dev/null 2>&1 && [[ ! -f "$HOME/temas/tema $n" ]]; then
         cp "$ROOT/assets/anime2.jpg" "$HOME/temas/tema $n.jpg"

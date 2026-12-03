@@ -33,6 +33,11 @@ done
 
 [[ -f "$HOME/Downloads/anime2.jpg" ]] && cp -a "$HOME/Downloads/anime2.jpg" "$ROOT/assets/anime2.jpg"
 
+if [[ -d "$HOME/temas" ]]; then
+    mkdir -p "$ROOT/temas"
+    cp -a "$HOME/temas/." "$ROOT/temas/"
+fi
+
 echo "📦 Guardando listas de paquetes..."
 pacman -Qqe > "$ROOT/pkglist.txt"
 pacman -Qqem > "$ROOT/pkglist-aur.txt"

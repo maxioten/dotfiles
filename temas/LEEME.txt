@@ -1,0 +1,21 @@
+Fondos de pantalla por tema
+===========================
+
+Guardá acá las imágenes de fondo con estos nombres:
+
+  tema 1.jpg   ->  fondo del Tema 1 (Alt + 1)
+  tema 2.jpg   ->  fondo del Tema 2 (Alt + 2)
+  tema 3.jpg   ->  fondo del Tema 3 (Alt + 3)
+  tema 4.jpg   ->  fondo del Tema 4 (Alt + 4)
+  tema 5.png   ->  fondo del Tema 5 (Alt + 5)
+  tema 6.jpg   ->  fondo del Tema 6 (Alt + 6) [Madoka y Homura]
+  tema 7.jpg   ->  fondo del Tema 7 (Alt + 7) [Windows 7 / Nanami Madobe]
+  tema 8.jpg   ->  fondo del Tema 8 (Alt + 8) [Black Souls / Alice]
+  tema 9.jpg   ->  fondo del Tema 9 (Alt + 9) [Re:Zero / Subaru y Rem]
+
+Podés usar .jpg, .png, .webp, .jpeg, etc. El nombre base tiene que ser
+"tema 1", "tema 2", "tema 3", "tema 4" o "tema 5". Si hay más de una
+imagen con el mismo nombre base, se usa la más reciente.
+
+Después de cambiar o agregar una imagen, tocá Alt + 1 ... Alt + 9 para
+aplicar el tema y su fondo.

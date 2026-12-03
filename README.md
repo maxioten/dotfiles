@@ -19,6 +19,7 @@ Configuración completa del entorno Hyprland: window manager, barra, launcher, l
 | `.config/` | `mimeapps.list`, `gtkrc`, `gtkrc-2.0`, `user-dirs.dirs` |
 | `.local/bin/bateria.sh` | Aviso de batería baja (usado por `exec-once`) |
 | `.local/share/applications/` | `.desktop` de Seanime y Helium |
+| `temas/` | Fondos de los 9 temas (`tema 1.*` … `tema 9.*`) y `LEEME.txt` |
 | `assets/anime2.jpg` | Wallpaper usado por hyprpaper |
 | `pkglist.txt` / `pkglist-aur.txt` / `flatpak-list.txt` | Paquetes instalados (pacman, AUR y Flatpak) |
 
@@ -75,17 +76,18 @@ En esta máquina quedó una copia de prueba en `~/.local` con el wrapper `~/.loc
 
 ## Fondos por tema
 
-Las imágenes de fondo van en `~/temas/`:
+Las imágenes de fondo van en `~/temas/` y se versionan en `temas/` del repo.
+`install.sh` las copia sin sobrescribir las que ya existan:
 
 - `tema 1.*` → fondo del Tema 1.
 - `tema 2.*` → fondo del Tema 2.
-- `tema 3.*` → fondo del Tema 3 (la imagen no se versiona en dotfiles).
-- `tema 4.*` → fondo del Tema 4 (Berserk; la imagen no se versiona en dotfiles).
-- `tema 5.*` → fondo del Tema 5 (Sertraline; la imagen no se versiona en dotfiles).
-- `tema 6.*` → fondo del Tema 6 (Madoka y Homura; la imagen no se versiona en dotfiles).
-- `tema 7.*` → fondo del Tema 7 (Windows 7 / Nanami Madobe; la imagen no se versiona en dotfiles).
-- `tema 8.*` → fondo del Tema 8 (Black Souls / Alice; la imagen no se versiona en dotfiles).
-- `tema 9.*` → fondo del Tema 9 (Re:Zero / Subaru y Rem; la imagen no se versiona en dotfiles).
+- `tema 3.*` → fondo del Tema 3.
+- `tema 4.*` → fondo del Tema 4 (Berserk).
+- `tema 5.*` → fondo del Tema 5 (Sertraline).
+- `tema 6.*` → fondo del Tema 6 (Madoka y Homura).
+- `tema 7.*` → fondo del Tema 7 (Windows 7 / Nanami Madobe).
+- `tema 8.*` → fondo del Tema 8 (Black Souls / Alice).
+- `tema 9.*` → fondo del Tema 9 (Re:Zero / Subaru y Rem).
 
 Se aceptan `.jpg`, `.jpeg`, `.png`, `.webp`, etc. Si hay varias imágenes con el
 mismo nombre base, se usa la más reciente. Si falta la imagen de un tema, se
