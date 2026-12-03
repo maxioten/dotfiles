@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mkdir -p "$ROOT/.config" "$ROOT/assets"
 
-CONFIG_DIRS=(hypr waybar wofi wlogout kitty fastfetch btop mpd)
+CONFIG_DIRS=(hypr waybar quickshell quickshell-aero wofi wlogout kitty fastfetch btop mpd)
 CONFIG_FILES=(mimeapps.list gtkrc gtkrc-2.0 user-dirs.dirs)
 
 echo "📂 Copiando configs..."

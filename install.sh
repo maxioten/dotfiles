@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_DIRS=(hypr waybar wofi wlogout kitty fastfetch btop mpd)
+CONFIG_DIRS=(hypr waybar quickshell quickshell-aero wofi wlogout kitty fastfetch btop mpd)
 
 echo "🚀 Instalando dotfiles de Hyprland..."
 
@@ -23,9 +23,17 @@ for desktop in seanime.desktop helium.desktop; do
 done
 cp -a "$ROOT/assets/anime2.jpg" "$HOME/Downloads/anime2.jpg"
 
+# Fondos por tema (se pueden reemplazar después por imágenes propias).
+mkdir -p "$HOME/temas"
+for n in 1 2; do
+    if ! ls "$HOME/temas/tema $n".* >/dev/null 2>&1 && [[ ! -f "$HOME/temas/tema $n" ]]; then
+        cp "$ROOT/assets/anime2.jpg" "$HOME/temas/tema $n.jpg"
+    fi
+done
+
 # Ajustar rutas absolutas al usuario actual.
 grep -rIl '/home/maxioten' "$HOME/.config/hypr" "$HOME/.config/waybar" \
-    "$HOME/.config/mpd" "$HOME/.local/share/applications" 2>/dev/null | \
+    "$HOME/.config/quickshell-aero" "$HOME/.config/mpd" "$HOME/.local/share/applications" 2>/dev/null | \
     xargs -r sed -i "s|/home/maxioten|$HOME|g"
 
 chmod +x "$HOME/.config/hypr/"*.sh \
@@ -36,12 +44,12 @@ chmod +x "$HOME/.config/hypr/"*.sh \
 
 echo "📦 Instalando paquetes base..."
 sudo pacman -S --needed \
-    hyprland hyprlock hypridle hyprpaper hyprshade \
+    hyprland hyprlock hypridle hyprpaper awww quickshell hyprshade \
     kitty waybar wofi wlogout fastfetch btop \
     dunst mako swayosd grim slurp wl-clipboard \
     mpd mpc ncmpcpp pipewire wireplumber pipewire-pulse \
     xdg-desktop-portal-hyprland qpwgraph \
-    dolphin discord flatpak ttf-jetbrains-mono-nerd python-mutagen
+    dolphin discord flatpak ttf-jetbrains-mono-nerd ttf-cascadia-code-nerd python-mutagen
 
 if command -v yay &>/dev/null; then
     echo "📦 Instalando paquetes AUR..."

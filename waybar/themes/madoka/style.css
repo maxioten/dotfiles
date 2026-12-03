@@ -1,0 +1,255 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "CaskaydiaCove Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 11px;
+    min-height: 0;
+}
+
+/* Tema 6: Madoka y Homura, rosa a la izquierda y morado a la derecha. */
+window#waybar {
+    background-color: rgba(28, 8, 34, 0.94);
+    background-image: linear-gradient(
+        90deg,
+        rgba(66, 8, 43, 0.94) 0%,
+        rgba(44, 10, 39, 0.95) 38%,
+        rgba(24, 10, 44, 0.96) 62%,
+        rgba(34, 8, 61, 0.94) 100%
+    );
+    border: 1px solid rgba(222, 164, 238, 0.68);
+    border-radius: 12px;
+    background-clip: padding-box;
+    color: #f5e9ff;
+    box-shadow: inset 28px 0 48px rgba(255, 95, 175, 0.17),
+                inset -28px 0 48px rgba(122, 72, 255, 0.22),
+                0 0 18px rgba(194, 116, 230, 0.38);
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+#workspaces,
+#custom-mpd,
+#tray,
+#clock,
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#bluetooth,
+#language,
+#backlight,
+#battery,
+#taskbar,
+#custom-logo,
+#custom-power,
+#custom-madoka,
+#custom-homura {
+    background: transparent;
+    margin: 0;
+}
+
+/* Corazón partido rosa/morado. */
+#custom-logo {
+    background-image: url("/home/maxioten/.config/waybar/themes/madoka/logo.png");
+    background-size: 28px 28px;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: transparent;
+    text-shadow: none;
+    min-width: 28px;
+    min-height: 32px;
+    padding: 0 8px;
+}
+
+#custom-logo:hover {
+    background-color: rgba(255, 140, 210, 0.10);
+    border-radius: 8px;
+}
+
+/* Lado de Madoka: rosa. */
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #e8b7d9;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 2px;
+    margin: 5px 2px;
+    min-width: 20px;
+    min-height: 22px;
+    border-radius: 5px;
+    transition: all 0.18s ease;
+}
+
+#workspaces button.active {
+    background-image: linear-gradient(180deg, #ff9ed4 0%, #d94a9b 100%);
+    color: #2b061d;
+    box-shadow: inset 0 0 0 1px rgba(255, 220, 242, 0.55),
+                0 0 10px rgba(255, 92, 180, 0.50);
+}
+
+#workspaces button.active:hover {
+    background-image: linear-gradient(180deg, #ffb2df 0%, #e45baa 100%);
+    color: #2b061d;
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 100, 180, 0.16);
+    color: #fff0fa;
+}
+
+#workspaces button.urgent {
+    background-color: #ff4d9d;
+    color: #ffffff;
+}
+
+#custom-mpd {
+    color: #ffb2dd;
+    padding: 0 8px;
+    font-size: 10px;
+}
+
+#custom-mpd:hover {
+    background-color: rgba(255, 100, 180, 0.10);
+    border-radius: 6px;
+}
+
+#tray {
+    padding: 0 6px;
+}
+
+/* Centro: los nombres flanquean el reloj. */
+#custom-madoka {
+    color: #ff9fd4;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 0 8px 0 10px;
+    text-shadow: 0 0 8px rgba(255, 105, 180, 0.50);
+}
+
+#custom-homura {
+    color: #c9b2ff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 0 10px 0 8px;
+    text-shadow: 0 0 8px rgba(132, 82, 255, 0.55);
+}
+
+#clock {
+    color: #fff1fb;
+    font-family: "Noto Serif";
+    font-size: 16px;
+    font-weight: 700;
+    padding: 0 12px;
+    border-left: 1px solid rgba(255, 125, 200, 0.55);
+    border-right: 1px solid rgba(145, 95, 255, 0.60);
+    text-shadow: 0 0 9px rgba(255, 120, 210, 0.35);
+}
+
+/* Lado de Homura: morado. */
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#bluetooth,
+#language,
+#backlight,
+#battery,
+#custom-power {
+    color: #cbb8ff;
+    padding: 0 8px;
+}
+
+#cpu:hover,
+#memory:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#language:hover,
+#backlight:hover,
+#battery:hover,
+#custom-power:hover {
+    background-color: rgba(145, 95, 255, 0.14);
+    border-radius: 6px;
+    color: #f0e8ff;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #e0ccff;
+}
+
+#battery.warning {
+    color: #ffafd4;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff6fae;
+}
+
+#battery.critical:not(.charging) {
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: #ffffff;
+        background-color: rgba(255, 80, 150, 0.35);
+    }
+}
+
+#taskbar {
+    padding: 0 4px;
+}
+
+#taskbar button {
+    padding: 2px 3px;
+    margin: 2px;
+    border-radius: 5px;
+    background: transparent;
+}
+
+#taskbar button.active {
+    background-color: rgba(145, 95, 255, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(200, 170, 255, 0.30);
+}
+
+#taskbar button:hover {
+    background-color: rgba(255, 130, 205, 0.12);
+}
+
+#custom-power {
+    color: #d9c2ff;
+    font-size: 13px;
+    padding: 0 12px 0 9px;
+}
+
+#custom-power:hover {
+    color: #ffffff;
+    background-color: rgba(255, 100, 180, 0.16);
+}
+
+tooltip {
+    background-color: rgba(24, 7, 32, 0.98);
+    border: 1px solid rgba(210, 145, 235, 0.80);
+    border-radius: 8px;
+    box-shadow: 0 0 14px rgba(170, 90, 220, 0.45);
+}
+
+tooltip label {
+    color: #f4e7ff;
+    padding: 4px 9px;
+    font-family: "CaskaydiaCove Nerd Font Propo", sans-serif;
+    font-size: 11px;
+}

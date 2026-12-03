@@ -9,3 +9,4 @@ lines=10
 columns=1
 hide_scroll=true
 no_actions=true
+image_size=24

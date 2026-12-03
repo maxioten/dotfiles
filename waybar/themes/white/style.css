@@ -1,0 +1,240 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "JetBrainsMonoNL Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    min-height: 0;
+}
+
+/* Tema 3: papel claro, tinta negra y un sello rojo. */
+window#waybar {
+    background-color: rgba(247, 246, 241, 0.94);
+    background-image: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(214, 211, 201, 0.22) 100%);
+    border: 1px solid rgba(10, 10, 10, 0.88);
+    border-radius: 6px;
+    background-clip: padding-box;
+    color: #111111;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+                0 0 18px rgba(255, 255, 255, 0.16),
+                0 3px 16px rgba(0, 0, 0, 0.35);
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+#workspaces,
+#mpd,
+#custom-mpd,
+#tray,
+#clock,
+#taskbar,
+#cpu,
+#memory,
+#bluetooth,
+#pulseaudio,
+#network,
+#language,
+#backlight,
+#battery,
+#custom-logo,
+#custom-power {
+    background: transparent;
+    margin: 0;
+}
+
+/* Logo Arch en tinta */
+#custom-logo {
+    color: #0b0b0b;
+    font-size: 17px;
+    padding: 0 10px 0 8px;
+}
+
+#custom-logo:hover {
+    color: #b3261e;
+}
+
+/* Workspaces: el activo es el sello rojo */
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #111111;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 0 1px;
+    margin: 5px 2px;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 4px;
+    transition: all 0.18s ease;
+}
+
+#workspaces button.active {
+    background-color: #b3261e;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+#workspaces button.active:hover {
+    background-color: #b3261e;
+    color: #ffffff;
+}
+
+#workspaces button:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+    color: #000000;
+}
+
+#workspaces button.urgent {
+    background-color: #b3261e;
+    color: #ffffff;
+}
+
+/* MPD */
+#mpd,
+#custom-mpd {
+    color: #111111;
+    padding: 0 8px;
+}
+
+#mpd.paused {
+    color: #6b6b6b;
+}
+
+#mpd.stopped {
+    color: #8a8a8a;
+}
+
+#mpd.disconnected {
+    color: #9a9a9a;
+}
+
+/* Bandeja */
+#tray {
+    padding: 0 6px;
+}
+
+#tray > widget {
+    padding: 2px;
+    margin: 0 1px;
+    border-radius: 5px;
+    background: transparent;
+}
+
+#tray > widget:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(179, 38, 30, 0.18);
+    border-radius: 5px;
+}
+
+#tray menu {
+    background-color: #f7f6f1;
+    color: #111111;
+}
+
+/* Reloj: serif, como una portada impresa */
+#clock {
+    color: #0b0b0b;
+    font-family: "Noto Serif", "Nimbus Roman", "Liberation Serif", serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 0 12px;
+}
+
+/* Taskbar */
+#taskbar {
+    padding: 0 4px;
+}
+
+#taskbar button {
+    padding: 0 2px;
+    border-radius: 4px;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+}
+
+#taskbar button.active {
+    background-color: rgba(0, 0, 0, 0.08);
+    border-bottom-color: #111111;
+}
+
+#taskbar button:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Módulos del sistema en tinta */
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#bluetooth,
+#language,
+#backlight,
+#battery {
+    color: #111111;
+    padding: 0 5px;
+    font-size: 11px;
+}
+
+#pulseaudio.muted {
+    color: #8a8a8a;
+}
+
+#network.disconnected {
+    color: #b3261e;
+}
+
+#bluetooth.disabled {
+    color: #8a8a8a;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #2e7d32;
+}
+
+#battery.warning:not(.charging) {
+    color: #b26a00;
+}
+
+#battery.critical:not(.charging) {
+    color: #b3261e;
+    animation-name: blink;
+    animation-duration: 0.6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: #e05a50;
+    }
+}
+
+/* Apagado */
+#custom-power {
+    color: #111111;
+    font-size: 13px;
+    padding: 0 10px 0 6px;
+}
+
+#custom-power:hover {
+    color: #ffffff;
+    background-color: #b3261e;
+    border-radius: 4px;
+}

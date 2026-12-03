@@ -39,7 +39,20 @@ SUPER + M → Mutear
 
 󰄀  UTILIDADES
 SUPER + P → Screenshot selección
-SUPER + SHIFT + W → Reiniciar Waybar
+SUPER + SHIFT + W → Reiniciar barra activa
+SUPER + SHIFT + B → Alternar Waybar / Quickshell
+
+󰏘  TEMAS
+ALT + 1 → Tema 1 (cálido naranja + fondo)
+ALT + 2 → Tema 2 (cyberpunk azul + fondo)
+ALT + 3 → Tema 3 (blanco tinta + fondo)
+ALT + 4 → Tema 4 (Berserk rojo + fondo)
+ALT + 5 → Tema 5 (Sertraline + fondo)
+ALT + 6 → Tema 6 (Madoka y Homura + fondo)
+ALT + 7 → Tema 7 (Windows 7 Aero + Quickshell)
+ALT + 8 → Tema 8 (Black Souls + fondo)
+ALT + 9 → Tema 9 (Re:Zero, Subaru y Rem + fondo)
+Fondos: ~/temas/tema 1.*, tema 2.*, tema 3.*, tema 4.*, tema 5.*, tema 6.*, tema 7.*, tema 8.* y tema 9.*
 
 󰩈  SESION
 SUPER + SHIFT + M → Salir de Hyprland

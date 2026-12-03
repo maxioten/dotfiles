@@ -1,0 +1,248 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "CaskaydiaCove Nerd Font Propo", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 11px;
+    min-height: 0;
+}
+
+/* Tema 9: Re:Zero, Subaru a la izquierda y Rem a la derecha. */
+window#waybar {
+    background-color: rgba(12, 16, 27, 0.95);
+    background-image: linear-gradient(
+        90deg,
+        rgba(44, 23, 12, 0.95) 0%,
+        rgba(26, 15, 17, 0.96) 38%,
+        rgba(8, 16, 30, 0.97) 62%,
+        rgba(12, 31, 56, 0.95) 100%
+    );
+    border: 1px solid rgba(142, 190, 244, 0.72);
+    border-radius: 10px;
+    background-clip: padding-box;
+    color: #eaf4ff;
+    box-shadow: inset 24px 0 40px rgba(236, 150, 74, 0.15),
+                inset -24px 0 40px rgba(84, 156, 232, 0.22),
+                0 0 16px rgba(90, 150, 220, 0.38);
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+#workspaces,
+#custom-mpd,
+#tray,
+#clock,
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#taskbar,
+#custom-logo,
+#custom-power,
+#custom-subaru,
+#custom-rem {
+    background: transparent;
+    margin: 0;
+}
+
+/* Subaru y Rem en un retrato circular con anillo naranja/azul. */
+#custom-logo {
+    background-image: url("/home/maxioten/.config/waybar/themes/rezero/logo.png");
+    background-size: 30px 30px;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: transparent;
+    text-shadow: none;
+    min-width: 30px;
+    min-height: 30px;
+    padding: 0 8px;
+}
+
+#custom-logo:hover {
+    background-color: rgba(240, 163, 92, 0.16);
+    border-radius: 50%;
+}
+
+/* Lado Subaru: naranja del tracksuit. */
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #d8b08c;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 2px;
+    margin: 5px 2px;
+    min-width: 20px;
+    min-height: 22px;
+    border-radius: 4px;
+    transition: all 0.18s ease;
+}
+
+#workspaces button.active {
+    background-image: linear-gradient(180deg, #f4a45e 0%, #b9612a 100%);
+    color: #241006;
+    box-shadow: inset 0 0 0 1px rgba(255, 226, 190, 0.50),
+                0 0 9px rgba(235, 140, 65, 0.45);
+}
+
+#workspaces button.active:hover {
+    background-image: linear-gradient(180deg, #ffb877 0%, #c97034 100%);
+    color: #241006;
+}
+
+#workspaces button:hover {
+    background-color: rgba(235, 140, 65, 0.16);
+    color: #fff2e4;
+}
+
+#workspaces button.urgent {
+    background-color: #e0603a;
+    color: #ffffff;
+}
+
+#custom-mpd {
+    color: #f0b47a;
+    padding: 0 8px;
+    font-size: 10px;
+}
+
+#custom-mpd:hover {
+    background-color: rgba(235, 140, 65, 0.12);
+    border-radius: 5px;
+}
+
+#tray {
+    padding: 0 6px;
+}
+
+/* Centro: SUBARU [reloj] REM. */
+#custom-subaru {
+    color: #f2a35c;
+    font-family: "Noto Serif";
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    padding: 0 8px 0 10px;
+    text-shadow: 0 0 7px rgba(235, 140, 65, 0.55);
+}
+
+#custom-rem {
+    color: #8cc8ff;
+    font-family: "Noto Serif";
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    padding: 0 10px 0 8px;
+    text-shadow: 0 0 8px rgba(80, 155, 235, 0.65);
+}
+
+#clock {
+    color: #f2f8ff;
+    font-family: "Noto Serif";
+    font-size: 16px;
+    font-weight: 700;
+    padding: 0 12px;
+    border-left: 1px solid rgba(240, 163, 92, 0.60);
+    border-right: 1px solid rgba(120, 185, 255, 0.65);
+    text-shadow: 0 0 9px rgba(110, 175, 245, 0.45);
+}
+
+/* Lado Rem: azul hielo. */
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#custom-power {
+    color: #b8d9ff;
+    padding: 0 8px;
+}
+
+#cpu:hover,
+#memory:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover,
+#custom-power:hover {
+    background-color: rgba(95, 155, 225, 0.16);
+    border-radius: 5px;
+    color: #eef8ff;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #ffc27a;
+}
+
+#battery.warning {
+    color: #ffc07a;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff6f6f;
+    animation-name: pulse-rezero;
+    animation-duration: 0.9s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes pulse-rezero {
+    to {
+        color: #ffffff;
+        background-color: rgba(225, 80, 80, 0.32);
+    }
+}
+
+#taskbar {
+    padding: 0 4px;
+}
+
+#taskbar button {
+    padding: 2px 3px;
+    margin: 2px;
+    border-radius: 4px;
+    background: transparent;
+}
+
+#taskbar button.active {
+    background-color: rgba(70, 135, 205, 0.28);
+    box-shadow: inset 0 0 0 1px rgba(160, 205, 255, 0.30);
+}
+
+#taskbar button:hover {
+    background-color: rgba(240, 163, 92, 0.14);
+}
+
+#custom-power {
+    color: #cfe6ff;
+    font-size: 13px;
+    padding: 0 12px 0 9px;
+}
+
+#custom-power:hover {
+    color: #ffffff;
+    background-color: rgba(95, 155, 225, 0.20);
+}
+
+tooltip {
+    background-color: rgba(8, 14, 25, 0.98);
+    border: 1px solid rgba(120, 180, 245, 0.82);
+    border-radius: 7px;
+    box-shadow: 0 0 14px rgba(60, 120, 190, 0.50);
+}
+
+tooltip label {
+    color: #e8f4ff;
+    padding: 4px 9px;
+    font-family: "CaskaydiaCove Nerd Font Propo", sans-serif;
+    font-size: 11px;
+}

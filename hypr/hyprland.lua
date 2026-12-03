@@ -36,12 +36,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dunst")
     hl.exec_cmd("mako")
     hl.exec_cmd("bash -c 'while true; do ~/.local/bin/bateria.sh; sleep 60; done'")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("~/.config/hypr/scripts/start-bar.sh")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("~/.config/hypr/scripts/mpd_init.sh")
-    hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("sleep 1 && hyprctl hyprpaper preload /home/maxioten/Downloads/anime2.jpg")
-    hl.exec_cmd("sleep 1.2 && hyprctl hyprpaper wallpaper eDP-1,/home/maxioten/Downloads/anime2.jpg")
+    hl.exec_cmd("~/.config/hypr/scripts/theme-colors.sh")
+    hl.exec_cmd("sleep 0.5 && ~/.config/hypr/scripts/theme-wallpaper.sh")
     hl.exec_cmd("swayosd-server")
     hl.exec_cmd("~/.config/hypr/scripts/fix_audio.sh")
 end)
@@ -49,6 +48,22 @@ end)
 ----------------------
 ---- LOOK & FEEL ----
 ----------------------
+
+-- Cristal Aero para la barra de tareas del Tema 7 (Quickshell)
+hl.layer_rule({
+    name = "aero-glass",
+    match = { namespace = "^quickshell-aero$" },
+    blur = true,
+    ignore_alpha = 0.12,
+    no_anim = true,
+})
+hl.layer_rule({
+    name = "aero-menu-glass",
+    match = { namespace = "^quickshell-aero-menu$" },
+    blur = true,
+    ignore_alpha = 0.12,
+    no_anim = true,
+})
 
 hl.config({
     general = {
@@ -86,6 +101,9 @@ hl.curve("smooth", {
 hl.animation({ leaf = "windows",    enabled = true, speed = 7, bezier = "smooth" })
 hl.animation({ leaf = "fade",       enabled = true, speed = 7, bezier = "smooth" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "smooth", style = "slidevert" })
+-- Capas rápidas: Wofi y menús abren en ~100 ms.
+hl.animation({ leaf = "layersIn",   enabled = true, speed = 1, bezier = "smooth", style = "fade" })
+hl.animation({ leaf = "layersOut",  enabled = true, speed = 1, bezier = "smooth", style = "fade" })
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -94,7 +112,8 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "smooth"
 local mainMod = "SUPER"
 
 -- Waybar
-hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("killall waybar || waybar"))
+hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/bar-restart.sh"))
+hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/bar-toggle.sh"))
 
 -- Audio (pamixer + swayosd)
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5"), { repeating = true, locked = true })
@@ -137,8 +156,8 @@ hl.bind("SUPER + M",     hl.dsp.exec_cmd("mpc clear && mpc add / && mpc play"))
 hl.bind("SUPER + O",     hl.dsp.exec_cmd("mpc playlist | grep -q . || mpc add /; mpc play"))
 hl.bind("SUPER + X",     hl.dsp.exec_cmd("mpc stop"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("mpc toggle"))
-hl.bind("SUPER + RIGHT", hl.dsp.exec_cmd("mpc next"))
-hl.bind("SUPER + LEFT",  hl.dsp.exec_cmd("mpc prev"))
+hl.bind("SUPER + RIGHT", hl.dsp.exec_cmd("~/.config/hypr/scripts/music-navigate.sh next"))
+hl.bind("SUPER + LEFT",  hl.dsp.exec_cmd("~/.config/hypr/scripts/music-navigate.sh prev"))
 
 -- Volumen con teclas de flecha
 hl.bind("SUPER + UP",   hl.dsp.exec_cmd("pactl set-sink-volume @DEFAULT_SINK@ +5% && swayosd-client --output-volume raise"))
@@ -162,3 +181,19 @@ hl.bind("SUPER + SHIFT + mouse_up",   hl.dsp.window.move({ workspace = "e-1" }))
 -- Mover / redimensionar con el mouse
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Temas de Waybar
+hl.bind("ALT + 1", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 1"))
+hl.bind("ALT + 2", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 2"))
+hl.bind("ALT + 3", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 3"))
+hl.bind("ALT + 4", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 4"))
+hl.bind("ALT + 5", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 5"))
+hl.bind("ALT + 6", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 6"))
+hl.bind("ALT + 7", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 7"))
+hl.bind("ALT + 8", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 8"))
+hl.bind("ALT + 9", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switch.sh 9"))
+
+-- Reaplicar el color de borde del tema al recargar la config.
+hl.on("config.reloaded", function()
+    hl.exec_cmd("~/.config/hypr/scripts/theme-colors.sh")
+end)

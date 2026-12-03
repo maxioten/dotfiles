@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 164" width="1200" height="1968">
+  <g fill="none" stroke="#ff1a1a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- central stem -->
+    <path d="M50 22 V152" />
+    <!-- top fork -->
+    <path d="M50 22 L43 10" />
+    <path d="M50 22 L57 10" />
+    <!-- upper horns -->
+    <path d="M50 64 L20 36 L28 27" />
+    <path d="M50 64 L80 36 L72 27" />
+    <!-- lower diamond -->
+    <path d="M50 64 L17 108 L50 152 L83 108 Z" />
+  </g>
+</svg>

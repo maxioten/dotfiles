@@ -1,0 +1,233 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "JetBrainsMonoNL Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    min-height: 0;
+}
+
+/* Tema 4: Berserk, sangre y el Eclipse. */
+window#waybar {
+    background-color: rgba(10, 0, 0, 0.92);
+    border: 1px solid rgba(255, 26, 26, 0.80);
+    border-radius: 10px;
+    background-clip: padding-box;
+    color: #ffb3b3;
+    box-shadow: inset 0 0 18px rgba(255, 0, 0, 0.10),
+                0 0 16px rgba(255, 0, 0, 0.40);
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+#workspaces,
+#mpd,
+#custom-mpd,
+#tray,
+#clock,
+#taskbar,
+#cpu,
+#memory,
+#bluetooth,
+#pulseaudio,
+#network,
+#language,
+#backlight,
+#battery,
+#custom-logo,
+#custom-power {
+    background: transparent;
+    margin: 0;
+}
+
+/* Marca del Sacrificio en lugar del logo de Arch. */
+#custom-logo {
+    background-image: url("/home/maxioten/.config/waybar/themes/red/brand.png");
+    background-size: 21px 34px;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: transparent;
+    text-shadow: none;
+    min-width: 21px;
+    min-height: 34px;
+    padding: 0 9px;
+}
+
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #d47a7a;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 0 1px;
+    margin: 5px 2px;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 4px;
+    transition: all 0.18s ease;
+}
+
+#workspaces button.active {
+    background-color: #b30000;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255, 80, 80, 0.35),
+                0 0 8px rgba(255, 0, 0, 0.35);
+}
+
+#workspaces button.active:hover {
+    background-color: #b30000;
+    color: #ffffff;
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 30, 30, 0.12);
+    color: #ffd6d6;
+}
+
+#workspaces button.urgent {
+    background-color: #ff1a1a;
+    color: #ffffff;
+}
+
+#mpd,
+#custom-mpd {
+    color: #ff9a9a;
+    padding: 0 8px;
+}
+
+#mpd.paused {
+    color: #b86a6a;
+}
+
+#mpd.stopped {
+    color: #8a4a4a;
+}
+
+#mpd.disconnected {
+    color: #6b3a3a;
+}
+
+#tray {
+    padding: 0 6px;
+}
+
+#tray > widget {
+    padding: 2px;
+    margin: 0 1px;
+    border-radius: 5px;
+    background: transparent;
+}
+
+#tray > widget:hover {
+    background-color: rgba(255, 30, 30, 0.14);
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(255, 26, 26, 0.28);
+    border-radius: 5px;
+}
+
+#tray menu {
+    background-color: #1a0000;
+    color: #ffd6d6;
+}
+
+#clock {
+    color: #ffd6d6;
+    font-family: "Noto Serif", "Nimbus Roman", "Liberation Serif", serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 0 14px;
+    text-shadow: 0 0 8px rgba(255, 0, 0, 0.55);
+}
+
+#taskbar {
+    padding: 0 4px;
+}
+
+#taskbar button {
+    padding: 0 2px;
+    border-radius: 4px;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+}
+
+#taskbar button.active {
+    background-color: rgba(255, 26, 26, 0.14);
+    border-bottom-color: #ff1a1a;
+}
+
+#taskbar button:hover {
+    background-color: rgba(255, 26, 26, 0.08);
+}
+
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#bluetooth,
+#language,
+#backlight,
+#battery {
+    color: #ffb3b3;
+    padding: 0 7px;
+    font-size: 11px;
+}
+
+#pulseaudio.muted {
+    color: #8a4a4a;
+}
+
+#network.disconnected {
+    color: #ff2a2a;
+}
+
+#bluetooth.disabled {
+    color: #8a4a4a;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #ff7b00;
+}
+
+#battery.warning:not(.charging) {
+    color: #ffcc66;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff2a2a;
+    animation-name: blink;
+    animation-duration: 0.6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: #ffd0d0;
+    }
+}
+
+#custom-power {
+    color: #ff8a8a;
+    font-size: 13px;
+    padding: 0 10px 0 6px;
+}
+
+#custom-power:hover {
+    color: #ffffff;
+    background-color: #b30000;
+    border-radius: 4px;
+}

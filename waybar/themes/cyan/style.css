@@ -1,0 +1,258 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "JetBrainsMonoNL Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    min-height: 0;
+}
+
+/* Barra continua, sin islas: una sola pieza con borde cyan */
+window#waybar {
+    background-color: rgba(6, 11, 16, 0.90);
+    border: 1px solid rgba(0, 174, 255, 0.78);
+    border-radius: 12px;
+    background-clip: padding-box;
+    color: #b9edff;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+#workspaces,
+#mpd,
+#custom-mpd,
+#tray,
+#clock,
+#taskbar,
+#cpu,
+#memory,
+#bluetooth,
+#pulseaudio,
+#network,
+#language,
+#backlight,
+#battery,
+#custom-logo,
+#custom-power {
+    background: transparent;
+    margin: 0;
+}
+
+/* Logo Arch */
+#custom-logo {
+    color: #22d3ee;
+    font-size: 17px;
+    padding: 0 10px 0 8px;
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
+}
+
+#custom-logo:hover {
+    color: #a5f3fc;
+}
+
+/* Workspaces */
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #6cc9e0;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 0 1px;
+    margin: 5px 2px;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 6px;
+    transition: all 0.18s ease;
+}
+
+#workspaces button.active {
+    background-color: rgba(125, 211, 252, 0.20);
+    color: #f0fdff;
+    box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.30);
+}
+
+#workspaces button:hover {
+    background-color: rgba(125, 211, 252, 0.12);
+    color: #e5fbff;
+}
+
+#workspaces button.urgent {
+    background-color: rgba(255, 107, 107, 0.30);
+    color: #ffd9d9;
+}
+
+/* MPD */
+#mpd,
+#custom-mpd {
+    color: #8ee7ff;
+    padding: 0 8px;
+}
+
+#mpd.paused {
+    color: #5fa9bd;
+}
+
+#mpd.stopped {
+    color: #4b7a88;
+}
+
+#mpd.disconnected {
+    color: #3d6370;
+}
+
+/* Bandeja */
+#tray {
+    padding: 0 6px;
+}
+
+#tray > widget {
+    padding: 2px;
+    margin: 0 1px;
+    border-radius: 5px;
+    background: transparent;
+}
+
+#tray > widget:hover {
+    background-color: rgba(125, 211, 252, 0.14);
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(255, 107, 107, 0.30);
+    border-radius: 5px;
+}
+
+#tray menu {
+    background-color: #071118;
+    color: #d8f8ff;
+}
+
+/* Reloj */
+#clock {
+    color: #e8fcff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 0 14px;
+    text-shadow: 0 0 9px rgba(34, 211, 238, 0.55);
+}
+
+/* Taskbar */
+#taskbar {
+    padding: 0 4px;
+}
+
+#taskbar button {
+    padding: 0 2px;
+    border-radius: 5px;
+    background: transparent;
+}
+
+#taskbar button.active {
+    background-color: rgba(125, 211, 252, 0.16);
+}
+
+#taskbar button:hover {
+    background-color: rgba(125, 211, 252, 0.10);
+}
+
+/* Módulos del sistema */
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#bluetooth,
+#language,
+#backlight,
+#battery {
+    color: #b9edff;
+    padding: 0 7px;
+    font-size: 11px;
+}
+
+#cpu {
+    color: #7fe7ff;
+}
+
+#memory {
+    color: #7fe7ff;
+}
+
+#pulseaudio {
+    color: #a9e9ff;
+}
+
+#pulseaudio.muted {
+    color: #5d8898;
+}
+
+#network {
+    color: #9fe8ff;
+}
+
+#network.disconnected {
+    color: #ff8e8e;
+}
+
+#bluetooth {
+    color: #8fdfff;
+}
+
+#bluetooth.disabled {
+    color: #4d7684;
+}
+
+#language {
+    color: #a9e9ff;
+}
+
+#backlight {
+    color: #a9e9ff;
+}
+
+#battery {
+    color: #a9e9ff;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #7dffcf;
+}
+
+#battery.warning:not(.charging) {
+    color: #ffd27d;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff6b6b;
+    animation-name: blink;
+    animation-duration: 0.6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: #ffb4b4;
+    }
+}
+
+/* Apagado */
+#custom-power {
+    color: #6fdcff;
+    font-size: 13px;
+    padding: 0 10px 0 6px;
+}
+
+#custom-power:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
+}
