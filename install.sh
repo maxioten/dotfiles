@@ -35,6 +35,11 @@ for n in 1 2; do
     fi
 done
 
+# Música de MPD (sin pisar la que ya exista).
+if [[ -d "$ROOT/musica" ]]; then
+    cp -an "$ROOT/musica/." "$HOME/Music/" 2>/dev/null || true
+fi
+
 # Ajustar rutas absolutas al usuario actual.
 grep -rIl '/home/maxioten' "$HOME/.config/hypr" "$HOME/.config/waybar" \
     "$HOME/.config/quickshell-aero" "$HOME/.config/mpd" "$HOME/.local/share/applications" 2>/dev/null | \

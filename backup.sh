@@ -38,6 +38,11 @@ if [[ -d "$HOME/temas" ]]; then
     cp -a "$HOME/temas/." "$ROOT/temas/"
 fi
 
+if [[ -d "$HOME/Music" ]]; then
+    mkdir -p "$ROOT/musica"
+    cp -a "$HOME/Music/." "$ROOT/musica/"
+fi
+
 echo "📦 Guardando listas de paquetes..."
 pacman -Qqe > "$ROOT/pkglist.txt"
 pacman -Qqem > "$ROOT/pkglist-aur.txt"

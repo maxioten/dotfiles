@@ -20,6 +20,7 @@ Configuración completa del entorno Hyprland: window manager, barra, launcher, l
 | `.local/bin/bateria.sh` | Aviso de batería baja (usado por `exec-once`) |
 | `.local/share/applications/` | `.desktop` de Seanime y Helium |
 | `temas/` | Fondos de los 9 temas (`tema 1.*` … `tema 9.*`) y `LEEME.txt` |
+| `musica/` | Copia de los `.mp3` de `~/Music` (MPD) |
 | `assets/anime2.jpg` | Wallpaper usado por hyprpaper |
 | `pkglist.txt` / `pkglist-aur.txt` / `flatpak-list.txt` | Paquetes instalados (pacman, AUR y Flatpak) |
 
@@ -36,7 +37,7 @@ Configuración completa del entorno Hyprland: window manager, barra, launcher, l
 ./backup.sh
 ```
 
-`install.sh` reemplaza `/home/maxioten` por tu `$HOME` en los archivos de configuración y crea `~/Music` si no existe.
+`install.sh` reemplaza `/home/maxioten` por tu `$HOME` en los archivos de configuración, crea `~/Music` y copia la música versionada sin sobrescribir la que ya exista.
 
 ## Temas de Waybar
 
@@ -100,7 +101,7 @@ está activo no hace nada.
 
 ## MPD
 
-`~/.config/mpd/mpd.conf` apunta a `~/Music` con rutas absolutas. El script `hypr/scripts/mpd_init.sh` se ejecuta al iniciar Hyprland: crea `~/Music`, etiqueta con `mid3v2` los `.mp3` que no tengan título/autor (saca `Título - Autor` del nombre de archivo), levanta el servicio usuario de MPD y corre `mpc update`. `auto_update "yes"` ya está activado.
+`~/.config/mpd/mpd.conf` apunta a `~/Music` con rutas absolutas. La música está versionada en `musica/` y se restaura con `install.sh` / se respalda con `backup.sh`. El script `hypr/scripts/mpd_init.sh` se ejecuta al iniciar Hyprland: crea `~/Music`, etiqueta con `mid3v2` los `.mp3` que no tengan título/autor (saca `Título - Autor` del nombre de archivo), levanta el servicio usuario de MPD y corre `mpc update`. `auto_update "yes"` ya está activado.
 
 Waybar muestra únicamente el nombre del archivo `.mp3` en el módulo `custom/mpd` (sin `N/A` aunque falten tags), recortado a 24 caracteres para que no tape la barra; el nombre completo queda en el tooltip. Si MPD está detenido muestra `sin música`. Click izquierdo pausa/reanuda, derecho pasa de tema y central vuelve al anterior. El Tema 7 usa el mismo criterio con ancho fijo en la taskbar. Requiere `mid3v2` (paquete `python-mutagen`).
 
