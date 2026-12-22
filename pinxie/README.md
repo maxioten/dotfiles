@@ -35,10 +35,10 @@ disponible en los temas 1-9, **tematizada con la paleta de cada tema**:
   (`themeColors`: orange, cyan, white claro, red, sertraline, madoka, aero, blacksouls, rezero).
 - **El chip "equalizer" está en todos los temas** y funciona en todos: el ecualizador de pinxie (`cute-eq`)
   ahora es global. `music-eq.sh` (llamado por `start-bar.sh`, `theme-switch.sh`, `bar-restart.sh` y
-  `bar-toggle.sh`) se asegura de que `cute-eq` esté corriendo y de que el audio vaya por `cute_eq`
-  (recuerda el último destino real en `~/.cache/cute-eq-target`). `pinxie-session.sh` ya no lo apaga ni
-  restaura el sink al salir del tema 0. `qs -c music ipc call music equalizer` abre la ventana directo en
-  la página del ecualizador.
+  `bar-toggle.sh`) se asegura de que `cute-eq` esté corriendo y de que el filtro se aplique dentro de cada
+  salida real (parlantes/Bluetooth): no crea un sink virtual ni cambia la salida por defecto.
+  `pinxie-session.sh` ya no lo apaga ni restaura el sink al salir del tema 0.
+  `qs -c music ipc call music equalizer` abre la ventana directo en la página del ecualizador.
 - **Orden fijo de los chips**: navegador (`Helium`, `Firefox`…) → `MPD` → `equalizer`
   (`MusicPanel.orderedPlayers`).
 - `music-shell.sh start|stop|restart` la lanza/apaga (`qs -c music -d`). La llaman `start-bar.sh`,
@@ -99,7 +99,7 @@ disponible en los temas 1-9, **tematizada con la paleta de cada tema**:
 - Monitor a `scale = 1` (el original es 2880x1800 escala 2) y `Meters` movido a `y = 656` para que entre en 1366x768.
 - `kb_layout = "es"` y sin `natural_scroll` forzado (se mantiene tu preferencia de input).
 - Sin `power-hz.sh` (especifico de un ASUS 120Hz), sin cursor RedLoto2 (no instalado) y sin `qt6ct` (no instalado).
-- `cute-eq`: el equalizer sigue el sink por defecto actual (parlantes o Bluetooth) en vez de forzar `alsa_output`.
+- `cute-eq`: aplica el filtro dentro de cada salida real (parlantes o Bluetooth) en vez de crear un sink virtual o forzar `alsa_output`; no aparece como dispositivo y no pisa los auriculares como salida por defecto.
 - `MusicPanel.qml`: elige el reproductor que está sonando (si nada suena, MPD); botón "play my music" (`mpc play`)
   en lugar de abrir Spotify; los chips muestran la fuente (`MPD` / `música de internet`).
 - Terminar en pinxie usa `kitty --config ~/.config/pinxie/kitty/kitty.conf` con una paleta `themes/cute.conf` propia

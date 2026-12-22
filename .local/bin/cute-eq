@@ -1,62 +1,108 @@
 #!/bin/bash
-# My equalizer: a PipeWire filter-chain sink "cute_eq" (10 bands) in its own little pipewire process, so the
-# main sound server never restarts. Settings kept in ~/.config/cute/eq.json (read by EqPage.qml).
-#   cute-eq start | stop | status | use (make it where sound goes) | get | set_band N DB | apply | preset NAME
-F=$HOME/.config/cute/eq.json; CONF=${XDG_RUNTIME_DIR:-/tmp}/cute-eq.conf
+# Ecualizador de 10 bandas DENTRO de cada salida real (filter-graph interno del nodo de PipeWire).
+# No crea sink virtual: no aparece "My equalizer" y la salida por defecto siguen siendo tus auriculares/parlantes.
+# Settings kept in ~/.config/cute/eq.json (read by EqPage.qml).
+#   cute-eq start | stop | status | use | get | set_band N DB | apply | preset NAME
+#   cute-eq watch   (interno: aplica el grafo en cada salida nueva o reconectada)
+F=${CUTE_EQ_JSON:-$HOME/.config/cute/eq.json}
+RUN=${XDG_RUNTIME_DIR:-/tmp}
 FREQS=(31 62 125 250 500 1000 2000 4000 8000 16000)
 declare -A P=([Flat]="0 0 0 0 0 0 0 0 0 0" [Bass]="5 7 5 2 1 0 0 0 1 2" [Treble]="-2 -1 0 1 2 3 4 5 6 6" [Vocal]="-2 -1 1 3 5 5 4 2 1 0"
               [Pop]="2 4 2 0 1 2 4 2 1 2" [Rock]="5 4 2 -1 -2 -1 2 4 5 6" [Jazz]="3 3 1 1 1 1 2 1 2 3" [Classic]="0 1 2 2 2 2 1 2 3 4")
 [ -s "$F" ] || echo '{"b1":0,"b2":0,"b3":0,"b4":0,"b5":0,"b6":0,"b7":0,"b8":0,"b9":0,"b10":0,"preset":"Flat","pending":false}' > "$F"
 put() { local t; t=$(mktemp "$F.XXXX") && jq -c "$@" "$F" > "$t" && mv "$t" "$F"; }
-node() { pw-dump 2>/dev/null | jq -r '.[] | select(.type == "PipeWire:Interface:Node" and .info.props["node.name"] == "cute_eq") | .id' | head -1; }
-# Ajuste local: sigue el sink por defecto actual (parlantes o Bluetooth) en vez de forzar los parlantes.
-speakers() {
-    local d prev; d=$(pactl get-default-sink 2>/dev/null)
-    case "$d" in
-        ""|cute_eq)
-            # si el sink por defecto ya es cute_eq, reusar el ultimo destino real (parlantes/Bluetooth)
-            prev=$(cat "$HOME/.cache/cute-eq-target" 2>/dev/null || true)
-            if [[ -n "$prev" ]] && pactl list sinks short 2>/dev/null | awk '{print $2}' | grep -Fxq -- "$prev"; then
-                echo "$prev"; return
+
+# Nodos de salida reales: Audio/Sink con audioconvert y sin node.link-group (los filtros virtuales lo tienen).
+sink_ids() {
+    pw-dump 2>/dev/null | jq -r '
+      .[] | select(.type == "PipeWire:Interface:Node")
+          | select(.info.props["media.class"] == "Audio/Sink")
+          | select((.info.props["library.name"] // "") | test("audioconvert"))
+          | select(.info.props["node.link-group"] == null)
+          | .id' 2>/dev/null
+}
+
+make_graph() {
+    local i g nodes="" links=""
+    for i in 0 1 2 3 4 5 6 7 8 9; do
+        g=$(jq -r ".b$((i + 1)) // 0" "$F" 2>/dev/null)
+        nodes+="{ type = builtin name = b$((i + 1)) label = bq_peaking control = { \"Freq\" = ${FREQS[$i]} \"Q\" = 1.0 \"Gain\" = ${g:-0} } }, "
+    done
+    for i in 1 2 3 4 5 6 7 8 9; do
+        links+="{ output = \"b${i}:Out\" input = \"b$((i + 1)):In\" }, "
+    done
+    GRAPH="{ nodes = [ ${nodes%, } ] links = [ ${links%, } ] }"
+}
+
+set_node() {   # set_node ID [GRAPH]; sin GRAPH => quitar el filtro del nodo
+    local id="$1" g="${2:-}" param
+    param=$(jq -cn --arg g "$g" '{params: ["audioconvert.filter-graph.0", $g]}') || return 1
+    pw-cli set-param "$id" Props "$param" >/dev/null 2>&1 || true
+}
+
+apply_all() {
+    local id; make_graph
+    for id in $(sink_ids); do set_node "$id" "$GRAPH"; done
+}
+clear_all() {
+    local id
+    for id in $(sink_ids); do set_node "$id" ""; done
+}
+running() { pgrep -f "cute-eq watch$" >/dev/null 2>&1; }
+
+watch_loop() {
+    exec 9>"$RUN/cute-eq-watch.lock"
+    flock -n 9 || exit 0
+    local id cur last="" changed=0
+    declare -A applied=() now=()
+    while true; do
+        cur=$(cat "$F" 2>/dev/null || true)
+        if [[ "$cur" != "$last" ]]; then
+            last="$cur"; changed=1; make_graph
+        fi
+        now=()
+        for id in $(sink_ids); do
+            now[$id]=1
+            if [[ -z "${applied[$id]:-}" || "${applied[$id]}" != "$GRAPH" || $changed -eq 1 ]]; then
+                set_node "$id" "$GRAPH"
+                applied[$id]="$GRAPH"
             fi
-            pactl list sinks short 2>/dev/null | awk '$2 !~ /^(cute_eq)/ && $2 ~ /^alsa_output/ {print $2; exit}' ;;
-        *) echo "$d" ;;
-    esac
+        done
+        for id in "${!applied[@]}"; do
+            [[ -z "${now[$id]:-}" ]] && unset "applied[$id]"
+        done
+        changed=0
+        sleep 1
+    done
 }
-running() { pgrep -f "pipewire -c $CONF" >/dev/null; }
-apply() {
-    local id; id=$(node); [ -n "$id" ] || return 1
-    local p; p=$(jq -r '[range(1;11) as $i | "\"b\($i):Gain\" \(.["b\($i)"] | tonumber)"] | join(" ")' "$F")
-    pw-cli set-param "$id" Props "{ params = [ $p ] }" >/dev/null
+
+cleanup_legacy() {
+    # Quita restos de la version vieja que si creaba un sink virtual "cute_eq".
+    pkill -f "pipewire -c $RUN/cute-eq.conf" 2>/dev/null || true
+    rm -f "$RUN/cute-eq.conf" "$HOME/.cache/cute-eq-target" "$HOME/.cache/cute-eq.conf"
 }
+
+ensure_started() {
+    cleanup_legacy
+    if ! running; then
+        setsid -f "$0" watch >/dev/null 2>&1
+    fi
+    apply_all
+}
+
 case "$1" in
-start)
-    running && { apply; echo ok; exit 0; }
-    hw=$(speakers)
-    [[ -n "$hw" ]] && printf '%s\n' "$hw" > "$HOME/.cache/cute-eq-target"
-    { echo 'context.properties = { log.level = 0 }'
-      echo 'context.spa-libs = { audio.convert.* = audioconvert/libspa-audioconvert support.* = support/libspa-support }'
-      echo 'context.modules = [ { name = libpipewire-module-rt flags = [ ifexists nofail ] } { name = libpipewire-module-protocol-native } { name = libpipewire-module-client-node } { name = libpipewire-module-adapter }'
-      echo '{ name = libpipewire-module-filter-chain args = { node.description = "My equalizer" media.name = "My equalizer"'
-      echo 'filter.graph = { nodes = ['
-      for i in "${!FREQS[@]}"; do echo "{ type = builtin name = b$((i + 1)) label = bq_peaking control = { \"Freq\" = ${FREQS[$i]} \"Q\" = 1.0 \"Gain\" = 0.0 } }"; done
-      echo '] links = ['
-      for i in $(seq 1 9); do echo "{ output = \"b$i:Out\" input = \"b$((i + 1)):In\" }"; done
-      echo '] }'
-      echo 'audio.channels = 2 audio.position = [ FL FR ]'
-      echo 'capture.props = { node.name = "cute_eq" media.class = Audio/Sink }'
-      echo "playback.props = { node.name = \"cute_eq.out\" node.passive = true ${hw:+target.object = \"$hw\"} }"
-      echo '} } ]'; } > "$CONF"
-    setsid -f pipewire -c "$CONF" >/dev/null 2>&1
-    for _ in $(seq 40); do [ -n "$(node)" ] && break; sleep 0.1; done
-    apply && echo ok || { echo "the equalizer didn't start"; exit 1; } ;;
-stop) pkill -f "pipewire -c $CONF"; echo ok ;;
-status) running && echo "on$( [ "$(pactl get-default-sink)" = cute_eq ] && echo ', sound goes through it')" || echo off ;;
-use) "$0" start >/dev/null && pactl set-default-sink cute_eq && echo ok ;;
-get) cat "$F" ;;
-set_band) put --argjson v "$3" ".b$2 = \$v | .preset = \"Custom\" | .pending = true" ;;
-apply) put '.pending = false'; apply; echo ok ;;
-preset) [ -n "${P[$2]}" ] || exit 1; read -ra g <<< "${P[$2]}"
-        put --arg n "$2" --argjson g "$(printf '%s\n' "${g[@]}" | jq -s .)" '. as $o | reduce range(0;10) as $i ($o; .["b\($i+1)"] = $g[$i]) | .preset = $n | .pending = false'; apply; echo ok ;;
-*) sed -n '2,4p' "$0" ;;
+    start) ensure_started; echo ok ;;
+    use)   ensure_started; echo ok ;;
+    stop)  pkill -f "bin/cute-eq watch" 2>/dev/null || true; clear_all; echo ok ;;
+    status) running && echo on || echo off ;;
+    watch) watch_loop ;;
+    get)   cat "$F" ;;
+    set_band) put --argjson v "$3" ".b$2 = \$v | .preset = \"Custom\" | .pending = true" ;;
+    apply) put '.pending = false'; apply_all; echo ok ;;
+    preset)
+        [ -n "${P[$2]}" ] || exit 1
+        read -ra g <<< "${P[$2]}"
+        put --arg n "$2" --argjson g "$(printf '%s\n' "${g[@]}" | jq -s .)" '. as $o | reduce range(0;10) as $i ($o; .["b\($i+1)"] = $g[$i]) | .preset = $n | .pending = false'
+        apply_all; echo ok ;;
+    *) sed -n '2,6p' "$0" ;;
 esac

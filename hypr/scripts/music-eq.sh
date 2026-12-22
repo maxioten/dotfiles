@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Asegura el equalizer global (cute-eq) para todos los temas:
-# lo arranca si no está corriendo y enruta el audio por cute_eq (si no lo está ya).
+# Asegura el ecualizador (cute-eq) activo en todos los temas.
+# Ahora aplica el filtro dentro de cada salida real de PipeWire (sin sink virtual).
 set -uo pipefail
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -10,9 +10,5 @@ if [[ -z "${MUSIC_EQ_LOCKED:-}" ]]; then
     exec flock -o -w 20 "$LOCK" "$0" "$@"
 fi
 
-if [[ "$(pactl get-default-sink 2>/dev/null || true)" != "cute_eq" ]] \
-    || ! pgrep -f "pipewire -c ${XDG_RUNTIME_DIR:-/tmp}/cute-eq.conf" >/dev/null 2>&1; then
-    "$HOME/.local/bin/cute-eq" start >/dev/null 2>&1 || true
-    "$HOME/.local/bin/cute-eq" use   >/dev/null 2>&1 || true
-fi
+"$HOME/.local/bin/cute-eq" start >/dev/null 2>&1 || true
 exit 0

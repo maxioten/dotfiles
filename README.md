@@ -100,10 +100,10 @@ Integración aislada de [chiezuru/pinxie](https://github.com/chiezuru/pinxie). S
   play/pausa, medio siguiente, rueda anterior/siguiente. Lo usan: `custom/mpd` de Waybar (JSON, `interval 0.5`),
   el recuadro de música de `quickshell-aero` (Aero, con la nota saltando) y la barra `quickshell/bar`.
 - **Orden fijo de chips** en la ventana: navegador (Helium…) → MPD → equalizer.
-- **Ecualizador global**: `cute-eq` (filtro PipeWire "cute_eq", 10 bandas) corre en todos los temas;
-  `hypr/scripts/music-eq.sh` se asegura de que esté activo y de que el audio vaya por `cute_eq`
-  (`~/.cache/cute-eq-target` recuerda la salida real: parlantes/Bluetooth). El chip *equalizer* de la
-  ventana funciona en todos los temas, no solo en pinxie.
+- **Ecualizador global**: `cute-eq` (10 bandas, filtro interno de cada salida real de PipeWire, sin sink
+  virtual) corre en todos los temas; `hypr/scripts/music-eq.sh` se asegura de que esté activo y aplicado
+  a parlantes/Bluetooth sin cambiar la salida por defecto ni aparecer como dispositivo («My equalizer»).
+  El chip *equalizer* de la ventana funciona en todos los temas, no solo en pinxie.
 - **Teclas de música** (`hypr/scripts/music-key.sh`, atajos en `keybinds-user.lua`): si está sonando
   música de internet (navegador) las teclas la controlan a ella y si no, a MPD:
   `SUPER + SPACE` pausa/reanuda, `SUPER + LEFT/RIGHT` anterior/siguiente, `SUPER + X` pausa/stop,
