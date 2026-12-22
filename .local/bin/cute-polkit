@@ -1,0 +1,6 @@
+#!/bin/bash
+# Is my dragon (~/.config/quickshell/overview/CuteGate.qml) the one asking for the admin password?   cute-polkit [status]
+case $(qs -c overview ipc call gate status 2>/dev/null) in
+    on) echo "the dragon asks for passwords" ;;
+    *) echo "nobody is asking for passwords! (run cute-shell-restart)"; exit 1 ;;
+esac

@@ -1,0 +1,131 @@
+#!/usr/bin/python3 -I
+# burrow-drive: the only thing Burrow may run as root without a password (see 49-burrow-drives.rules).
+# It mounts, unmounts and ejects REMOVABLE drives only (USB sticks, SD cards, phones), always under
+# /run/media/<the calling user>/, with nosuid,nodev. Internal disks are refused: those still ask for a password.
+#   burrow-drive mount DEV | unmount DEV | eject DEV
+import json, os, pwd, re, subprocess, sys
+
+FS_OK = {"vfat", "exfat", "ntfs", "ntfs3", "ext2", "ext3", "ext4", "btrfs", "xfs", "f2fs", "iso9660", "udf", "hfsplus"}
+
+
+def die(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(1)
+
+
+def caller():
+    uid = os.environ.get("PKEXEC_UID")
+    if uid is None or not uid.isdigit():
+        die("run me through pkexec")
+    return pwd.getpwuid(int(uid))
+
+
+def tree():
+    r = subprocess.run(["/usr/bin/lsblk", "-J", "-b", "-o", "NAME,PATH,LABEL,UUID,FSTYPE,MOUNTPOINTS,TYPE,RM,HOTPLUG"],
+                       capture_output=True, text=True)
+    return json.loads(r.stdout).get("blockdevices", [])
+
+
+def find(dev):
+    """the device, and whether it or anything it sits on is removable; also its top disk"""
+    hit = {}
+
+    def walk(ds, rem, top):
+        for d in ds:
+            r = rem or bool(d.get("rm")) or bool(d.get("hotplug"))
+            t = top or d
+            if d["path"] == dev:
+                hit.update(d=d, rem=r, top=t)
+            walk(d.get("children") or [], r, t)
+
+    walk(tree(), False, None)
+    return hit
+
+
+def mounts_of(d):
+    return [m for m in (d.get("mountpoints") or []) if m]
+
+
+def system_disk(top):
+    """true if any part of this disk holds /, /boot, /home, /efi or swap"""
+    def walk(d):
+        if any(m in ("/", "/boot", "/home", "/efi", "/boot/efi", "[SWAP]") for m in mounts_of(d)):
+            return True
+        return any(walk(c) for c in d.get("children") or [])
+    return walk(top)
+
+
+def check(dev):
+    if not re.fullmatch(r"/dev/[A-Za-z0-9_./-]+", dev) or ".." in dev:
+        die("not a drive")
+    h = find(dev)
+    if not h:
+        die("that drive is gone")
+    if not h["rem"] or system_disk(h["top"]):
+        die("not a removable drive")
+    return h
+
+
+def main():
+    if len(sys.argv) != 3:
+        die("usage: burrow-drive mount|unmount|eject DEV")
+    what, dev = sys.argv[1], sys.argv[2]
+    u = caller()
+    base = f"/run/media/{u.pw_name}"
+    h = check(dev)
+    d = h["d"]
+    if what == "mount":
+        fs = d.get("fstype") or ""
+        if fs not in FS_OK:
+            die(f"can't open {fs or 'this kind of'} drive")
+        if mounts_of(d):
+            print(mounts_of(d)[0])
+            return
+        label = re.sub(r"[^\w .,()+-]", "_", d.get("label") or d.get("uuid") or os.path.basename(dev)).strip(" .") or "drive"
+        mp, n = f"{base}/{label}", 1
+        while os.path.ismount(mp) or (os.path.exists(mp) and os.listdir(mp)):
+            n += 1
+            mp = f"{base}/{label} {n}"
+        os.makedirs(base, mode=0o755, exist_ok=True)
+        os.makedirs(mp, exist_ok=True)
+        opts = "rw,nosuid,nodev,relatime"
+        if fs in ("vfat", "exfat", "ntfs", "ntfs3"):
+            opts += f",uid={u.pw_uid},gid={u.pw_gid}"
+            if fs == "ntfs":
+                fs = "ntfs3"
+        r = subprocess.run(["/usr/bin/mount", "-t", fs, "-o", opts, dev, mp], capture_output=True, text=True)
+        if r.returncode:
+            try:
+                os.rmdir(mp)
+            except OSError:
+                pass
+            die((r.stderr.strip().splitlines() or ["couldn't open the drive"])[-1])
+        print(mp)
+    elif what in ("unmount", "eject"):
+        targets = [h["top"]] if what == "eject" else [d]
+        mps = []
+
+        def walk(x):
+            mps.extend(mounts_of(x))
+            for c in x.get("children") or []:
+                walk(c)
+        for t in targets:
+            walk(t)
+        for m in mps:
+            if not m.startswith(base + "/"):
+                die(f"{m} wasn't opened by Burrow")
+        for m in mps:
+            r = subprocess.run(["/usr/bin/umount", m], capture_output=True, text=True)
+            if r.returncode:
+                die((r.stderr.strip().splitlines() or ["something is still using it"])[-1])
+            try:
+                os.rmdir(m)
+            except OSError:
+                pass
+        if what == "eject":
+            subprocess.run(["/usr/bin/eject", h["top"]["path"]], capture_output=True)
+    else:
+        die("usage: burrow-drive mount|unmount|eject DEV")
+
+
+main()

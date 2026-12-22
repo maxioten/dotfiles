@@ -212,3 +212,15 @@ window#waybar {
 .modules-right > widget:last-child > #custom-power {
     margin-right: 0;
 }
+
+/* Pill de musica: la nota late mientras suena (clase playing que manda music-pill.sh) */
+#custom-mpd.playing {
+    animation: music-pulse 0.9s ease-in-out infinite alternate;
+}
+#custom-mpd.paused {
+    opacity: 0.72;
+}
+@keyframes music-pulse {
+    from { color: #d3815b; }
+    to   { color: #ffb86c; }
+}

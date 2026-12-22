@@ -1,0 +1,12 @@
+#!/bin/sh
+# Screen-share picker for xdg-desktop-portal-hyprland (see ~/.config/hypr/xdph.conf).
+# Shares the focused screen straight away, so Vesktop/Discord only shows its own dialog.
+# Press Super+Shift+W first (arms it for 60 s) to get the normal picker for a window or region.
+flag="${XDG_RUNTIME_DIR:-/tmp}/share-picker-ask"
+if [ -e "$flag" ] && [ $(( $(date +%s) - $(stat -c %Y "$flag") )) -lt 60 ]; then
+    rm -f "$flag"
+    exec hyprland-share-picker "$@"
+fi
+mon=$(hyprctl monitors -j | python3 -c 'import json,sys; m=json.load(sys.stdin); print(next((x["name"] for x in m if x.get("focused")), m[0]["name"] if m else ""))')
+[ -n "$mon" ] || exec hyprland-share-picker "$@"
+echo "[SELECTION]/screen:$mon"

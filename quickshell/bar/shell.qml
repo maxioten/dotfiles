@@ -363,12 +363,12 @@ PanelWindow {
             theme: root.theme
             icon: "\uf001"
             value: mpd.text
-            valueMaxWidth: root.themeName === "orange" ? 280 : 220
-            onActivated: Quickshell.execDetached(["mpc", "toggle"])
+            valueMaxWidth: root.themeName === "orange" ? 280 : 240
+            onActivated: Quickshell.execDetached(["qs", "-c", "music", "ipc", "call", "music", "toggle"])
 
             ExecText {
                 id: mpd
-                command: "state=$(mpc status '%state%' 2>/dev/null); case \"$state\" in playing|paused) f=$(mpc current -f '%file%' 2>/dev/null); echo \"${f##*/}\";; *) echo 'sin música';; esac"
+                command: "$HOME/.config/hypr/scripts/music-pill.sh --plain"
                 interval: 1000
             }
         }

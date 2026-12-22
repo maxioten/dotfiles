@@ -1,0 +1,145 @@
+{
+ "_": "Kirby lock screen keyframes by sun elevation. sky = tone ramp [upper, lower, trees light, trees dark]; origW = how much of the original (night) sky; moon = moon/stars visibility; beam = sunlight patch from the star window (morning/afternoon side by time), beamCol its colour",
+ "keys": [
+  {
+   "e": -90,
+   "up": "#1bb8c3",
+   "lo": "#0084ac",
+   "tl": "#1c5088",
+   "td": "#2a3659",
+   "origW": 1,
+   "moon": 1,
+   "intMul": [
+    0.56,
+    0.56,
+    0.72
+   ],
+   "intDesat": 0.14,
+   "winAmt": 0,
+   "winAdd": "#000000",
+   "glow": 1.35,
+   "beam": 0,
+   "beamCol": "#000000"
+  },
+  {
+   "e": -10,
+   "up": "#1bb8c3",
+   "lo": "#0084ac",
+   "tl": "#1c5088",
+   "td": "#2a3659",
+   "origW": 1,
+   "moon": 1,
+   "intMul": [
+    0.6,
+    0.6,
+    0.75
+   ],
+   "intDesat": 0.12,
+   "winAmt": 0,
+   "winAdd": "#000000",
+   "glow": 1.3,
+   "beam": 0,
+   "beamCol": "#000000"
+  },
+  {
+   "e": -4,
+   "up": "#24306e",
+   "lo": "#a8689a",
+   "tl": "#3a2f62",
+   "td": "#261f45",
+   "origW": 0.35,
+   "moon": 0.6,
+   "intMul": [
+    0.74,
+    0.7,
+    0.86
+   ],
+   "intDesat": 0.06,
+   "winAmt": 0.05,
+   "winAdd": "#04030a",
+   "glow": 1.05,
+   "beam": 0,
+   "beamCol": "#000000"
+  },
+  {
+   "e": 1,
+   "up": "#4f5bb0",
+   "lo": "#f49a84",
+   "tl": "#4a3460",
+   "td": "#2e2448",
+   "origW": 0,
+   "moon": 0.15,
+   "intMul": [
+    0.94,
+    0.84,
+    0.86
+   ],
+   "intDesat": 0.0,
+   "winAmt": 0.1,
+   "winAdd": "#0c0504",
+   "glow": 0.75,
+   "beam": 0.55,
+   "beamCol": "#ff9a7a"
+  },
+  {
+   "e": 8,
+   "up": "#5f9be0",
+   "lo": "#f4c99c",
+   "tl": "#55705c",
+   "td": "#3d5148",
+   "origW": 0,
+   "moon": 0,
+   "intMul": [
+    1.08,
+    0.99,
+    0.9
+   ],
+   "intDesat": 0.0,
+   "winAmt": 0.12,
+   "winAdd": "#0e0904",
+   "glow": 0.45,
+   "beam": 0.85,
+   "beamCol": "#ffc27a"
+  },
+  {
+   "e": 20,
+   "up": "#4a98e6",
+   "lo": "#b4def6",
+   "tl": "#4f8f5c",
+   "td": "#3b6c4b",
+   "origW": 0,
+   "moon": 0,
+   "intMul": [
+    1.16,
+    1.13,
+    1.08
+   ],
+   "intDesat": 0.0,
+   "winAmt": 0.12,
+   "winAdd": "#0a0a08",
+   "glow": 0.25,
+   "beam": 0.6,
+   "beamCol": "#ffe7c4"
+  },
+  {
+   "e": 90,
+   "up": "#3f8fe4",
+   "lo": "#acdaf5",
+   "tl": "#539a60",
+   "td": "#3d7350",
+   "origW": 0,
+   "moon": 0,
+   "intMul": [
+    1.22,
+    1.2,
+    1.17
+   ],
+   "intDesat": 0.0,
+   "winAmt": 0.12,
+   "winAdd": "#0c0c0a",
+   "glow": 0.18,
+   "beam": 0.4,
+   "beamCol": "#fff4e2"
+  }
+ ]
+}

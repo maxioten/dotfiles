@@ -1,0 +1,12 @@
+#!/usr/bin/env zsh
+last=""
+while true; do
+  cur=$(powerprofilesctl get)
+  if [[ "$cur" != "$last" ]]; then
+    if [[ "$cur" == "performance" ]]; then
+      hyprctl keyword render:direct_scanout 1
+    fi
+    last="$cur"
+  fi
+  sleep 2
+done

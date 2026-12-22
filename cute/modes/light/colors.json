@@ -1,0 +1,39 @@
+{
+  "name": "Strawberry Milk",
+  "colors": {
+    "crust": "#fce4ee",
+    "mantle": "#fbdbe8",
+    "base": "#fdedf3",
+    "surface0": "#fff7fa",
+    "surface1": "#f9d5e4",
+    "surface2": "#f2c0d6",
+    "overlay0": "#a3628b",
+    "overlay1": "#8f5179",
+    "overlay2": "#7b4268",
+    "subtext0": "#663257",
+    "subtext1": "#57274a",
+    "text": "#3d1233",
+    "red": "#c81956",
+    "blue": "#2f63d2",
+    "sapphire": "#126e94",
+    "maroon": "#bb2a49",
+    "pink": "#bc237c",
+    "green": "#167a3c",
+    "mauve": "#7a3dd6",
+    "peach": "#b6460b",
+    "yellow": "#8c5d00",
+    "teal": "#087466"
+  },
+  "pastel": {
+    "red": "#f0648f",
+    "pink": "#f27fc0",
+    "mauve": "#9d72ec",
+    "peach": "#f8915a",
+    "yellow": "#f5b935",
+    "teal": "#36bfa4",
+    "blue": "#5a92ec",
+    "green": "#5cc27f",
+    "maroon": "#e5587a",
+    "sapphire": "#3fa7dc"
+  }
+}

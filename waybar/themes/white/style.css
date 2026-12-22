@@ -238,3 +238,15 @@ window#waybar.hidden {
     background-color: #b3261e;
     border-radius: 4px;
 }
+
+/* Pill de musica: la nota late mientras suena (clase playing que manda music-pill.sh) */
+#custom-mpd.playing {
+    animation: music-pulse 0.9s ease-in-out infinite alternate;
+}
+#custom-mpd.paused {
+    opacity: 0.72;
+}
+@keyframes music-pulse {
+    from { color: #111111; }
+    to   { color: #b3261e; }
+}

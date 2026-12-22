@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Colours my apps (kitty, GTK, Qt, Zen, Firefox, fuzzel, fzf, neovim, vim, starship, wofi, fastfetch, cava) from
+~/.config/cute/colors.json, the way Serpantinum used to: the palette becomes Material roles, then matugen fills
+each app's template (~/.local/share/cute-apptheme/apps/*, engine apptheme.py kept from Serpantinum).
+   cute-apptheme [--force]      (run by cute-colors and theme-toggle after a change)"""
+import json, os, subprocess, sys
+H = os.path.expanduser("~"); D = H + "/.local/share/cute-apptheme"; ST = H + "/.local/state/cute"
+APPS = ["cava", "fastfetch", "firefox", "fuzzel", "fzf", "gtk", "kitty", "neovim", "qt", "starship", "vim", "wofi", "zen-browser"]
+c = json.load(open(H + "/.config/cute/colors.json"))
+def lum(h):
+    h = h.lstrip("#")[:6]; r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b
+mode = "light" if lum(c["base"]) > 0.5 else "dark"
+on = lambda h: (c["text"] if mode == "light" else c["crust"]) if lum(h) > 0.5 else (c["surface0"] if mode == "light" else c["text"])
+m = dict(surface_container_lowest=c["base"], surface_container_low=c["mantle"], surface=c["crust"], surface_container=c["surface0"],
+         surface_container_high=c["surface1"], surface_container_highest=c["surface2"], surface_variant=c["surface1"], on_surface=c["text"],
+         on_surface_variant=c["subtext0"], outline=c["subtext1"], inverse_surface=c["overlay0"], inverse_on_surface=c["crust"], background=c["crust"],
+         on_background=c["text"], surface_dim=c["crust"], surface_bright=c["surface1"], outline_variant=c["surface2"], shadow="#000000", scrim="#000000",
+         surface_tint=c["blue"], source_color=c["blue"], primary=c["blue"], primary_container=c["sapphire"], secondary=c["green"], secondary_container=c["yellow"],
+         tertiary=c["peach"], tertiary_container=c["pink"], error=c["red"], error_container=c["maroon"], primary_fixed=c["sapphire"], secondary_fixed=c["yellow"],
+         tertiary_fixed=c["pink"], primary_fixed_dim=c["blue"], secondary_fixed_dim=c["green"], tertiary_fixed_dim=c["peach"], inverse_primary=c["mauve"])
+if mode == "light":     # light mode has real hues (blue is blue): keep pink the main colour, the others as colourful helpers
+    m.update(primary=c["red"], surface_tint=c["red"], source_color=c["red"], primary_container=c["pink"], primary_fixed=c["pink"],
+             primary_fixed_dim=c["red"], secondary=c["mauve"], secondary_container=c["surface2"], secondary_fixed=c["mauve"],
+             secondary_fixed_dim=c["blue"], tertiary=c["teal"], tertiary_container=c["peach"], tertiary_fixed=c["peach"],
+             tertiary_fixed_dim=c["teal"], inverse_primary=c["blue"], outline=c["overlay0"])
+for r in ("primary", "secondary", "tertiary", "error"):
+    m["on_" + r] = on(m[r]); m["on_" + r + "_container"] = on(m[r + "_container"])
+for r in ("primary", "secondary", "tertiary"):
+    m["on_" + r + "_fixed"] = on(m[r + "_fixed"]); m["on_" + r + "_fixed_variant"] = on(m[r + "_fixed_dim"])
+pal = {"colors": {k: {x: {"hex": v, "color": v} for x in ("default", "dark", "light")} for k, v in m.items()}, "mode": mode, "is_dark_mode": mode == "dark"}
+os.makedirs(ST + "/matugen", exist_ok=True)
+json.dump(pal, open(ST + "/matugen/palette.json", "w"))
+json.dump({"theme": {"apps": APPS, "mode": mode}}, open(ST + "/apptheme-settings.json", "w"))
+env = dict(os.environ, QS_STATE_DIR=ST, QS_SETTINGS=ST + "/apptheme-settings.json", CUTE_APPTHEME_BUILTIN=D + "/apps")
+cmd = [sys.executable, D + "/apptheme.py", "apply", "--enabled", ",".join(APPS), "--mode", mode] + (["--force"] if "--force" in sys.argv else [])
+r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+out = r.stdout.strip()
+try:
+    j = json.loads(out); bad = [a for a in j.get("apps", []) if isinstance(a, dict) and a.get("ok") is False]
+    print("apps coloured" + (" (trouble: " + ", ".join(str(a.get("id")) + " " + str(a.get("error")) for a in bad) + ")" if bad else ""))
+except Exception:
+    print(out or r.stderr.strip()[:300])
+if mode == "light":     # the terminal: real, readable colours on the pink paper, and a pink selection (not gold)
+    k = H + "/.config/kitty/themes/cute.conf"
+    if os.path.exists(k):
+        t = dict(background=c["crust"], selection_background=c["surface2"], selection_foreground=c["text"], cursor=c["red"], cursor_text_color=c["surface0"],
+                 color0=c["subtext1"], color8=c["overlay1"], color1=c["red"], color9=c["maroon"], color2=c["green"], color10=c["teal"],
+                 color3=c["yellow"], color11=c["peach"], color4=c["blue"], color12=c["sapphire"], color5=c["pink"], color13=c["mauve"],
+                 color6=c["teal"], color14=c["sapphire"], color7=c["overlay2"], color15=c["subtext0"], url_color=c["blue"])
+        lines = [l for l in open(k).read().splitlines() if l.split(" ")[0] not in t]
+        open(k, "w").write("\n".join(lines + [f"{a:<24}{b}" for a, b in t.items()]) + "\n")
+        subprocess.run(["sh", "-c", "pkill -USR1 -x kitty; pkill -USR1 -x .kitty-wrapped; true"])
+sys.exit(r.returncode)

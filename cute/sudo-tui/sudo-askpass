@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""sudo-askpass: a Quickshell password popup: my dragon card (~/.config/quickshell/overview/askpass.qml),
+or the older plain one (~/.config/quickshell/askpass/shell.qml) if that file is missing.
+
+Used when there's no terminal for the TUI (e.g. sudo run from a script or from a
+keybind). Background/text follow your live kitty palette (SUPER+T light/dark),
+pink accents, red "Wrong password" line on retry. The password comes back
+through a FIFO in a private 0700 dir under $XDG_RUNTIME_DIR, never a file.
+"""
+import glob
+import select
+import shutil
+import tempfile
+import os
+import re
+import subprocess
+import sys
+import time
+
+# Same text as sudo-askpass-tui
+TITLE = "Administrator privileges required"
+BODY = "Enter your sudo password to continue"
+HINT = "Press Enter to authenticate or Esc to go back"
+RETRY = "Wrong password, try again"
+MASK = "•"
+
+KITTY = os.path.expanduser("~/.config/kitty/themes/cute.conf")
+RUNTIME = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
+
+
+def palette():
+    c = {"foreground": "fff2f6", "background": "5c3647", "color1": "ff8fb1",
+         "color3": "ffc39f", "color8": "f8d8e2"}
+    try:
+        for line in open(KITTY):
+            m = re.match(r"\s*(\w+)\s+#([0-9a-fA-F]{6})\b", line)
+            if m and m.group(1) in c:
+                c[m.group(1)] = m.group(2).lower()
+    except OSError:
+        pass
+    return c
+
+
+def asked():
+    """what sudo is about to run, from sudo's own command line (our parent)"""
+    try:
+        a = open(f"/proc/{os.getppid()}/cmdline", "rb").read().decode(errors="replace").split("\0")
+    except OSError:
+        return ""
+    a = [x for x in a if x][1:]
+    takes = set("ugpCDhrtTUR")
+    while a and a[0].startswith("-") and a[0] != "--":
+        o = a.pop(0)
+        if len(o) == 2 and o[1] in takes and a:
+            a.pop(0)
+    if a and a[0] == "--":
+        a.pop(0)
+    while a and "=" in a[0] and not a[0].startswith("/"):
+        a.pop(0)            # VAR=value
+    return " ".join(a)[:200]
+
+
+def main():
+    # no desktop to draw on (a tty, ssh): the terminal TUI instead
+    if not os.environ.get("WAYLAND_DISPLAY") or not shutil.which("qs"):
+        tui = os.path.expanduser("~/.local/bin/sudo-askpass-tui")
+        if os.access(tui, os.X_OK):
+            os.execv(tui, [tui] + sys.argv[1:])
+    # sudo re-runs us after a wrong password with the same parent (sudo).
+    stamp = os.path.join(RUNTIME, f"sudo-askpass-{os.getppid()}.stamp")
+    for old in glob.glob(os.path.join(RUNTIME, "sudo-askpass-*.stamp")):
+        try:
+            if time.time() - os.path.getmtime(old) > 600:
+                os.unlink(old)
+        except OSError:
+            pass
+    retry = os.path.exists(stamp) and time.time() - os.path.getmtime(stamp) < 60
+    tries = 0
+    if retry:
+        try:
+            tries = int(open(stamp).read().strip() or "0") + 1
+        except (OSError, ValueError):
+            tries = 1
+
+    c = palette()
+    d = tempfile.mkdtemp(prefix="askpass-", dir=RUNTIME)   # 0700
+    fifo = os.path.join(d, "pw")
+    os.mkfifo(fifo, 0o600)
+    env = dict(os.environ, ASKPASS_FIFO=fifo, ASKPASS_RETRY="1" if retry else "0",
+               ASKPASS_TRIES=str(tries), ASKPASS_CMD=asked(), ASKPASS_SUDO=str(os.getppid()),
+               ASKPASS_BG=c["background"], ASKPASS_FG=c["foreground"],
+               __EGL_VENDOR_LIBRARY_FILENAMES="/usr/share/glvnd/egl_vendor.d/50_mesa.json")
+    qml = os.path.expanduser("~/.config/quickshell/overview/askpass.qml")
+    if not os.path.exists(qml):
+        qml = os.path.expanduser("~/.config/quickshell/askpass/shell.qml")
+    data = b""
+    try:
+        # O_RDWR: we hold a writer end ourselves, so there's never a spurious EOF
+        fd = os.open(fifo, os.O_RDWR | os.O_NONBLOCK)
+        qs = subprocess.Popen(["qs", "-p", qml], env=env, stdin=subprocess.DEVNULL, start_new_session=True,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        while b"\n" not in data:
+            ready, _, _ = select.select([fd], [], [], 0.2)
+            if ready:
+                data += os.read(fd, 4096)
+            elif qs.poll() is not None:
+                ready, _, _ = select.select([fd], [], [], 0.1)   # last bytes written just before exit
+                if ready:
+                    data += os.read(fd, 4096)
+                break
+        os.close(fd)
+        # the pop-up stays on its own a moment, watching how sudo takes the password (door opens / steps aside)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    pw = data.decode(errors="replace").split("\n")[0]
+    ok = bool(pw)
+    if not ok:
+        try:
+            os.unlink(stamp)
+        except OSError:
+            pass
+        return 1
+    with open(stamp, "w") as f:
+        f.write(str(tries))
+    sys.stdout.write(pw + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,340 @@
+
+/* ===== LIGHT "CANDY": readable text everywhere ===== */
+.theme-dark, .theme-light, .visual-refresh, :root, .theme-darker, .theme-midnight {
+  color-scheme: light !important;
+  --text-normal: @text !important; --text-default: @text !important; --text-strong: @text !important;
+  --text-primary: @text !important; --header-primary: @text !important; --interactive-active: @text !important;
+  --interactive-text-active: @text !important; --interactive-text-hover: @text !important;
+  --text-secondary: @subtext0 !important; --text-muted: @subtext0 !important; --text-subtle: @subtext0 !important;
+  --text-tertiary: @overlay1 !important; --channels-default: @subtext0 !important;
+  --interactive-text-default: @subtext0 !important; --interactive-normal: @red !important;
+  --text-link: @blue !important; --mention-foreground: @mauve !important; --mention-background: @lav !important;
+  --brand-500: @red !important; --brand-530: @pink !important; --brand-560: @pink !important;
+  --brand-experiment: @red !important; --brand-experiment-560: @pink !important;
+  --background-brand: @red !important; --bg-brand: @red !important;
+  --control-brand-foreground: @red !important; --control-brand-foreground-new: @red !important;
+  --background-modifier-hover: @bubble !important; --background-modifier-selected: @lav !important;
+  --background-message-hover: rgba(226,205,250,.35) !important;
+  --background-mentioned: rgba(250,234,180,.6) !important; --background-mentioned-hover: @butter !important;
+  --info-warning-foreground: @yellow !important;
+}
+[class*="username_"]:not([style*="color"]),
+[class*="titleWrapper"] h1, [class*="titleWrapper"] [class*="title"],
+[class*="panelTitleContainer"], [class*="panelTitleContainer"] *,
+[class*="nameTag"] [class*="title"], [class*="panelSubtextContainer"] * { color: @text !important; }
+
+/* selected / hovered rows: lavender + bubblegum */
+[class*="interactive_"][class*="selected"], [class*="interactiveSelected"],
+[class*="modeSelected"] [class*="link"] { background-color: @lav !important; }
+[class*="interactiveSelected"] *, [class*="modeSelected"] * { color: @text !important; }
+[class*="interactive_"]:hover:not([class*="selected"]) { background-color: @bubble !important; }
+
+/* sidebar nav: every item its own color */
+a[href="/channels/@me"] svg { color: @mauve !important; }
+a[href="/store"] svg { color: @pink !important; }
+a[href="/shop"] svg { color: @blue !important; }
+a[href*="quest"] svg { color: @green !important; }
+
+/* chat header toolbar icons cycle through the rainbow */
+[class*="toolbar"] > :nth-child(5n+1) svg { color: @blue !important; }
+[class*="toolbar"] > :nth-child(5n+2) svg { color: @green !important; }
+[class*="toolbar"] > :nth-child(5n+3) svg { color: @red !important; }
+[class*="toolbar"] > :nth-child(5n+4) svg { color: @mauve !important; }
+[class*="toolbar"] > :nth-child(5n+5) svg { color: @peach !important; }
+
+/* message box buttons: gift / gif / sticker / emoji / apps */
+[class*="buttons_"] > :nth-child(5n+1) svg { color: @pink !important; }
+[class*="buttons_"] > :nth-child(5n+2) svg { color: @blue !important; }
+[class*="buttons_"] > :nth-child(5n+3) svg { color: @green !important; }
+[class*="buttons_"] > :nth-child(5n+4) svg { color: @peach !important; }
+[class*="buttons_"] > :nth-child(5n+5) svg { color: @mauve !important; }
+[class*="channelTextArea"] [class*="scrollableContainer"], [class*="channelTextArea"] > div {
+  background-color: @surface0 !important;
+}
+
+/* user panel: mic pink, headphones blue, settings purple */
+[class*="panels"] button[aria-label*="ute"], [class*="panels"] [role="switch"][aria-label*="ute"] { color: @red !important; }
+[class*="panels"] button[aria-label*="eafen"], [class*="panels"] [role="switch"][aria-label*="eafen"] { color: @blue !important; }
+[class*="panels"] button[aria-label*="Settings"] { color: @mauve !important; }
+[class*="panels"] button:hover, [class*="panels"] [role="button"]:hover,
+[class*="panels"] [role="switch"]:hover { background: @lav !important; color: @text !important; }
+section[class*="panels"] { background-color: @surface0 !important; }
+
+/* pastel buttons with dark text */
+button[class*="searchBar"] { background-color: @sky !important; color: @text !important; }
+[class*="circleIconButton"] { background-color: @mint !important; color: @green !important; }
+[class*="circleIconButton"] svg, [class*="circleIconButton"] path { fill: @green !important; color: @green !important; }
+[data-list-item-id="guildsnav___home"] [class*="childWrapper"],
+[class*="tutorialContainer"] [class*="childWrapper"] { background-color: @red !important; color: @surface0 !important; }
+[class*="textBadge"], [class*="premiumBadge"], [class*="newBadge"], [class*="promoBadge"] {
+  background-color: @butter !important; color: @yellow !important;
+}
+[class*="textBadge"] svg, [class*="textBadge"] path { fill: @yellow !important; }
+[class*="numberBadge"] { background-color: @red !important; color: @surface0 !important; }
+button[class*="colorPrimary"][class*="lookFilled"], button[class*="lookFilled"][class*="colorBrand"] {
+  background-color: @red !important; color: @surface0 !important;
+}
+
+/* code blocks, embeds, quotes */
+code, pre code, [class*="markup"] code { background-color: @lav !important; color: @text !important; border-color: @surface2 !important; }
+[class*="embedFull"] { background-color: @surface0 !important; }
+[class*="blockquoteDivider"] { background-color: @mauve !important; }
+::-webkit-scrollbar-thumb { background: @surface2 !important; }
+::selection { background: @butter; color: @text; }
+
+/* ---- v2: no dark blobs — candy pink fills, dark text ---- */
+[data-list-item-id="guildsnav___home"] [class*="childWrapper"],
+[class*="tutorialContainer"] [class*="childWrapper"] { background-color: @hot !important; color: @text !important; }
+[class*="numberBadge"] { background-color: @hot !important; color: @red !important; font-weight: 700 !important; }
+button[class*="colorPrimary"][class*="lookFilled"], button[class*="lookFilled"][class*="colorBrand"],
+button[class*="colorBrand"] {
+  background-color: @hot !important; color: @text !important;
+}
+.theme-dark, .theme-light, .visual-refresh, :root, .theme-darker, .theme-midnight {
+  --button-filled-brand-background: @hot !important; --button-filled-brand-background-hover: @bubble !important;
+  --button-filled-brand-text: @text !important; --button-filled-brand-background-active: @lav !important;
+  --control-brand-background-default: @hot !important; --control-brand-text-default: @text !important;
+}
+
+/* ---- v4: subtle dividers, like ZapZap ---- */
+.theme-dark, .theme-light, .visual-refresh, :root, .theme-darker, .theme-midnight {
+  --border-subtle: @line !important; --border-normal: @line !important; --border-faint: @line !important;
+  --background-modifier-accent: @line !important; --app-border-frame: @line !important;
+  --divider-strong: @line !important; --divider-subtle: @line !important;
+}
+nav[class*="guilds"] { border-right: 1px solid @line !important; }
+[class*="sidebar_"] { border-right: 1px solid @line !important; }
+section[class*="title_"] { border-bottom: 1px solid @line !important; box-shadow: none !important; }
+[class*="membersWrap"], [class*="profilePanel"] { border-left: 1px solid @line !important; }
+[class*="menu_"], [role="menu"], [class*="popout_"] { border: 1px solid @line !important; box-shadow: 0 4px 14px rgba(44,15,31,.12) !important; }
+/* Add Friend + other brand buttons: candy pink, not blue */
+[class*="addFriend"], button[class*="addFriend"] { background-color: @hot !important; color: @text !important; }
+
+/* ---- v5: calls & screenshare — pink instead of black ---- */
+[class*="callContainer_"], [class*="callContainer_"] * { --black: @mantle !important; }
+[class*="callContainer_"], [class*="tileContainer_"], [class*="videoCont_"],
+.video_JIpOwA, .video_arQWk8, .videoDev_APCwFf, [class*="videoWrapper_"] { background: @mantle !important; }
+[class*="tileContainer_"]:hover { background: @surface1 !important; }
+[class*="callContainer_"] [class*="title_"], [class*="callContainer_"] h1, [class*="callContainer_"] h2 { color: @text !important; }
+
+/* call control bar: every button the same candy pink, dark icon */
+[class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"], [class*="colorable_"]),
+[class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"], [class*="colorable_"]):is(:hover, [class*="active_"], [class*="popoutOpen_"]) {
+  background: @hot !important; box-shadow: none !important;
+}
+[class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"], [class*="colorable_"]):hover { background: @bubble !important; }
+[class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"], [class*="colorable_"]),
+[class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"], [class*="colorable_"]) :is(svg, [class*="centerIcon_"]) { color: @text !important; }
+[class*="callContainer_"] [class*="redGlow_"], [class*="callContainer_"] [class*="redGlow_"] :is(svg, [class*="centerIcon_"]),
+[class*="callContainer_"] [class*="disconnect_"], [class*="callContainer_"] [class*="disconnect_"] :is(svg, [class*="centerIcon_"]) { color: @red !important; }
+
+/* user panel: mute / deafen / settings — just icons, no squares */
+section[class*="panels"] :is([class*="audioButtonParent_"], [class*="audioButtonParent_"] > *, [class*="buttonChevron_"],
+  button[aria-label*="ute"], button[aria-label*="eafen"], button[aria-label*="Settings"],
+  [role="switch"][aria-label*="ute"], [role="switch"][aria-label*="eafen"]),
+section[class*="panels"] :is([class*="audioButtonParent_"], [class*="audioButtonParent_"] > *, [class*="buttonChevron_"],
+  button[aria-label*="ute"], button[aria-label*="eafen"], button[aria-label*="Settings"],
+  [role="switch"][aria-label*="ute"], [role="switch"][aria-label*="eafen"]):is(:hover, [class*="redGlow_"], [class*="popoutOpen_"]) {
+  background: transparent !important; box-shadow: none !important; border: none !important;
+}
+section[class*="panels"] button[aria-label*="Settings"] { color: @mauve !important; }
+section[class*="panels"] [class*="buttonChevron_"] { color: @subtext0 !important; }
+
+/* ---- v6: calls — every 'black' layer becomes candy pink ---- */
+[class*="callContainer_"], [class*="callContainer_"] *, [class*="pictureInPicture"], [class*="pictureInPicture"] * {
+  --black-hsl: 336 70% 86% !important; --black: @mantle !important; --black-500: @mantle !important;
+  --opacity-black-1-hsl: 336 70% 86% !important; --opacity-black-4-hsl: 336 70% 86% !important; --opacity-black-8-hsl: 336 70% 86% !important; --opacity-black-12-hsl: 336 70% 86% !important; --opacity-black-16-hsl: 336 70% 86% !important; --opacity-black-20-hsl: 336 70% 86% !important; --opacity-black-24-hsl: 336 70% 86% !important; --opacity-black-28-hsl: 336 70% 86% !important; --opacity-black-32-hsl: 336 70% 86% !important; --opacity-black-36-hsl: 336 70% 86% !important; --opacity-black-40-hsl: 336 70% 86% !important; --opacity-black-44-hsl: 336 70% 86% !important; --opacity-black-48-hsl: 336 70% 86% !important; --opacity-black-52-hsl: 336 70% 86% !important; --opacity-black-56-hsl: 336 70% 86% !important; --opacity-black-60-hsl: 336 70% 86% !important; --opacity-black-64-hsl: 336 70% 86% !important; --opacity-black-68-hsl: 336 70% 86% !important; --opacity-black-72-hsl: 336 70% 86% !important; --opacity-black-76-hsl: 336 70% 86% !important; --opacity-black-80-hsl: 336 70% 86% !important; --opacity-black-84-hsl: 336 70% 86% !important; --opacity-black-88-hsl: 336 70% 86% !important; --opacity-black-92-hsl: 336 70% 86% !important; --opacity-black-96-hsl: 336 70% 86% !important; 
+  --primary-600: @surface1 !important; --primary-630: @surface1 !important; --primary-660: @surface1 !important;
+  --primary-700: @surface0 !important; --primary-800: @surface0 !important; --primary-900: @surface0 !important;
+  --background-base-lowest: @mantle !important; --background-mod-strong: @surface1 !important;
+  --control-overlay-secondary-background-default: @hot !important; --control-overlay-secondary-background-hover: @bubble !important;
+  --control-overlay-secondary-background-active: @lav !important;
+  --control-overlay-secondary-text-default: @text !important; --control-overlay-secondary-text-hover: @text !important;
+  --control-overlay-secondary-icon-default: @text !important; --control-overlay-secondary-icon-hover: @text !important;
+  --control-overlay-primary-background-default: @hot !important; --control-overlay-primary-background-hover: @bubble !important;
+  --control-overlay-primary-text-default: @text !important; --control-overlay-primary-icon-default: @text !important;
+}
+/* no shading bands over the call — flat and clean */
+[class*="gradientContainer_"], [class*="gradientTop_"], [class*="gradientBottom_"], [class*="videoControls_"],
+[class*="videoContOverlay_"], [class*="videoFooterContGradient_"], [class*="captionGradient_"], [class*="tileOwner_"],
+[class*="callContainer_"] [class*="bottomGradient_"], [class*="pipHeaderContent"] { background: none !important; background-image: none !important; }
+/* video tiles + labels */
+[class*="callContainer_"] :is([class*="tile_"], [class*="tileContainer_"], [class*="videoWrapper_"], [class*="video_"], [class*="streamPreview_"]) { background-color: @surface0 !important; }
+[class*="callContainer_"] :is([class*="overlayTitle_"], [class*="overlayBottom_"], [class*="activityAction_"], [class*="streamInfoContainer_"],
+  [class*="videoOverlay_"], [class*="callDurationPlated_"], [class*="overlayText_"], [class*="voiceWidgetContainer_"]) {
+  background-color: @bubble !important; color: @text !important;
+}
+[class*="callContainer_"] :is([class*="overlayTitle_"], [class*="overlayBottom_"], [class*="activityAction_"]) :is(*, svg) { color: @text !important; }
+/* empty-call buttons (Invite to Voice / Choose Activity) */
+[class*="callContainer_"] button:not([class*="centerButton_"]):not([class*="contextMenuNub_"]):not([class*="colorable_"]):has(> div, > span) {
+  background-color: @hot !important; color: @text !important; border: none !important;
+}
+[class*="callContainer_"] button:not([class*="centerButton_"]):not([class*="contextMenuNub_"]):not([class*="colorable_"]):has(> div, > span):hover { background-color: @bubble !important; }
+[class*="callContainer_"] button:not([class*="centerButton_"]):not([class*="contextMenuNub_"]):not([class*="colorable_"]) :is(span, div) { color: @text !important; }
+
+/* ---- v7: avatar-coloured tiles, empty voice channel, unread pills, badge glow ---- */
+/* Discord paints each tile with the avatar's colour inline — keep tiles pastel */
+[class*="callContainer_"] [style*="background-color"]:not([class*="avatar"]):not(img):not([class*="activity"]):not([class*="Activity"]) {
+  background-color: @surface0 !important;
+}
+/* only the little name pill gets a fill, not the whole bottom strip */
+[class*="callContainer_"] [class*="overlayBottom_"] { background: transparent !important; }
+[class*="callContainer_"] [class*="overlayTitle_"] { background-color: @bubble !important; border-radius: 8px !important; }
+/* empty voice channel: animated indigo/black backdrop -> soft candy */
+:root, .theme-dark, .theme-light, .visual-refresh, .theme-darker, .theme-midnight {
+  --bg-animated-gradient-background-not-black: @mantle !important;
+  --bg-animated-gradient-background-indigo-1: @lav !important; --bg-animated-gradient-background-indigo-2: @sky !important;
+  --bg-animated-gradient-background-pink-1: @bubble !important;
+}
+[class*="gradientBackground_"]:not([class*="boxContainer_"]):not([class*="backgroundColor_"]) { background-color: @mantle !important; }
+[class*="backgroundDark_"], [class*="leftDarkEllipse_"], [class*="rightDarkEllipse_"] { background: @lav !important; opacity: .55 !important; }
+/* unread dots/pills left of servers: raspberry, not black */
+[class*="pill_"] [class*="item_"], [class*="pill_"] span[class*="item_"] { background-color: @red !important; }
+/* mention badges: soft pink pulse glow instead of the dark ring */
+@keyframes cute-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 168, 200, .7); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(249, 168, 200, 0); }
+}
+
+/* ---- v8: animated voice backdrop — flat candy, no blurple/black glows at all ---- */
+[class*="gradientBackground_"]:not([class*="boxContainer_"]):not([class*="backgroundColor_"]) > *, [class*="centerEllipse_"], [class*="leftLightEllipse_"], [class*="rightLightEllipse_"],
+[class*="leftDarkEllipse_"], [class*="rightDarkEllipse_"], [class*="backgroundDark_"], [class*="backgroundLight_"] { display: none !important; }
+[class*="gradientBackground_"]:not([class*="boxContainer_"]):not([class*="backgroundColor_"]) { background: @mantle !important; filter: none !important; }
+*:has(> [class*="gradientBackground_"]:not([class*="boxContainer_"]):not([class*="backgroundColor_"])) { background: @mantle !important; }
+:root, .theme-dark, .theme-light, .visual-refresh, .theme-darker, .theme-midnight { --blurple-49: @lav !important; }
+
+/* ---- v9: found with the live inspector ---- */
+/* empty voice channel: the blue/black glow is a WebGL canvas */
+[class*="pulseGradient_"] canvas, [class*="pulseGradient_"] { display: none !important; }
+/* server unread pills live in wrapper.overlay > span.item */
+[class*="wrapper_"][class*="overlay_"] > span[class*="item_"], .item__o8_Xq { background-color: @red !important; }
+
+/* ---- v10: no near-black icons — jewel colours (found with the live inspector) ---- */
+[class*="iconItem_"][aria-label="Open Chat"], [class*="iconItem_"][aria-label="Open Chat"] svg { color: @blue !important; }
+[class*="iconItem_"][aria-label*="Invite"], [class*="iconItem_"][aria-label*="Invite"] svg { color: @green !important; }
+[class*="iconItem_"][aria-label*="Edit"], [class*="iconItem_"][aria-label*="Edit"] svg { color: @mauve !important; }
+[class*="inviteButton_"], [class*="inviteButton_"] svg { color: @pink !important; }
+[class*="statusDiv_"] svg { color: @peach !important; }
+[class*="titleIcon_"] { color: @red !important; }
+/* call controls: raspberry icons on candy pink */
+[class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"], [class*="colorable_"]),
+[class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"], [class*="colorable_"]) :is(svg, [class*="centerIcon_"]) { color: @red !important; }
+[class*="callContainer_"] [aria-label*="Camera"], [class*="callContainer_"] [aria-label*="Camera"] svg { color: @blue !important; }
+[class*="callContainer_"] [aria-label*="Screen"], [class*="callContainer_"] [aria-label*="Screen"] svg { color: @green !important; }
+[class*="callContainer_"] [aria-label*="Activity"], [class*="callContainer_"] [aria-label*="Activity"] svg { color: @mauve !important; }
+[class*="callContainer_"] [aria-label*="Soundboard"], [class*="callContainer_"] [aria-label*="Soundboard"] svg { color: @peach !important; }
+[class*="rightTrayIcon_"], [class*="rightTrayIcon_"] svg, [aria-label="Show Chat"], [aria-label="Show Chat"] svg { color: @mauve !important; }
+/* empty-call buttons + Voice Connected panel buttons */
+[class*="callContainer_"] button[class*="md_"] svg { color: @mauve !important; }
+section[class*="panels"] [class*="buttonColor_"] svg, section[class*="panels"] button[aria-label*="Krisp"] svg { color: @mauve !important; }
+section[class*="panels"] button[aria-label="Disconnect"] svg { color: @red !important; }
+section[class*="panels"] [class*="buttonColor_"][aria-label*="Soundboard"] svg { color: @peach !important; }
+:is([class*="iconItem_"], [class*="inviteButton_"], [class*="statusDiv_"], [class*="rightTrayIcon_"], [class*="callContainer_"] button[class*="md_"],
+  [class*="callContainer_"] [class*="centerButton_"], [class*="callContainer_"] [class*="contextMenuNub_"]) svg * { color: inherit !important; }
+html body [class*="callContainer_"] button[class*="md_"][class*="hasText_"] svg { color: @mauve !important; }
+html body [class*="callContainer_"] button[class*="md_"][class*="hasText_"] svg * { color: @mauve !important; fill: @mauve !important; }
+html body [aria-label="Show Chat"] svg, html body [class*="rightTrayIcon_"] svg,
+html body [aria-label="Show Chat"] svg > path, html body [class*="rightTrayIcon_"] svg > path { color: @mauve !important; }
+html body [class*="callContainer_"] :is([aria-label="Options"], [aria-label="Full Screen"], [aria-label="Exit Full Screen"]) svg,
+html body [class*="callContainer_"] :is([aria-label="Options"], [aria-label="Full Screen"], [aria-label="Exit Full Screen"]) svg path { color: @mauve !important; }
+
+/* ---- v11 ---- */
+/* Discord home logo + speaker / channel-type icons */
+[data-list-item-id="guildsnav___home"] svg, [data-list-item-id="guildsnav___home"] svg * { color: @red !important; }
+[class*="iconContainer_"] > svg[class*="icon_"], [class*="iconContainer_"] > svg[class*="icon_"] * { color: @red !important; }
+/* Voice Connected panel: same as the call bar — raspberry icons on candy pink */
+section[class*="panels"] :is([class*="buttonColor_"], button[aria-label*="Krisp"], button[aria-label="Disconnect"]) { background-color: @hot !important; }
+section[class*="panels"] :is([class*="buttonColor_"], button[aria-label*="Krisp"], button[aria-label="Disconnect"]):hover { background-color: @bubble !important; }
+html body section[class*="panels"] :is([class*="buttonColor_"], button[aria-label*="Krisp"], button[aria-label="Disconnect"]) svg,
+html body section[class*="panels"] :is([class*="buttonColor_"], button[aria-label*="Krisp"], button[aria-label="Disconnect"]) svg * { color: @red !important; }
+/* call: no tile behind the chat button (top right) */
+html body [aria-label="Show Chat"], html body [aria-label="Hide Chat"] { background: transparent !important; box-shadow: none !important; }
+html body [aria-label="Show Chat"] svg, html body [aria-label="Show Chat"] svg *, html body [aria-label="Hide Chat"] svg, html body [aria-label="Hide Chat"] svg * { color: @mauve !important; }
+/* Friends / Nitro / Shop / Quests: keep colour when selected */
+[class*="linkButton_"] svg * { color: inherit !important; }
+[class*="linkButton_"][class*="selected"] { background-color: @lav !important; }
+[class*="linkButton_"][class*="selected"] :is([class*="name"], [class*="name"] *, a) { color: @red !important; }
+[class*="linkButton_"][class*="selected"] svg, [class*="linkButton_"][class*="selected"] svg * { color: @red !important; }
+/* call shading: keep it, but candy pink */
+html body [class*="callContainer_"] :is([class*="gradientTop_"], [class*="gradientBottom_"]),
+html body [class*="callContainer_"] [class*="gradientContainer_"] {
+  background: none !important;
+  background-image: linear-gradient(rgba(236,120,170,.55), rgba(249,168,200,.35) 45%, rgba(249,168,200,0)) !important;
+}
+/* animated (lottie) icons take their colour from --__lottieIconColor */
+html body section[class*="panels"] :is([class*="buttonColor_"], button[aria-label*="Krisp"], button[aria-label="Disconnect"]),
+html body section[class*="panels"] :is([class*="buttonColor_"], button[aria-label*="Krisp"], button[aria-label="Disconnect"]) * { --__lottieIconColor: @red !important; }
+html body [class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"]),
+html body [class*="callContainer_"] :is([class*="centerButton_"], [class*="contextMenuNub_"]) * { --__lottieIconColor: @red !important; }
+/* friends list: message bubble + more dots */
+[class*="peopleListItem"] [aria-label^="Message"], [class*="peopleListItem"] [aria-label^="Message"] svg,
+[class*="peopleListItem"] [aria-label^="Message"] svg * { color: @blue !important; }
+[class*="peopleListItem"] [aria-label^="More"], [class*="peopleListItem"] [aria-label^="More"] svg,
+[class*="peopleListItem"] [aria-label^="More"] svg * { color: @mauve !important; }
+html body button:is([aria-label="Show Chat"], [aria-label="Hide Chat"]):is([class*="button_"]):is([class*="lookBlank_"]):not([class*="centerButton_"]):not([class*="contextMenuNub_"]):not([class*="colorable_"]),
+html body button:is([aria-label="Show Chat"], [aria-label="Hide Chat"]):is([class*="button_"]):is([class*="lookBlank_"]):not([class*="centerButton_"]):not([class*="contextMenuNub_"]):not([class*="colorable_"]):hover {
+  background: transparent !important; box-shadow: none !important;
+}
+/* quests page: sponsored tag + banner util buttons */
+[class*="sponsoredTag_"] { background-color: @bubble !important; color: @text !important; }
+[class*="utilButtonWrapper_"] { background-color: @hot !important; box-shadow: 0 4px 8px rgba(214,64,128,.18) !important; }
+[class*="utilButtonWrapper_"] svg, [class*="utilButtonWrapper_"] svg * { color: @red !important; }
+/* "overlay" buttons (shop arrows, banner CTAs): candy instead of see-through black */
+button[class*="overlay-secondary_"], button[class*="overlay-primary_"] { background-color: @hot !important; color: @text !important; border: none !important; }
+button[class*="overlay-secondary_"]:hover, button[class*="overlay-primary_"]:hover { background-color: @bubble !important; }
+button[class*="overlay-secondary_"] svg, button[class*="overlay-secondary_"] svg *, button[class*="overlay-primary_"] svg, button[class*="overlay-primary_"] svg * { color: @red !important; }
+
+/* ---- v12 ---- */
+/* Nitro page header: candy bar, readable tabs, heart button */
+[class*="navBarContent_"] [class*="sectionClickable_"] * { color: @text !important; }
+[class*="navBarContent_"] [class*="sectionClickable_"]:hover * { color: @red !important; }
+[class*="nitroWheelIcon_"], [class*="nitroWheelIcon_"] * { color: @red !important; }
+[class*="wishlistButton_"] { background-color: @hot !important; }
+[class*="wishlistButton_"] svg, [class*="wishlistButton_"] svg * { color: @red !important; }
+/* Shop: logo, tabs, orbs */
+[class*="shopHomeLink_"] svg, [class*="shopHomeLink_"] svg * { color: @red !important; }
+[class*="navigationMenuButton_"], [class*="navigationMenuButton_"] * { color: @text !important; }
+[class*="navigationMenuButton_"]:hover, [class*="navigationMenuButton_"]:hover * { color: @red !important; }
+[class*="orbsLottie_"] path[fill="rgb(255,255,255)"] { fill: @hot !important; }
+[class*="orbsLottie_"] path[fill="rgb(88,101,242)"] { fill: @mauve !important; }
+/* Friends tabs: selected = lavender like the sidebar, not a darker pink */
+[role="tab"][class*="item_"][class*="selected_"]:not([class*="addFriend_"]) { background-color: @lav !important; color: @red !important; }
+[role="tab"][class*="item_"]:not([class*="selected_"]):not([class*="addFriend_"]):hover { background-color: @bubble !important; color: @text !important; }
+/* empty voice channel: bring the glow back, as an animated candy gradient */
+[class*="pulseGradient_"] { display: block !important; }
+[class*="pulseGradient_"] canvas { display: none !important; }
+[class*="pulseGradient_"] {
+  background:
+    radial-gradient(60% 55% at 30% 75%, rgba(226,205,250,.95), transparent 70%),
+    radial-gradient(55% 50% at 75% 85%, rgba(249,168,200,.9), transparent 70%),
+    radial-gradient(70% 45% at 50% 105%, rgba(201,224,251,.8), transparent 70%),
+    @mantle !important;
+  background-size: 140% 140% !important;
+  animation: candy-pulse 6s ease-in-out infinite alternate !important;
+}
+@keyframes candy-pulse { from { background-position: 0% 50%; } to { background-position: 100% 60%; } }
+html body [role="tab"][class*="item_"][class*="selected_"]:not([class*="addFriend_"]) { background: @lav !important; --background-modifier-selected: @lav !important; }
+html body [class*="pulseGradient_"] {
+  background:
+    radial-gradient(55% 50% at 25% 80%, rgba(214,170,250,1), transparent 72%),
+    radial-gradient(50% 45% at 78% 88%, rgba(240,120,170,.85), transparent 72%),
+    radial-gradient(70% 40% at 50% 108%, rgba(170,205,250,1), transparent 72%),
+    radial-gradient(45% 35% at 50% 0%, rgba(249,168,200,.7), transparent 75%),
+    @mantle !important;
+  background-size: 140% 140% !important;
+  animation: candy-pulse 6s ease-in-out infinite alternate !important;
+}
+/* shop logo uses var(--text-default) as its fill */
+[class*="shopHomeLink_"] svg { --text-default: @red !important; }
+/* blurple primary buttons (Buy, gift) -> candy */
+button[class*="button_"][class*="primary_"]:not([class*="overlay"]) { background-color: @hot !important; color: @text !important; border: none !important; }
+button[class*="button_"][class*="primary_"]:not([class*="overlay"]):hover { background-color: @bubble !important; }
+button[class*="button_"][class*="primary_"]:not([class*="overlay"]) svg, button[class*="button_"][class*="primary_"]:not([class*="overlay"]) svg * { color: @red !important; }
+/* nitro page is forced dark: icons fill from --interactive-icon-default (white) */
+[class*="nitroWheelIcon_"], [class*="wishlistButton_"] svg, [class*="navBarContent_"] svg { --interactive-icon-default: @red !important; }
+html body [class*="nitroWheelIcon_"] path, html body [class*="wishlistButton_"] svg > path { fill: @red !important; }
+html body [class*="wishlistButton_"] svg path:not(defs *):not(clipPath *):not(mask *) { fill: @red !important; }
+[class*="wrapper_oJrxyy"], .wrapper_oJrxyy { background-image: linear-gradient(90deg, rgba(249,168,200,.85), rgba(226,205,250,.85)) !important; color: @text !important; }
+[class*="wishlistButton_"] { --icon-strong: @red !important; --icon-subtle: @red !important; }
+html body [class*="wishlistButton_"] [class*="normalIconColor_"] { fill: @red !important; }
+.wrapper_oJrxyy, .wrapper_oJrxyy * { color: @red !important; }

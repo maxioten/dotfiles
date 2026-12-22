@@ -1,0 +1,216 @@
+/* >>> cute theme >>> */
+@import url("cute.css");
+/* <<< cute theme <<< */
+:root {
+  --zen-primary-color: #c81956 !important;
+  --zen-colors-primary: #fff7fa !important;
+  --zen-colors-secondary: #fdedf3 !important;
+  --zen-colors-tertiary: #fce4ee !important;
+  --zen-colors-border: #f9d5e4 !important;
+  --zen-main-browser-background: #fbdbe8 !important;
+
+  --toolbar-bgcolor: #fbdbe8 !important;
+  --toolbar-color: #3d1233 !important;
+  --toolbar-field-background-color: #fff7fa !important;
+  --toolbar-field-color: #3d1233 !important;
+  --toolbar-field-focus-background-color: #f9d5e4 !important;
+  --toolbar-field-border-color: #f9d5e4 !important;
+  --urlbar-box-bgcolor: #fff7fa !important;
+  --urlbar-box-hover-bgcolor: #f9d5e4 !important;
+  --urlbar-box-text-color: #3d1233 !important;
+  --tab-selected-bgcolor: #f9d5e4 !important;
+  --tab-selected-textcolor: #3d1233 !important;
+  --tab-loading-fill: #c81956 !important;
+  --arrowpanel-background: #fdedf3 !important;
+  --arrowpanel-color: #3d1233 !important;
+  --arrowpanel-border-color: #f9d5e4 !important;
+  --panel-background: #fdedf3 !important;
+  --panel-color: #3d1233 !important;
+  --sidebar-background-color: #fce4ee !important;
+  --sidebar-text-color: #3d1233 !important;
+  --lwt-accent-color: #fbdbe8 !important;
+  --lwt-text-color: #3d1233 !important;
+  --toolbarbutton-hover-background: #f9d5e4 !important;
+  --toolbarbutton-active-background: #f2c0d6 !important;
+  --focus-outline-color: #c81956 !important;
+  --link-color: #bc237c !important;
+  --button-primary-bgcolor: #c81956 !important;
+  --button-primary-hover-bgcolor: #bc237c !important;
+  --button-primary-active-bgcolor: #b8285a !important;
+  --button-primary-color: #fce4ee !important;
+
+  --bounce: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes cute-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg) scale(1.15); }
+  50% { transform: rotate(12deg) scale(1.15); }
+  75% { transform: rotate(-6deg) scale(1.1); }
+}
+
+/* toolbar buttons pop and squish */
+.toolbarbutton-1 {
+  transition: transform .25s var(--bounce), background-color .2s ease !important;
+}
+.toolbarbutton-1:hover { transform: scale(1.08) !important; }
+.toolbarbutton-1:active { transform: scale(.9) !important; }
+.toolbarbutton-1:hover > .toolbarbutton-icon {
+  animation: cute-wiggle .5s ease;
+}
+
+/* tabs slide over a little */
+.tabbrowser-tab .tab-content {
+  transition: transform .25s var(--bounce) !important;
+}
+.tabbrowser-tab:not([selected]):hover .tab-content {
+  transform: translateX(5px);
+}
+.tabbrowser-tab:active .tab-content {
+  transform: scale(.96);
+}
+
+/* urlbar lifts on focus */
+#urlbar-background {
+  transition: transform .25s var(--bounce), background-color .2s ease !important;
+}
+#urlbar[focused] #urlbar-background {
+  transform: scale(1.01);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* solid chrome, same mantle as Vesktop and Spotify */
+:root {
+  --zen-main-browser-background: #fbdbe8 !important;
+}
+#navigator-toolbox {
+  background: #fbdbe8 !important;
+}
+
+/* every toolbar button, pinned extensions included */
+#navigator-toolbox toolbarbutton:not(.tabbrowser-tab),
+#zen-sidebar-top-buttons toolbarbutton,
+#unified-extensions-button,
+.webextension-browser-action,
+.unified-extensions-item,
+.urlbar-page-action,
+.urlbar-icon {
+  transition: transform .25s var(--bounce), background-color .2s ease !important;
+}
+#navigator-toolbox toolbarbutton:not(.tabbrowser-tab):hover,
+#zen-sidebar-top-buttons toolbarbutton:hover,
+#unified-extensions-button:hover,
+.webextension-browser-action:hover,
+.unified-extensions-item:hover,
+.urlbar-page-action:hover,
+.urlbar-icon:hover {
+  transform: scale(1.1) !important;
+}
+#navigator-toolbox toolbarbutton:not(.tabbrowser-tab):active,
+#zen-sidebar-top-buttons toolbarbutton:active,
+#unified-extensions-button:active,
+.webextension-browser-action:active,
+.unified-extensions-item:active,
+.urlbar-page-action:active,
+.urlbar-icon:active {
+  transform: scale(.9) !important;
+}
+#navigator-toolbox toolbarbutton:not(.tabbrowser-tab):hover .toolbarbutton-icon,
+#zen-sidebar-top-buttons toolbarbutton:hover .toolbarbutton-icon,
+.webextension-browser-action:hover .toolbarbutton-icon,
+.unified-extensions-item:hover .unified-extensions-item-icon,
+.urlbar-page-action:hover image,
+.urlbar-icon:hover {
+  animation: cute-wiggle .5s ease;
+}
+
+/* main menu and sub-panels */
+.subviewbutton,
+panelview toolbarbutton,
+.panel-subview-body toolbarbutton {
+  transition: transform .25s var(--bounce), background-color .2s ease !important;
+  border-radius: 8px !important;
+}
+.subviewbutton:not([disabled]):hover,
+panelview toolbarbutton:not([disabled]):hover,
+.panel-subview-body toolbarbutton:not([disabled]):hover {
+  transform: translateX(5px) !important;
+  background-color: #f9d5e4 !important;
+  color: #3d1233 !important;
+}
+.subviewbutton:not([disabled]):active,
+panelview toolbarbutton:not([disabled]):active {
+  transform: scale(.96) !important;
+  background-color: #f2c0d6 !important;
+}
+.subviewbutton:hover > .toolbarbutton-icon,
+.subviewbutton:hover > .menu-iconic-icon,
+panelview toolbarbutton:hover > .toolbarbutton-icon {
+  animation: cute-wiggle .5s ease;
+}
+
+/* zoom controls and the account row inside the menu */
+#appMenu-zoomReduce-button2:hover,
+#appMenu-zoomEnlarge-button2:hover,
+#appMenu-fullscreen-button2:hover {
+  transform: scale(1.15) !important;
+}
+
+/* sidebar + menu, context menus */
+menupopup > menuitem,
+menupopup > menu {
+  transition: transform .25s var(--bounce), background-color .2s ease !important;
+  border-radius: 8px !important;
+}
+menupopup > menuitem:not([disabled]):hover,
+menupopup > menu:not([disabled]):hover {
+  transform: translateX(5px) !important;
+  background-color: #f9d5e4 !important;
+  color: #3d1233 !important;
+}
+menupopup > menuitem:not([disabled]):active,
+menupopup > menu:not([disabled]):active {
+  transform: scale(.96) !important;
+}
+menupopup > menuitem:hover .menu-icon,
+menupopup > menuitem:hover .menu-iconic-icon,
+menupopup > menu:hover .menu-icon {
+  animation: cute-wiggle .5s ease;
+}
+
+/* ===== LIGHT "CANDY": Zen ===== */
+#navigator-toolbox, #zen-sidebar-top-buttons, #TabsToolbar, #zen-appcontent-navbar-container { background: #fbdbe8 !important; }
+.tabbrowser-tab, .tab-label, .tab-text, #tabbrowser-tabs, #navigator-toolbox, #zen-sidebar-top-buttons,
+#zen-current-workspace-indicator, .zen-workspace-tabs-section, #tabs-newtab-button, #zen-tabs-wrapper {
+  color: #3d1233 !important; fill: #3d1233 !important;
+}
+.tab-label { opacity: 1 !important; }
+.tab-background[selected=""], .tabbrowser-tab[selected] .tab-background { background-color: #ebdcfd !important; }
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) { background-color: #fdd7e8 !important; }
+/* little rainbow stripe on each tab */
+.tabbrowser-tab:nth-child(6n+1) .tab-background { box-shadow: inset 3px 0 0 #c81956 !important; }
+.tabbrowser-tab:nth-child(6n+2) .tab-background { box-shadow: inset 3px 0 0 #2f63d2 !important; }
+.tabbrowser-tab:nth-child(6n+3) .tab-background { box-shadow: inset 3px 0 0 #167a3c !important; }
+.tabbrowser-tab:nth-child(6n+4) .tab-background { box-shadow: inset 3px 0 0 #7a3dd6 !important; }
+.tabbrowser-tab:nth-child(6n+5) .tab-background { box-shadow: inset 3px 0 0 #b6460b !important; }
+.tabbrowser-tab:nth-child(6n+6) .tab-background { box-shadow: inset 3px 0 0 #087466 !important; }
+#tabs-newtab-button, .zen-tab-new-button, #tabs-newtab-button .toolbarbutton-text { color: #167a3c !important; }
+/* address bar: sky */
+#urlbar-background { background-color: #d9e7fd !important; border-color: #2f63d2 !important; }
+#urlbar-input, #urlbar { color: #3d1233 !important; }
+#urlbar-input::placeholder { color: #663257 !important; opacity: 1 !important; }
+#urlbar[focused] #urlbar-background, #urlbar[open] #urlbar-background { background-color: #fff7fa !important; }
+.urlbarView-row[selected] { background-color: #ebdcfd !important; color: #3d1233 !important; }
+/* toolbar icons: colorful */
+#back-button { color: #2f63d2 !important; } #forward-button { color: #2f63d2 !important; }
+#reload-button, #stop-button { color: #167a3c !important; }
+#zen-sidebar-top-buttons toolbarbutton:nth-child(odd), #zen-sidebar-bottom-buttons toolbarbutton:nth-child(odd) { color: #7a3dd6 !important; }
+#zen-sidebar-top-buttons toolbarbutton:nth-child(even), #zen-sidebar-bottom-buttons toolbarbutton:nth-child(even) { color: #c81956 !important; }
+#unified-extensions-button { color: #b6460b !important; }
+/* menus */
+menupopup, panel { --panel-background: #fff7fa !important; --panel-color: #3d1233 !important; }
+menupopup > menuitem:not([disabled]):hover, menupopup > menu:not([disabled]):hover,
+.subviewbutton:not([disabled]):hover { background-color: #ebdcfd !important; color: #3d1233 !important; }

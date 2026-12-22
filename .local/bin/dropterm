@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Super+X: drop-down terminal with a slide both ways.
+Opening: Hyprland slides it down (the "dropterm" layer rule in hyprland.lua).
+Closing: kitty removes its panel in one go, so there is nothing for Hyprland to animate. This glides the panel up
+off the screen first, hides it, then puts it back in place for next time. Size and look: ~/.config/kitty/quick-access-terminal.conf"""
+import fcntl, glob, json, os, re, socket, subprocess, sys, time
+RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
+NS = os.environ.get("DROPTERM_NS", "kitty-quick-access")        # (changed only for testing)
+SOCK = os.environ.get("DROPTERM_SOCK", RUN + "/dropterm.sock")
+CONF = os.path.expanduser("~/.config/kitty/quick-access-terminal.conf")
+TIME = 0.22
+
+lock = open(RUN + "/dropterm.lock", "w")
+try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except OSError: sys.exit()                                       # still sliding: ignore extra presses
+
+def connect():
+    for p in sorted(glob.glob(SOCK + "-*"), key=os.path.getmtime, reverse=True):
+        s = socket.socket(socket.AF_UNIX); s.settimeout(1)
+        try: s.connect(p); return s
+        except OSError:
+            try: os.unlink(p)                                    # left over from a closed terminal
+            except OSError: pass
+
+def ask(s, **payload):
+    msg = {"cmd": "resize-os-window", "version": [0, 26, 0], "no_response": False,
+           "payload": {"self": False, "incremental": True, **payload}}
+    s.sendall(b"\x1bP@kitty-cmd" + json.dumps(msg).encode() + b"\x1b\\")
+    buf = b""
+    while not buf.endswith(b"\x1b\\"):
+        d = s.recv(4096)
+        if not d: raise OSError("closed")
+        buf += d
+    r = json.loads(buf[buf.index(b"{"):-2])
+    if not r.get("ok"): raise OSError(r.get("error"))
+
+def hypr(what):
+    return json.loads(subprocess.run(["hyprctl", "-j", what], capture_output=True, text=True).stdout or "{}")
+
+def layer():
+    """(monitor name, panel) while it's on screen, else None"""
+    return next(((n, l) for n, m in hypr("layers").items() for lv in m["levels"].values() for l in lv if l["namespace"] == NS), None)
+
+s = connect()
+if not s:       # not running yet (or started before this script existed): kitty's own toggle
+    subprocess.run(["kitten", "quick-access-terminal", "--detach"]); sys.exit()
+shown = layer()
+try:
+    if not shown: ask(s, action="show"); sys.exit()
+    m = re.search(r"^margin_top\s+(-?\d+)", open(CONF).read(), re.M); top = int(m[1]) if m else 0
+    # kitty refuses negative margins, so hold it from the bottom edge while it leaves: a growing margin pushes it up
+    name, l = shown
+    mon = next(m for m in hypr("monitors") if m["name"] == name)
+    side = mon["width"] if mon["transform"] % 2 else mon["height"]
+    y = l["y"] - mon["y"]
+    rest = round(side / mon["scale"]) - mon["reserved"][3] - y - l["h"]
+    far = y + l["h"] + 8
+    t0 = time.monotonic()
+    while (t := (time.monotonic() - t0) / TIME) < 1:
+        ask(s, action="os-panel", os_panel=["edge=bottom", f"margin-bottom={round(rest + far * t * t)}"])     # starts gently, speeds up
+        time.sleep(0.004)
+    ask(s, action="hide")
+    ask(s, action="os-panel", os_panel=["edge=top", "margin-bottom=0", f"margin-top={top}"])
+except OSError as e:
+    print("dropterm:", e, file=sys.stderr)
+    subprocess.run(["kitten", "quick-access-terminal"])

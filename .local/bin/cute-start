@@ -1,0 +1,11 @@
+#!/bin/bash
+# My desktop's background helpers, started once at login (autostart.lua):
+# equalizer sound path, sleep timers + battery notes, night light, weather.
+#   cute-start            start what isn't running yet
+E="env MALLOC_CONF=background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0,narenas:2 __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+B=$HOME/.local/bin
+"$B/cute-eq" start >/dev/null 2>&1; sleep 1; "$B/cute-eq" use >/dev/null 2>&1          # sound goes through my equalizer
+pgrep -f "^qs -c idle" >/dev/null || setsid -f $E qs -c idle -d >/dev/null 2>&1      # dim / lock / screen off / sleep, battery notes, lock before sleep
+"$B/cute-night" apply >/dev/null 2>&1                                                # night light, if it's on
+"$B/cute-weather" >/dev/null 2>&1 &                                                  # fresh weather for the bar
+echo ok

@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""The daily quest card (meter skin skins/Quests.qml) and my Study vault's quests (Study/Quests/*.md).
+  quest-card list              JSON: for each quest, its next part to do, done/total, and what I ticked today
+  quest-card tick FILE LINE    tick that line (only if it is still an unticked quest line), and remember it for today
+Only the quest notes are read or changed."""
+import datetime, json, os, re, sys, tempfile
+
+DIR = os.path.expanduser("~/Documents/Obsidian Vault/Study/Quests")
+TODAY = os.path.expanduser("~/.local/state/cute/quests-today.json")
+ITEM = re.compile(r"^(>\s*)?-\s+\[( |x|X)\]\s+(.*)$")
+
+
+def nice(t):
+    m = re.search(r"\[\[([^\]|]+)\|?([^\]]*)\]\]", t)
+    return (m.group(2) or m.group(1).split("#")[-1]) if m else t.strip()
+
+
+def quest_name(f):
+    return f[:-3].replace(" Quest", "")
+
+
+def today():
+    day = str(datetime.date.today())
+    try:
+        j = json.load(open(TODAY))
+        if j.get("day") == day:
+            return j
+    except Exception:
+        pass
+    return {"day": day, "done": []}
+
+
+def quests():
+    out = []
+    for f in sorted(os.listdir(DIR)):
+        if not f.endswith(".md"):
+            continue
+        p = os.path.join(DIR, f); done = total = 0; nxt = None
+        for i, line in enumerate(open(p, encoding="utf-8")):
+            m = ITEM.match(line.rstrip("\n"))
+            if not m:
+                continue
+            total += 1
+            if m.group(2) != " ":
+                done += 1
+            elif nxt is None:
+                nxt = {"line": i, "name": nice(m.group(3))}
+        out.append({"file": f, "quest": quest_name(f), "done": done, "total": total, "next": nxt})
+    return out
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] == "list":
+        print(json.dumps({"quests": quests(), "today": today()["done"]}))
+    elif a[0] == "tick" and len(a) == 3:
+        f = os.path.basename(a[1]); p = os.path.join(DIR, f); n = int(a[2])
+        lines = open(p, encoding="utf-8").read().split("\n")
+        m = ITEM.match(lines[n]) if 0 <= n < len(lines) else None
+        if not m or m.group(2) != " ":
+            sys.exit("not an unticked quest line")
+        at = lines[n].index("[ ]")
+        lines[n] = lines[n][:at] + "[x]" + lines[n][at + 3:]
+        fd, tmp = tempfile.mkstemp(dir=DIR, prefix=".quest")
+        with os.fdopen(fd, "w", encoding="utf-8") as o:
+            o.write("\n".join(lines))
+        os.chmod(tmp, os.stat(p).st_mode & 0o777); os.replace(tmp, p)
+        t = today(); t["done"].append({"quest": quest_name(f), "name": nice(m.group(3))})
+        os.makedirs(os.path.dirname(TODAY), exist_ok=True); json.dump(t, open(TODAY, "w"))
+        print("ticked")
+    else:
+        sys.exit(__doc__)
+
+
+main()

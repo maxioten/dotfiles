@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Default http(s) handler: open.spotify.com links -> Spotify app, everything else -> Zen.
+url="$1"
+re='^https?://open\.spotify\.com/(intl-[a-zA-Z-]+/)?(track|album|playlist|artist|episode|show|user)/([A-Za-z0-9]+)'
+if [[ $url =~ $re ]]; then
+  exec spotify --uri="spotify:${BASH_REMATCH[2]}:${BASH_REMATCH[3]}"
+fi
+exec /opt/zen-browser-bin/zen-bin "$@"

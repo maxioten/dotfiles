@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""sudo-askpass-tui: draw a TUI password prompt in the terminal you ran sudo from.
+
+Used as SUDO_ASKPASS (sudo -A). It takes over the terminal (alternate screen),
+shows the prompt box, then restores your screen and hands the password to sudo.
+Esc / Ctrl-C cancels (exit 1, sudo aborts).
+
+No dependencies beyond python. Cute pink look: rounded frame, a little face that reacts
+(idle / typing / wrong password), hearts for the password. Colors are your terminal's
+palette slots (1 pink, 4 pale, 13 lavender, 9 rose, 8 soft), so it follows the kitty theme.
+"""
+import curses
+import glob
+import locale
+import os
+import sys
+import time
+import unicodedata
+
+# ───────────────────────── tweak me ─────────────────────────
+MASK = "♥"                       # char shown per typed key; "" = show nothing
+
+TITLE = "Administrator privileges required"
+BODY = "Enter your sudo password to continue"
+SPARKLE = "⋆ ˚ ✿ ˚ ⋆"
+RETRY = "Wrong password, try again"
+LABEL = "♡ sudo ♡"
+FACE_IDLE = "( ˶ᵔ ᵕ ᵔ˶ )"
+FACE_TYPING = "( ˶ᵔ ᴥ ᵔ˶ )"
+FACE_RETRY = "( ; ω ; )"
+FOOTER = (("Enter", "unlock"), ("Esc", "cancel"))
+# ────────────────────────────────────────────────────────────
+
+RUNTIME = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
+
+
+def dw(text):
+    """display width (wide chars = 2, combining marks = 0)"""
+    n = 0
+    for ch in text:
+        if unicodedata.combining(ch):
+            continue
+        n += 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
+    return n
+
+
+def put(scr, y, x, text, attr=0):
+    try:
+        scr.addstr(y, x, text, attr)
+    except curses.error:
+        pass  # tiny window; ignore off-screen drawing
+
+
+def center(scr, y, left, bw, text, attr=0):
+    put(scr, y, left + (bw - dw(text)) // 2, text, attr)
+
+
+def draw(scr, pw, retry, c):
+    scr.erase()
+    h, w = scr.getmaxyx()
+    big = h >= 17                        # spaced-out hearts when there's room
+    bh = 12
+    bw = min(max(dw(TITLE) + 22, 58), max(w - 2, 20))
+    top = max((h - (bh + 2)) // 2, 0)
+    left = max((w - bw) // 2, 0)
+
+    # frame: rounded, pink, with a centered ♡ sudo ♡ label
+    lab = f" {LABEL} "
+    side = bw - 2 - dw(lab)
+    put(scr, top, left, "╭" + "─" * (side // 2), c["pink"])
+    put(scr, top, left + 1 + side // 2, lab, c["pale"] | curses.A_BOLD)
+    put(scr, top, left + 1 + side // 2 + dw(lab), "─" * (side - side // 2) + "╮", c["pink"])
+    for y in range(top + 1, top + bh - 1):
+        put(scr, y, left, "│", c["pink"])
+        put(scr, y, left + bw - 1, "│", c["pink"])
+    put(scr, top + bh - 1, left, "╰" + "─" * (bw - 2) + "╯", c["pink"])
+
+    face = FACE_RETRY if retry and not pw else (FACE_TYPING if pw else FACE_IDLE)
+    y_face, y_title, y_body, y_field, y_hint = 2, 4, 5, 7, 10
+    center(scr, top + y_face, left, bw, face, (c["red"] if retry and not pw else c["lav"]) | curses.A_BOLD)
+    center(scr, top + y_title, left, bw, TITLE, c["pale"] | curses.A_BOLD)
+    center(scr, top + y_body, left, bw, BODY if bw >= dw(BODY) + 4 else "Enter your sudo password", c["soft"])
+
+    # password field: a rounded pill, hearts alternate pink / lavender
+    fw = min(bw - 14, 40)
+    fl = left + (bw - fw) // 2
+    fh = 3                               # field height incl. its border
+    fcol = c["red"] if retry and not pw else c["pink"]
+    fy = top + y_field
+    put(scr, fy, fl, "╭" + "─" * (fw - 2) + "╮", fcol)
+    for y in range(fy + 1, fy + fh - 1):
+        put(scr, y, fl, "│", fcol)
+        put(scr, y, fl + fw - 1, "│", fcol)
+    put(scr, fy + fh - 1, fl, "╰" + "─" * (fw - 2) + "╯", fcol)
+    step = 2 if big else 1               # spaced-out hearts when there's room
+    n = min(len(pw), max((fw - 4) // step, 1))
+    shown_w = n * step - (step - 1) if n else 0
+    px = fl + (fw - shown_w) // 2
+    hy = fy + fh // 2
+    for i in range(n):
+        put(scr, hy, px + i * step, MASK, c["pink"] if i % 2 == 0 else c["lav"])
+
+    if retry and not pw:
+        center(scr, top + y_hint, left, bw, RETRY, c["red"] | curses.A_BOLD)
+    else:  # the keys are in the footer below; just a little sparkle here
+        center(scr, top + y_hint, left, bw, SPARKLE, c["lav"])
+
+    # footer under the box: pink keys, soft labels, ✿ separators
+    parts = []
+    for key, label in FOOTER:
+        parts.append((key, c["pink"] | curses.A_BOLD))
+        parts.append((" " + label, c["soft"]))
+        parts.append(("   ✿   ", c["lav"]))
+    parts.pop()
+    x = left + (bw - sum(dw(t) for t, _ in parts)) // 2
+    for t, a in parts:
+        put(scr, top + bh + 1, x, t, a)
+        x += dw(t)
+
+    try:
+        scr.move(hy, min(px + shown_w + (1 if n else 0), w - 1))
+    except curses.error:
+        pass
+    scr.refresh()
+
+
+def run(scr, retry):
+    """Returns the typed password, or None if cancelled."""
+    curses.start_color()
+    curses.use_default_colors()  # keep the terminal's transparent background
+    # kitty palette slots: 1 pink, 4 pale pink, 13 lavender, 9 rose-red, 8 soft pink
+    many = curses.COLORS >= 16
+    slots = {"pink": 1, "pale": 4, "lav": 13 if many else 5, "red": 9 if many else 1, "soft": 8 if many else 7}
+    c = {}
+    for i, (name, col) in enumerate(slots.items(), start=1):
+        curses.init_pair(i, col, -1)
+        c[name] = curses.color_pair(i)
+    try:
+        curses.curs_set(1)
+    except curses.error:
+        pass
+    scr.keypad(True)
+
+    pw = ""
+    while True:
+        draw(scr, pw, retry, c)
+        try:
+            ch = scr.get_wch()
+        except KeyboardInterrupt:
+            return None
+        except curses.error:
+            continue
+        if ch in ("\n", "\r") or ch == curses.KEY_ENTER:
+            if pw:
+                return pw
+        elif ch in ("\x1b", "\x03"):  # Esc / Ctrl-C
+            return None
+        elif ch in ("\x7f", "\b") or ch == curses.KEY_BACKSPACE:
+            pw = pw[:-1]
+        elif ch == "\x15":  # Ctrl-U
+            pw = ""
+        elif isinstance(ch, str) and ch.isprintable():
+            pw += ch
+
+
+def main():
+    try:
+        locale.setlocale(locale.LC_ALL, "")
+    except locale.Error:
+        try:
+            locale.setlocale(locale.LC_ALL, "C.UTF-8")
+        except locale.Error:
+            pass
+    os.environ.setdefault("ESCDELAY", "25")
+
+    # sudo gives us pipes for stdin/stdout; the password must go back out
+    # through stdout, so keep a copy and point the TUI at the real terminal.
+    try:
+        tty = os.open("/dev/tty", os.O_RDWR)
+    except OSError:
+        return 1  # no terminal to prompt on
+    out_fd = os.dup(1)
+    os.dup2(tty, 0)
+    os.dup2(tty, 1)
+    os.close(tty)
+
+    # sudo re-runs us after a wrong password with the same parent pid (sudo),
+    # so a recent stamp file for that pid means "this is a retry".
+    stamp = os.path.join(RUNTIME, f"sudo-tui-{os.getppid()}.stamp")
+    for old in glob.glob(os.path.join(RUNTIME, "sudo-tui-*.stamp")):
+        try:
+            if time.time() - os.path.getmtime(old) > 600:
+                os.unlink(old)
+        except OSError:
+            pass
+    retry = os.path.exists(stamp) and time.time() - os.path.getmtime(stamp) < 60
+
+    pw = curses.wrapper(lambda scr: run(scr, retry))
+
+    if not pw:
+        try:
+            os.unlink(stamp)
+        except OSError:
+            pass
+        return 1
+    with open(stamp, "w"):
+        pass
+    os.write(out_fd, (pw + "\n").encode())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

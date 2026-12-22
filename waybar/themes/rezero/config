@@ -60,15 +60,18 @@
         "spacing": 8
     },
     "custom/mpd": {
-        "exec": "state=$(mpc status '%state%' 2>/dev/null); if [ \"$state\" = \"playing\" ] || [ \"$state\" = \"paused\" ]; then f=$(mpc current -f '%file%' 2>/dev/null); printf '%s' \"${f##*/}\"; else printf '%s' 'sin m\u00fasica'; fi",
-        "format": "\uf001  {text}",
-        "interval": 1,
-        "max-length": 24,
+        "exec": "~/.config/hypr/scripts/music-pill.sh",
+        "format": "{text}",
+        "return-type": "json",
+        "interval": 0.5,
+        "max-length": 62,
         "escape": true,
         "tooltip": true,
-        "on-click": "mpc toggle",
-        "on-click-right": "mpc next",
-        "on-click-middle": "mpc prev"
+        "on-click": "~/.local/bin/qs -c music ipc call music toggle",
+        "on-click-right": "~/.config/hypr/scripts/music-pill.sh --toggle",
+        "on-click-middle": "~/.config/hypr/scripts/music-pill.sh --next",
+        "on-scroll-up": "~/.config/hypr/scripts/music-pill.sh --next",
+        "on-scroll-down": "~/.config/hypr/scripts/music-pill.sh --prev"
     },
     "cpu": {
         "interval": 2,

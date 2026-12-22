@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 # Reinicia la barra activa (Waybar, Quickshell del tema, o Aero del Tema 7).
 set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+
+# Serializa con los cambios de tema/barras.
+if [[ -z "${THEME_SWITCH_LOCKED:-}" ]]; then
+    export THEME_SWITCH_LOCKED=1
+    exec flock -o -w 30 "${XDG_RUNTIME_DIR:-/tmp}/theme-switch.lock" "$0" "$@"
+fi
 
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 LOG_FILE="${XDG_RUNTIME_DIR:-/tmp}/bar-restart.log"
@@ -13,7 +20,9 @@ theme="$(cat "$STATE_FILE" 2>/dev/null || echo orange)"
 target="waybar"
 if [[ "$theme" == "aero" ]]; then
     target="aero"
-elif pgrep -x quickshell >/dev/null 2>&1; then
+elif [[ "$theme" == "pinxie" ]]; then
+    target="pinxie"
+elif pgrep -f "quickshell/bar" >/dev/null 2>&1; then
     target="quickshell"
 fi
 
@@ -27,9 +36,15 @@ case "$target" in
             QS_THEME=aero nohup "$QS_BIN" -p "$AERO_CONFIG" >>"$LOG_FILE" 2>&1 &
         fi
         ;;
+    pinxie)
+        # Tema 0: barra + widgets + fondo de pinxie (el pkill de arriba mató los shells)
+        if [[ -x "$CONFIG_DIR/hypr/scripts/pinxie-session.sh" ]]; then
+            "$CONFIG_DIR/hypr/scripts/pinxie-session.sh" start >>"$LOG_FILE" 2>&1
+        fi
+        ;;
     quickshell)
         if [[ -n "$QS_BIN" ]]; then
-            QS_THEME="$theme" nohup "$QS_BIN" -p "$CONFIG_DIR/quickshell" >>"$LOG_FILE" 2>&1 &
+            QS_THEME="$theme" nohup "$QS_BIN" -p "$CONFIG_DIR/quickshell/bar" >>"$LOG_FILE" 2>&1 &
         fi
         ;;
     *)
@@ -39,3 +54,7 @@ case "$target" in
             >>"$LOG_FILE" 2>&1 &
         ;;
 esac
+
+# Ventana de musica tematizada (temas 1-9)
+"$CONFIG_DIR/hypr/scripts/music-shell.sh" start >>"$LOG_FILE" 2>&1 || true
+setsid -f "$CONFIG_DIR/hypr/scripts/music-eq.sh" >/dev/null 2>&1 || true

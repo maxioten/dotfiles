@@ -1,0 +1,7 @@
+#!/bin/bash
+# Are my letters (~/.config/quickshell/overview/CuteNotes.qml) receiving notifications?   cute-notes [status]
+p=$(busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetConnectionUnixProcessID s org.freedesktop.Notifications 2>/dev/null | cut -d' ' -f2)
+case $(tr '\0' ' ' < /proc/${p:-0}/cmdline 2>/dev/null) in
+    *"-c overview"*) echo "my letters are on" ;;
+    *) echo "nobody is receiving notifications! (run cute-shell-restart)"; exit 1 ;;
+esac

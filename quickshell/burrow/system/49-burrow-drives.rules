@@ -1,0 +1,9 @@
+// Burrow (the file manager) may open, close and eject REMOVABLE drives without a password.
+// Only this one helper, only for chiezu, only at their own active local session. The helper itself refuses internal disks.
+polkit.addRule(function (action, subject) {
+    if (action.id === "org.freedesktop.policykit.exec" &&
+        action.lookup("program") === "/usr/local/bin/burrow-drive" &&
+        subject.user === "chiezu" && subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

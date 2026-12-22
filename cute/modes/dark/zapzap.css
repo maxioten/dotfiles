@@ -1,0 +1,400 @@
+/* serpantinum shell palette
+   base #482a37  mantle #3f2531  crust #36202a
+   surface0 #5c3647  surface1 #6d4254  surface2 #7f4f62
+   text #fff2f6  subtext0 #f2c6d3  accent #ff8fb1  mint #a3e6da */
+:root, html, body, .dark, body.dark, html.dark {
+  /* accent */
+  --WDS-accent: #ff8fb1 !important;
+  --WDS-accent-RGB: 255, 143, 177 !important;
+  --WDS-accent-deemphasized: #6d4254 !important;
+  --WDS-accent-emphasized: #ffa6c1 !important;
+  --accent: #ff8fb1 !important;
+  --accent-deemphasized: #6d4254 !important;
+  --WDS-content-action-default: #ff8fb1 !important;
+  --WDS-content-action-default-RGB: 255, 143, 177 !important;
+  --WDS-content-action-emphasized: #ff8fb1 !important;
+  --WDS-content-action-emphasized-RGB: 255, 143, 177 !important;
+  --WDS-content-external-link: #ffc39f !important;
+  --WDS-content-read: #dcbdff !important;
+  --icon-ack: #dcbdff !important;
+  --text-action: #ff8fb1 !important;
+  --border-focused: #ff8fb1 !important;
+  --border-selected: #ff8fb1 !important;
+  --text-input-focus-accent: #ff8fb1 !important;
+
+  /* notification green = the bar battery mint */
+  --primary: #a3e6da !important;
+  --primary-rgb: 163, 230, 218 !important;
+  --primary-strong: #a3e6da !important;
+  --primary-strong-rgb: 163, 230, 218 !important;
+  --primary-stronger: #a3e6da !important;
+  --primary-stronger-rgb: 163, 230, 218 !important;
+  --green-rgb: 163, 230, 218 !important;
+  --green-deep: #a3e6da !important;
+  --green-deep-rgb: 163, 230, 218 !important;
+  --teal-rgb: 163, 230, 218 !important;
+  --badge-success-background-color: #a3e6da !important;
+  --unread-marker-background: #a3e6da !important;
+  --unread-marker-background-rgb: 163, 230, 218 !important;
+  --unread-marker-text: #36202a !important;
+
+  /* dark rose buttons */
+  --primary-button-background: #7f4f62 !important;
+  --primary-button-text: #fff2f6 !important;
+  --primary-button-icon: #fff2f6 !important;
+  --primary-button-background-on-color: #7f4f62 !important;
+  --primary-button-text-on-color: #fff2f6 !important;
+  --primary-button-icon-on-color: #fff2f6 !important;
+  --buttonSendBackgroundColor: #7f4f62 !important;
+  --WDS-content-on-accent: #fff2f6 !important;
+  --WDS-content-on-accent-RGB: 255, 242, 246 !important;
+  --primary-deemphasized-button-background: #6d4254 !important;
+  --primary-deemphasized-button-text: #ff8fb1 !important;
+  --primary-deemphasized-button-icon: #ff8fb1 !important;
+  --primary-deemphasized-button-pressed: #7f4f62 !important;
+  --button-tonal-primary-background: #6d4254 !important;
+  --button-tonal-primary-text: #ff8fb1 !important;
+  --button-tonal-primary-icon: #ff8fb1 !important;
+  --button-filled-secondary-background: #5c3647 !important;
+  --secondary-button-background: #5c3647 !important;
+  --secondary-button-text: #fff2f6 !important;
+  --secondary-button-icon: #fff2f6 !important;
+  --secondary-button-stroke: #6d4254 !important;
+
+  /* surfaces */
+  --WDS-surface-default: #482a37 !important;
+  --WDS-surface-default-RGB: 72, 42, 55 !important;
+  --WDS-surface-elevated-default: #5c3647 !important;
+  --WDS-surface-elevated-default-RGB: 92, 54, 71 !important;
+  --WDS-surface-elevated-emphasized: #6d4254 !important;
+  --WDS-surface-elevated-emphasized-RGB: 109, 66, 84 !important;
+  --WDS-surface-emphasized: #5c3647 !important;
+  --WDS-surface-emphasized-RGB: 92, 54, 71 !important;
+  --WDS-surface-highlight: #5c3647 !important;
+  --WDS-surface-highlight-RGB: 92, 54, 71 !important;
+  --WDS-surface-pressed: #6d4254 !important;
+  --WDS-surface-pressed-RGB: 109, 66, 84 !important;
+  --WDS-background-wash-plain: #482a37 !important;
+  --WDS-background-wash-plain-RGB: 72, 42, 55 !important;
+  --WDS-background-wash-inset: #36202a !important;
+  --WDS-background-wash-inset-RGB: 54, 32, 42 !important;
+  --WDS-background-elevated-wash-plain: #5c3647 !important;
+  --WDS-background-elevated-wash-plain-RGB: 92, 54, 71 !important;
+  --WDS-background-elevated-wash-inset: #3f2531 !important;
+  --WDS-background-elevated-wash-inset-RGB: 63, 37, 49 !important;
+  --surface-background: #482a37 !important;
+  --app-background: #482a37 !important;
+  --app-background-deeper: #36202a !important;
+  --app-background-stripe: #5c3647 !important;
+  --panel-background: #482a37 !important;
+  --panel-background-rgb: 72, 42, 55 !important;
+  --panel-background-deep: #3f2531 !important;
+  --panel-input-background: #5c3647 !important;
+  --text-input-bar-background: #5c3647 !important;
+  --background-deemphasized: #482a37 !important;
+  --background-emphasized: #5c3647 !important;
+  --card-background: #5c3647 !important;
+  --callout-background: #5c3647 !important;
+  --banner-background-color: #5c3647 !important;
+  --attachment-footer-background: #482a37 !important;
+
+  /* bubbles */
+  --WDS-systems-bubble-surface-incoming: #5c3647 !important;
+  --WDS-systems-bubble-surface-incoming-RGB: 92, 54, 71 !important;
+  --WDS-systems-bubble-surface-outgoing: #6d4254 !important;
+  --WDS-systems-bubble-surface-outgoing-RGB: 109, 66, 84 !important;
+  --bubbleContentUserBackgroundColor: #6d4254 !important;
+
+  /* text and icons */
+  --WDS-content-default: #fff2f6 !important;
+  --WDS-content-default-RGB: 255, 242, 246 !important;
+  --WDS-content-deemphasized: #f2c6d3 !important;
+  --WDS-content-deemphasized-RGB: 242, 198, 211 !important;
+  --WDS-content-disabled: #bd7f93 !important;
+  --WDS-content-disabled-RGB: 189, 127, 147 !important;
+  --primary-text: #fff2f6 !important;
+  --text-primary-strong: #fff2f6 !important;
+  --secondary-text: #f2c6d3 !important;
+  --text-muted: #f2c6d3 !important;
+  --text-disabled: #bd7f93 !important;
+  --icon: #f2c6d3 !important;
+  --icon-high-emphasis: #fff2f6 !important;
+  --primary-icon: #fff2f6 !important;
+  --secondary-icon: #f2c6d3 !important;
+  --icon-disabled: #bd7f93 !important;
+
+  /* borders */
+  --border-bubble: #6d4254 !important;
+  --border-deeper: #6d4254 !important;
+  --border-unfocused: #6d4254 !important;
+}
+
+/* unread badges and dots: bar battery mint */
+span[aria-label*="unread"],
+span[aria-label*="Unread"],
+div[aria-label*="unread"] > span,
+span[data-icon="unread-count"] {
+  background-color: #a3e6da !important;
+  color: #36202a !important;
+}
+span[aria-label*="unread"] *,
+span[aria-label*="Unread"] * {
+  color: #36202a !important;
+}
+
+
+/* ===== match Vesktop serpantinum ===== */
+:root, html, body, .dark, body.dark, html.dark {
+  --WDS-accent: #ff8fb1 !important; --WDS-accent-RGB: 255, 143, 177 !important;
+  --accent: #ff8fb1 !important;
+  --WDS-content-action-default: #ff8fb1 !important;
+  --WDS-content-action-emphasized: #ffa6c1 !important;
+  --text-action: #ff8fb1 !important;
+  --border-focused: #ff8fb1 !important; --border-selected: #ff8fb1 !important;
+  --WDS-content-external-link: #ffa6c1 !important;
+  --WDS-content-read: #ffa6c1 !important;
+  --primary: #ff8fb1 !important; --primary-rgb: 255, 143, 177 !important;
+  --primary-strong: #ff8fb1 !important; --primary-strong-rgb: 255, 143, 177 !important;
+  --primary-stronger: #ffa6c1 !important; --primary-stronger-rgb: 255, 166, 193 !important;
+  --green-rgb: 255, 143, 177 !important; --green-deep: #ff8fb1 !important;
+  --green-deep-rgb: 255, 143, 177 !important; --teal-rgb: 255, 143, 177 !important;
+  --badge-success-background-color: #ff8fb1 !important;
+  --unread-marker-background: #ff8fb1 !important;
+  --unread-marker-background-rgb: 255, 143, 177 !important;
+  --unread-marker-text: #36202a !important;
+  --primary-button-background: #ff8fb1 !important;
+  --primary-button-text: #36202a !important; --primary-button-icon: #36202a !important;
+  --buttonSendBackgroundColor: #ff8fb1 !important;
+  --WDS-content-on-accent: #36202a !important; --WDS-content-on-accent-RGB: 54, 32, 42 !important;
+  --button-tonal-primary-background: #7f4f62 !important;
+  --button-tonal-primary-text: #fff2f6 !important; --button-tonal-primary-icon: #fff2f6 !important;
+  --secondary-button-background: #7f4f62 !important;
+
+  /* surfaces: chat #3f2531, side panels #482a37 */
+  --WDS-surface-default: #3f2531 !important;
+  --WDS-surface-elevated-default: #482a37 !important;
+  --WDS-surface-elevated-emphasized: #5c3647 !important;
+  --WDS-surface-emphasized: #5c3647 !important; --WDS-surface-highlight: #5c3647 !important;
+  --WDS-surface-pressed: #6d4254 !important;
+  --WDS-background-wash-plain: #3f2531 !important;
+  --WDS-background-wash-inset: #36202a !important;
+  --WDS-background-elevated-wash-plain: #482a37 !important;
+  --surface-background: #3f2531 !important; --app-background: #3f2531 !important;
+  --app-background-deeper: #36202a !important; --app-background-stripe: #482a37 !important;
+  --panel-background: #482a37 !important; --panel-background-deep: #3f2531 !important;
+  --panel-input-background: #5c3647 !important; --text-input-bar-background: #5c3647 !important;
+  --conversation-panel-background: #3f2531 !important;
+  --background-deemphasized: #3f2531 !important; --background-emphasized: #5c3647 !important;
+  --card-background: #5c3647 !important; --callout-background: #5c3647 !important;
+  --banner-background-color: #5c3647 !important;
+
+  /* bubbles */
+  --WDS-systems-bubble-surface-incoming: #5c3647 !important;
+  --WDS-systems-bubble-surface-outgoing: #7f4f62 !important;
+  --bubbleContentUserBackgroundColor: #7f4f62 !important;
+
+  /* text + icons */
+  --WDS-content-default: #fff2f6 !important; --primary-text: #fff2f6 !important;
+  --text-primary-strong: #fff2f6 !important;
+  --WDS-content-deemphasized: #f2c6d3 !important; --secondary-text: #f2c6d3 !important;
+  --text-muted: #f2c6d3 !important;
+  --WDS-content-disabled: #9a6c7d !important;
+  --icon: #ff8fb1 !important; --icon-high-emphasis: #ff8fb1 !important;
+  --primary-icon: #ff8fb1 !important; --secondary-icon: #ff8fb1 !important;
+  --border-bubble: #6d4254 !important; --border-deeper: #6d4254 !important;
+  --border-unfocused: #6d4254 !important;
+}
+
+/* chat area: dark grey -> deep rose */
+html, body, body.dark { background-color: #3f2531 !important; }
+#app section, section.xs1q97v { background-color: #3f2531 !important; }
+
+/* message bar + date pills */
+footer div.x12lumcd.x1qrby5j.x1p0mfcu { background-color: #5c3647 !important; }
+div.x1rg5ohu.x1tiyuxx.x1nbhmlj.xde1mab.xhslqc4,
+div.x1rg5ohu.x1tiyuxx.x1nbhmlj.xde1mab.xhslqc4 span {
+  background-color: #5c3647 !important; color: #fff2f6 !important;
+}
+
+/* ===== cute animations (same feel as Vesktop) ===== */
+@keyframes cute-wiggle {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  25% { rotate: -14deg; scale: 1.15; }
+  50% { rotate: 12deg; scale: 1.15; }
+  75% { rotate: -6deg; scale: 1.1; }
+}
+@keyframes cute-pulse {
+  0%, 100% { scale: 1; box-shadow: 0 0 0 0 rgba(255,143,177,.5); }
+  50% { scale: 1.12; box-shadow: 0 0 0 6px rgba(255,143,177,0); }
+}
+
+:root:not(:has([data-testid="media-canvas"])) :is(button, [role="button"]) {
+  transition: scale .25s cubic-bezier(.34,1.56,.64,1),
+              background-color .2s ease, color .2s ease !important;
+}
+:root:not(:has([data-testid="media-canvas"])) :is(button, [role="button"]):hover { scale: 1.06; }
+:root:not(:has([data-testid="media-canvas"])) button:active { scale: .9; }
+
+[data-icon]:hover, button:hover svg, [role="button"]:hover svg {
+  animation: cute-wiggle .5s ease !important;
+}
+
+/* chat rows slide over (uses 'translate' so WhatsApp's own positioning isn't touched) */
+#pane-side [role="listitem"] {
+  transition: translate .25s cubic-bezier(.34,1.56,.64,1) !important;
+}
+#pane-side [role="listitem"]:hover { translate: 5px 0; }
+
+/* unread badges pulse */
+span[aria-label*="unread"] { animation: cute-pulse 2.4s ease-in-out 3 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ===== doodle wallpaper tinted to theme pink ===== */
+[data-asset-chat-background-dark="true"],
+[data-asset-chat-background-light="true"] {
+  filter: brightness(0) invert(.6) sepia(1) saturate(5) hue-rotate(310deg) !important;
+  opacity: .09 !important;
+}
+
+/* ===== chat list hover (broader selectors) ===== */
+[data-testid="cell-frame-container"],
+#pane-side [role="listitem"],
+#pane-side [role="row"],
+[aria-label="Chat list"] [role="listitem"] {
+  transition: translate .25s cubic-bezier(.34,1.56,.64,1),
+              background-color .2s ease !important;
+}
+[data-testid="cell-frame-container"]:hover,
+#pane-side [role="listitem"]:hover,
+#pane-side [role="row"]:hover,
+[aria-label="Chat list"] [role="listitem"]:hover {
+  translate: 6px 0 !important;
+  background-color: rgba(255, 143, 177, 0.10) !important;
+}
+
+/* avatars pop when you hover the row */
+[data-testid="cell-frame-container"] img,
+#pane-side [role="listitem"] img {
+  transition: scale .25s cubic-bezier(.34,1.56,.64,1) !important;
+}
+[data-testid="cell-frame-container"]:hover img,
+#pane-side [role="listitem"]:hover img {
+  scale: 1.12;
+}
+
+/* chat doodle tinted to the rose palette */
+[data-testid^="conversation-background"] {
+  background-color: #ffc2d2 !important;
+  opacity: .16 !important;
+}
+
+/* chat pane base color */
+[data-testid="conversation-panel-wrapper"] {
+  background-color: #3f2531 !important;
+}
+
+/* nav rail: cute animations */
+@keyframes zz-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg) scale(1.15); }
+  50% { transform: rotate(12deg) scale(1.15); }
+  75% { transform: rotate(-6deg) scale(1.1); }
+}
+[data-navbar-item="true"] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), background-color .2s ease !important;
+}
+[data-navbar-item="true"]:hover {
+  transform: scale(1.08) !important;
+}
+[data-navbar-item="true"]:active {
+  transform: scale(.9) !important;
+}
+[data-navbar-item="true"]:hover svg {
+  animation: zz-wiggle .5s ease !important;
+}
+
+/* green dots and badge turn mint */
+:root, html, body, .dark, body.dark, html.dark {
+  --WDS-green-450: #a3e6da !important;
+  --WDS-green-450-RGB: 163, 230, 218 !important;
+  --WDS-persistent-always-branded: #a3e6da !important;
+  --WDS-persistent-always-branded-RGB: 163, 230, 218 !important;
+  --WDS-background-dimmer-RGB: #a3e6da !important;
+  --wa-accent: #a3e6da !important;
+  --xzw6rfg: #a3e6da !important;
+  --x1ynv6ii: rgba(163, 230, 218, 1) !important;
+  --xf38izl: rgba(163, 230, 218, 1) !important;
+  --xgxg9ro: rgba(163, 230, 218, 1) !important;
+  --x13b32s0: rgba(163, 230, 218, .75) !important;
+  --x1h5xzg2: rgba(163, 230, 218, .75) !important;
+  --x1odm7ws: rgba(163, 230, 218, 1) !important;
+  --xmpf3vo: rgba(163, 230, 218, 1) !important;
+  --xb5mc4e: rgba(163, 230, 218, 1) !important;
+  --x1efht4x: rgba(163, 230, 218, 1) !important;
+  --x1uem6lg: rgba(163, 230, 218, .75) !important;
+  --xx2ovv6: rgba(163, 230, 218, .75) !important;
+  --x1trz6ej: rgba(163, 230, 218, 1) !important;
+  --xrnvflv: rgba(163, 230, 218, 1) !important;
+  --x19crcue: rgba(163, 230, 218, 1) !important;
+}
+
+/* unclip rule removed */
+[data-navbar-item="true"] {
+  transform-origin: center !important;
+}
+[data-navbar-item="true"]:hover {
+  transform: translateY(-3px) scale(1.12) !important;
+}
+
+
+/* reply box and composer: grey -> dark rose */
+:root, html, body, .dark, body.dark, html.dark,
+footer, footer *, [data-testid="popup_panel"], [data-testid="popup_panel"] * {
+  --WDS-systems-chat-surface-composer: #5c3647 !important;
+  --WDS-systems-chat-surface-composer-RGB: 92, 54, 71 !important;
+  --WDS-surface-elevated-default: #5c3647 !important;
+  --WDS-surface-elevated-default-RGB: 92, 54, 71 !important;
+  --WDS-surface-elevated-emphasized: #5c3647 !important;
+  --WDS-surface-elevated-emphasized-RGB: 92, 54, 71 !important;
+  --x390k3g: #5c3647 !important;
+}
+[data-testid="popup_panel"] {
+  background-color: #5c3647 !important;
+}
+
+/* reply box and composer: grey -> dark rose */
+:root, html, body, .dark, body.dark, html.dark,
+footer, footer *, [data-testid="popup_panel"], [data-testid="popup_panel"] * {
+  --WDS-systems-chat-surface-composer: #5c3647 !important;
+  --WDS-systems-chat-surface-composer-RGB: 92, 54, 71 !important;
+  --WDS-surface-elevated-default: #5c3647 !important;
+  --WDS-surface-elevated-default-RGB: 92, 54, 71 !important;
+  --WDS-surface-elevated-emphasized: #5c3647 !important;
+  --WDS-surface-elevated-emphasized-RGB: 92, 54, 71 !important;
+  --x390k3g: #5c3647 !important;
+}
+[data-testid="popup_panel"] {
+  background-color: #5c3647 !important;
+}
+
+/* ===== system pills ("1 unread message", dates, e2e/business notices) + unread band ===== */
+:root, html, body, .dark, body.dark, html.dark {
+  --overlay-rgb: 54, 32, 42 !important;
+  --WDS-systems-bubble-surface-system: #5c3647 !important;
+  --WDS-systems-bubble-surface-system-RGB: 92, 54, 71 !important;
+  --WAWeb-minimal-system-bubble-bg: #5c3647 !important;
+  --WDS-systems-bubble-surface-e2e: #5c3647 !important;
+  --WDS-systems-bubble-surface-e2e-RGB: 92, 54, 71 !important;
+  --WDS-systems-bubble-surface-business: #5c3647 !important;
+  --WDS-systems-bubble-surface-business-RGB: 92, 54, 71 !important;
+  --WDS-systems-bubble-surface-overlay: rgba(255, 143, 177, 0.12) !important;
+  --WDS-systems-chat-surface-tray: #482a37 !important;
+  --pill-background: #5c3647 !important;
+  --pill-text: #fff2f6 !important;
+  --notification-biz-background: #5c3647 !important;
+  --notification-non-e2e-background: #5c3647 !important;
+  --bot-command-pill-background-color: #5c3647 !important;
+}

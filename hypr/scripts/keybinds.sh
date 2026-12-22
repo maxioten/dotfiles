@@ -28,9 +28,9 @@ SUPER + SHIFT + Scroll → Cambiar ventana de workspace
 󰕾  MUSICA Y AUDIO
 SUPER + O → Play música
 SUPER + X → Stop música
-SUPER + SPACE → Pausar/Reanudar
-SUPER + LEFT → Canción anterior
-SUPER + RIGHT → Siguiente canción
+SUPER + SPACE → Pausar/Reanudar (navegador si suena; si no MPD)
+SUPER + LEFT → Canción anterior (navegador si suena; si no MPD)
+SUPER + RIGHT → Siguiente canción (navegador si suena; si no MPD)
 SUPER + N → Reproducir toda la carpeta
 
 SUPER + UP → Subir volumen
@@ -52,7 +52,8 @@ ALT + 6 → Tema 6 (Madoka y Homura + fondo)
 ALT + 7 → Tema 7 (Windows 7 Aero + Quickshell)
 ALT + 8 → Tema 8 (Black Souls + fondo)
 ALT + 9 → Tema 9 (Re:Zero, Subaru y Rem + fondo)
-Fondos: ~/temas/tema 1.*, tema 2.*, tema 3.*, tema 4.*, tema 5.*, tema 6.*, tema 7.*, tema 8.* y tema 9.*
+ALT + 0 → Tema 0 (pinxie Pixel Room + fondo)
+Fondos: ~/temas/tema 0.*, tema 1.*, tema 2.*, tema 3.*, tema 4.*, tema 5.*, tema 6.*, tema 7.*, tema 8.* y tema 9.*
 
 󰩈  SESION
 SUPER + SHIFT + M → Salir de Hyprland

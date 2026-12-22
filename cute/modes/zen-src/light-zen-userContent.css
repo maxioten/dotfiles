@@ -1,0 +1,86 @@
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: #fbdbe8 !important;
+    --in-content-page-color: #3d1233 !important;
+    --in-content-box-background: #fdedf3 !important;
+    --in-content-box-border-color: #f9d5e4 !important;
+    --in-content-primary-button-background: #c81956 !important;
+    --in-content-primary-button-background-hover: #bc237c !important;
+    --in-content-primary-button-text-color: #fce4ee !important;
+    --in-content-link-color: #bc237c !important;
+    --in-content-accent-color: #c81956 !important;
+    --newtab-background-color: #fbdbe8 !important;
+    --newtab-text-primary-color: #3d1233 !important;
+  }
+}
+
+/* settings pages */
+@-moz-document url-prefix("about:") {
+  :root { --bounce: cubic-bezier(.34, 1.56, .64, 1); }
+
+  @keyframes cute-wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-14deg) scale(1.15); }
+    50% { transform: rotate(12deg) scale(1.15); }
+    75% { transform: rotate(-6deg) scale(1.1); }
+  }
+
+  moz-page-nav-button,
+  richlistitem.category,
+  .category {
+    transition: transform .25s var(--bounce), background-color .2s ease !important;
+  }
+  moz-page-nav-button:hover,
+  richlistitem.category:hover,
+  .category:hover {
+    transform: translateX(5px) !important;
+  }
+  moz-page-nav-button:active,
+  richlistitem.category:active,
+  .category:active {
+    transform: scale(.96) !important;
+  }
+  .category:hover .category-icon {
+    animation: cute-wiggle .5s ease;
+  }
+
+  moz-box-link,
+  moz-box-item,
+  moz-box-button,
+  moz-card,
+  setting-group,
+  setting-control {
+    transition: transform .25s var(--bounce), background-color .2s ease !important;
+  }
+  moz-box-link:hover,
+  moz-box-button:hover {
+    transform: translateX(3px) !important;
+  }
+  moz-box-link:active,
+  moz-box-button:active {
+    transform: scale(.98) !important;
+  }
+  moz-card:hover,
+  moz-box-item:hover {
+    transform: translateY(-2px) !important;
+  }
+
+  button,
+  moz-button,
+  moz-toggle,
+  menulist,
+  input[type="checkbox"],
+  input[type="radio"] {
+    transition: transform .25s var(--bounce), background-color .2s ease !important;
+  }
+  button:hover,
+  moz-button:hover,
+  moz-toggle:hover {
+    transform: scale(1.06) !important;
+  }
+  button:active,
+  moz-button:active,
+  moz-toggle:active {
+    transform: scale(.92) !important;
+  }
+}

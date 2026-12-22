@@ -1,0 +1,10 @@
+#!/bin/bash
+# My sound/brightness pop-up (~/.config/quickshell/overview/CuteOsd.qml) or Serpantinum's:  cute-osd on | off | status
+f=~/.config/quickshell/overview/osd.json
+case ${1:-status} in
+    on) echo '{"on":true}' > "$f" ;;
+    off) echo '{"on":false}' > "$f" ;;
+    status) ;;
+    *) echo "cute-osd on | off | status"; exit 2 ;;
+esac
+grep -q false "$f" 2>/dev/null && echo "Serpantinum's pop-up is on" || echo "my pop-up is on"

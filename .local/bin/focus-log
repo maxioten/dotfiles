@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Focus log in my Study vault: "Study/Focus Log.md". One line per finished focus session, under the day's heading.
+Days older than KEEP_DAYS are deleted by themselves (every time something is logged, and at login).
+  focus-log add STATUS_JSON   (focus-mode stop passes `qs -c focus ipc call focus status`)
+  focus-log prune
+The note is only ever written by this script; nothing else in the vault is read or changed."""
+import datetime, json, os, re, sys, tempfile
+
+KEEP_DAYS = 7
+NOTE = os.path.expanduser(os.environ.get("FOCUS_LOG_NOTE") or "~/Documents/Obsidian Vault/Study/Focus Log.md")
+HEAD = """---
+cssclasses:
+  - study-cute
+---
+# 🐰 Focus log
+*My focus sessions from the last %d days. Older days clear themselves away.*
+""" % KEEP_DAYS
+MODES = {"up": "count up", "pomodoro": "pomodoro", "deep": "deep focus", "countdown": "countdown"}
+
+
+def read_days():
+    days = {}
+    if not os.path.exists(NOTE):
+        return days
+    cur = None
+    for line in open(NOTE, encoding="utf-8"):
+        m = re.match(r"^## (\d{4}-\d{2}-\d{2})\s*$", line)
+        if m:
+            cur = m.group(1); days.setdefault(cur, [])
+        elif cur and line.startswith("- "):
+            days[cur].append(line.rstrip("\n"))
+    return days
+
+
+def write_days(days):
+    cut = (datetime.date.today() - datetime.timedelta(days=KEEP_DAYS - 1)).isoformat()
+    keep = {d: l for d, l in days.items() if d >= cut and l}
+    out = HEAD
+    for d in sorted(keep, reverse=True):
+        nice = datetime.date.fromisoformat(d).strftime("%A %-d %B")
+        total = sum(int(m.group(1)) for x in keep[d] for m in [re.search(r"(\d+) min focus", x)] if m)
+        out += "\n## %s\n*%s · %s*\n" % (d, nice, ("%d h %d min" % (total // 60, total % 60)) if total >= 60 else "%d min" % total)
+        out += "\n".join(keep[d]) + "\n"
+    os.makedirs(os.path.dirname(NOTE), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(NOTE), prefix=".focuslog")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(out)
+    os.replace(tmp, NOTE)
+
+
+def main():
+    a = sys.argv[1:] or ["prune"]
+    days = read_days()
+    if a[0] == "add" and len(a) > 1:
+        try:
+            s = json.loads(a[1])
+        except ValueError:
+            sys.exit("focus-log: not a status")
+        mins = int(s.get("focused", 0)) // 60
+        if mins >= 1:
+            now = datetime.datetime.now()
+            bits = ["%s · 📚 %d min focus" % (now.strftime("%H:%M"), mins), MODES.get(s.get("mode"), s.get("mode") or "focus")]
+            if s.get("mode") == "pomodoro" and s.get("done"):
+                bits.append("%d round%s" % (s["done"], "s" if s["done"] != 1 else ""))
+            days.setdefault(now.date().isoformat(), []).append("- " + " · ".join(bits))
+    if days or os.path.exists(NOTE):
+        write_days(days)
+
+
+main()

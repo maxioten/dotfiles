@@ -1,0 +1,5 @@
+#!/bin/sh
+# Screen brightness for the Fn keys:  cute-light up | down   (the screen is on the AMD backlight; never fully dark)
+case $1 in up) s=5%+ ;; down) s=5%- ;; *) echo "cute-light up | down"; exit 2 ;; esac
+p=$(brightnessctl -m -d amdgpu_bl1 -n4000 set "$s" | cut -d, -f4 | tr -d %) || exit 1
+qs -c overview ipc call osd light "$p" >/dev/null 2>&1

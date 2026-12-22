@@ -6,6 +6,8 @@ logmein-hamachi
 minecraft-launcher
 mpvpaper
 opencode-beta
+pacseek
+streambooru-bin
 ventoy-bin
 visual-studio-code-bin
 wlogout

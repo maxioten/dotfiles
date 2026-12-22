@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# grub-theme — pick / switch the GRUB boot menu theme.
+#   grub-theme              fzf picker with background preview (Enter = switch, Ctrl-P = live boot preview)
+#   grub-theme -p [name]    live preview: boots GRUB with that theme fullscreen in QEMU (current if no name; Super+Q closes)
+#   grub-theme <name>       switch directly
+#   grub-theme -n <name>    dry run: show what would change in grub.cfg
+#   grub-theme -l           list themes          grub-theme -c   current theme
+#   grub-theme -i <dir>     install a theme folder (must contain theme.txt) into /boot/grub/themes
+#
+# It does NOT regenerate grub.cfg (your boot entries live in /etc/grub.d/40_custom and
+# some grub.d scripts are disabled). It only swaps the theme/loadfont lines in grub.cfg,
+# keeps a backup at grub.cfg.theme-bak, and sets GRUB_THEME in /etc/default/grub so a
+# future grub-mkconfig keeps the same theme.
+set -euo pipefail
+
+THEMES=/boot/grub/themes
+CFG=/boot/grub/grub.cfg
+DEF=/etc/default/grub
+
+list()    { for d in "$THEMES"/*/; do [ -f "$d/theme.txt" ] && basename "$d"; done; }
+current() { sed -n 's|^set theme=(\$root)/grub/themes/\([^/]*\)/theme.txt|\1|p' "$CFG"; }
+
+render() {   # print grub.cfg with theme $1 swapped in
+    local t=$1 fonts=""
+    for f in "$THEMES/$t"/*.pf2; do [ -e "$f" ] && fonts+="loadfont (\$root)/grub/themes/$t/$(basename "$f")"$'\n'; done
+    awk -v t="$t" -v fonts="$fonts" '
+        /^loadfont \(\$root\)\/grub\/themes\// { next }
+        /^set theme=\(\$root\)\/grub\/themes\// {
+            printf "%s", fonts
+            print "set theme=($root)/grub/themes/" t "/theme.txt"; done=1; next }
+        { print }
+        END { if (!done) exit 3 }' "$CFG"
+}
+
+check() {
+    local t=$1
+    [ -f "$THEMES/$t/theme.txt" ] || { echo "no such theme: $t (see grub-theme -l)" >&2; exit 1; }
+    [ -n "$(current)" ] || { echo "no 'set theme=' line in $CFG — run grub-mkconfig with GRUB_THEME set first" >&2; exit 1; }
+}
+
+switch() {
+    local t=$1; check "$t"
+    local tmp; tmp=$(mktemp); render "$t" > "$tmp"
+    sudo cp "$CFG" "$CFG.theme-bak"
+    sudo cp "$tmp" "$CFG"; rm -f "$tmp"
+    if grep -q '^#\?GRUB_THEME=' "$DEF"; then
+        sudo sed -i "s|^#\?GRUB_THEME=.*|GRUB_THEME=\"$THEMES/$t/theme.txt\"|" "$DEF"
+    else
+        echo "GRUB_THEME=\"$THEMES/$t/theme.txt\"" | sudo tee -a "$DEF" >/dev/null
+    fi
+    echo "GRUB theme → $t  (shows at next boot; backup: $CFG.theme-bak)"
+}
+
+live() {     # boot a throwaway GRUB with theme $1 in QEMU (grub2-theme-preview), blocks until closed
+    local t=${1:-$(current)}
+    [ -f "$THEMES/$t/theme.txt" ] || { echo "no such theme: $t (see grub-theme -l)" >&2; exit 1; }
+    command -v grub2-theme-preview >/dev/null || { echo "install it first: yay -S grub2-theme-preview qemu-base qemu-ui-gtk" >&2; exit 1; }
+    local mode; mode=$(sed -n 's/^GRUB_GFXMODE=\([0-9]*x[0-9]*\).*/\1/p' "$DEF"); mode=${mode:-1440x900}
+    # fullscreen = exact 2x of the 1440x900 boot mode on this 2880x1800 panel (crisp, like real boot);
+    # gl=on scales on the GPU instead of the CPU (no lag when moving through the menu)
+    grub2-theme-preview --resolution "$mode" --timeout -1 --full-screen --display gtk,gl=on,zoom-to-fit=on "$THEMES/$t"
+}
+
+live_bg() {  # from fzf: replace any open preview VM, don't block fzf
+    pkill -f 'grub2-theme-preview' 2>/dev/null || true
+    pkill -f 'qemu-system-.*grub2_theme_demo' 2>/dev/null || true
+    setsid -f "$0" -p "$1" >/dev/null 2>&1 </dev/null
+}
+
+norm_img() { # scale any image to the same 1600x900 (16:9, crop-to-fill), cached
+    local src=$1 cache=${XDG_CACHE_HOME:-$HOME/.cache}/theme-previews
+    mkdir -p "$cache"
+    local out=$cache/$(printf '%s' "$src" | md5sum | cut -c1-16)-$(stat -c %Y "$src").png
+    [ -f "$out" ] || magick "$src[0]" -resize '1600x900^' -gravity center -extent 1600x900 "$out" 2>/dev/null || out=$src
+    printf '%s' "$out"
+}
+
+preview() {  # used by fzf
+    local d=$THEMES/$1 img=""
+    for c in "$d/background.png" "$d/background.jpg" "$d"/background*.png "$d"/*.png; do [ -f "$c" ] && { img=$c; break; }; done
+    [ -n "$img" ] || { echo "(no preview image)"; return; }
+    # unicode placeholders = image behaves like text inside fzf's pane (no stray/ghost images)
+    local k="kitten"; command -v kitten >/dev/null || k="kitty +kitten"
+    $k icat --clear --transfer-mode=memory --unicode-placeholder --stdin=no \
+        --place="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0" "$(norm_img "$img")" 2>/dev/null \
+        | sed '$d' | sed $'$s/$/\e[m/' || echo "$img"
+}
+
+case "${1:-}" in
+    -l) list ;;
+    -c) current ;;
+    -n) check "$2"; diff <(cat "$CFG") <(render "$2") || true ;;
+    -i) src=${2%/}; [ -f "$src/theme.txt" ] || { echo "$src has no theme.txt" >&2; exit 1; }
+        sudo cp -r "$src" "$THEMES/$(basename "$src")"; echo "installed $(basename "$src")" ;;
+    -p) live "${2:-}" ;;
+    --live) live_bg "$2" ;;
+    --preview) preview "$2" ;;
+    --render) check "$2"; render "$2" ;;
+    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' ;;
+    "")
+        pick=$(list | fzf --prompt="GRUB theme (now: $(current)) > " --reverse --border \
+            --preview "$0 --preview {}" --preview-window=right:65% \
+            --header="Enter: switch · Ctrl-P: fullscreen boot preview (Super+Q closes it) · Esc: cancel" \
+            --bind "ctrl-p:execute-silent($0 --live {})") || exit 0
+        switch "$pick" ;;
+    *) switch "$1" ;;
+esac

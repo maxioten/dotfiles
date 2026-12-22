@@ -1,0 +1,18 @@
+#!/bin/bash
+# Lock the screen with my own lock (~/.config/quickshell/cutelock: the Kirby title screen + bunny).
+# Already locked → nothing.
+#   cute-lock          (Super+L, idle timer, before sleep)
+C=$HOME/.config/quickshell/cutelock
+[ -f "$C/shell.qml" ] || { notify-send -u critical "Lock screen" "My lock screen is missing ($C)"; exit 1; }
+pgrep -f "qs -n -p $C" >/dev/null && exit 0
+# a screenshot of each screen for the melt (in the private runtime folder; the lock deletes it after melting)
+S=${XDG_RUNTIME_DIR:-/run/user/$UID}
+rm -f "$S"/cute-lock-*.ppm
+for o in $(hyprctl monitors -j 2>/dev/null | jq -r '.[].name'); do grim -t ppm -o "$o" "$S/cute-lock-$o.ppm" & done; wait
+setsid -f env CUTE_LOCK_SHOTS="$S" MALLOC_CONF=background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0,narenas:2 \
+    __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json qs -n -p "$C" >/dev/null 2>&1
+sleep 1.5
+if ! pgrep -f "qs -n -p $C" >/dev/null; then
+    notify-send -u critical "Lock screen" "My lock screen didn't start"
+    exit 1
+fi

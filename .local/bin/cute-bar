@@ -1,0 +1,3 @@
+#!/bin/bash
+# My top bar (~/.config/quickshell/overview/CuteBar.qml):  cute-bar [status]
+qs -c overview ipc call bar status >/dev/null 2>&1 && echo "my bar is on" || { echo "my bar isn't answering (run cute-shell-restart)"; exit 1; }

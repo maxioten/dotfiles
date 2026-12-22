@@ -1,0 +1,196 @@
+
+/* ===== LIGHT "CANDY": repaint Spotify's built-in dark layer ===== */
+.encore-dark-theme, .encore-dark-theme .encore-base-set, .encore-light-theme, .encore-light-theme .encore-base-set,
+.encore-dark-theme .encore-inverted-light-set, .encore-dark-theme .encore-muted-accent-set {
+  color-scheme: light !important;
+  --background-base: @base !important; --background-highlight: @bubble !important; --background-press: @surface1 !important;
+  --background-elevated-base: @surface0 !important; --background-elevated-highlight: @bubble !important;
+  --background-elevated-press: @surface1 !important;
+  --background-tinted-base: rgba(44,15,31,.07) !important; --background-tinted-highlight: rgba(44,15,31,.12) !important;
+  --background-tinted-press: rgba(44,15,31,.17) !important;
+  --text-base: @text !important; --text-subdued: @subtext0 !important; --text-bright-accent: @red !important;
+  --essential-base: @text !important; --essential-subdued: @overlay1 !important; --essential-bright-accent: @red !important;
+  --decorative-base: @text !important; --decorative-subdued: @surface2 !important; --text-announcement: @blue !important;
+}
+.encore-dark-theme > *, .encore-dark-theme .encore-base-set > * { --parents-essential-base: @text !important; }
+
+/* right sidebar: now playing, lyrics card */
+.Root__right-sidebar, .Root__right-sidebar > *, .Root__right-sidebar aside,
+.Root__right-sidebar [data-testid*="NPV"], .Root__right-sidebar [class*="nowPlaying"] {
+  background: @surface0 !important; color: @text !important;
+}
+.Root__right-sidebar div[style*="background"], .Root__right-sidebar section[style*="background"] {
+  background: @lav !important; background-image: none !important;
+}
+.Root__right-sidebar :is(h1, h2, h3, p, span, a):not([class*="badge"]) { color: @text !important; }
+.Root__right-sidebar [style*="color"] *, .Root__right-sidebar div[style*="color"] { color: @text !important; }
+
+/* home banners with their own dark gradient */
+.main-home-content section[style*="background"], .main-home-content div[style*="--background-base"],
+.main-home-content [data-testid*="promo"], .main-home-content [data-testid*="banner"] {
+  background: @sky !important; background-image: none !important;
+}
+.main-home-content [data-testid*="promo"] *, .main-home-content [data-testid*="banner"] *,
+.main-home-content section[style*="background"] :is(h1,h2,h3,p,span,a) { color: @text !important; }
+.main-home-content [data-testid*="promo"] button, .main-home-content [data-testid*="banner"] button {
+  background: @blue !important; color: @surface0 !important;
+}
+
+/* home shortcut tiles: rainbow pastels */
+.view-homeShortcutsGrid-shortcut:nth-child(6n+1) { background-color: @lav !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+2) { background-color: @mint !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+3) { background-color: @sky !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+4) { background-color: @butter !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+5) { background-color: @peachy !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+6) { background-color: @bubble !important; }
+.view-homeShortcutsGrid-shortcut * { color: @text !important; }
+
+/* filter chips: each a different pastel, selected = raspberry */
+button[role="checkbox"]:nth-of-type(5n+1) > span { background-color: @lav !important; color: @text !important; }
+button[role="checkbox"]:nth-of-type(5n+2) > span { background-color: @mint !important; color: @text !important; }
+button[role="checkbox"]:nth-of-type(5n+3) > span { background-color: @sky !important; color: @text !important; }
+button[role="checkbox"]:nth-of-type(5n+4) > span { background-color: @butter !important; color: @text !important; }
+button[role="checkbox"]:nth-of-type(5n+5) > span { background-color: @peachy !important; color: @text !important; }
+button[role="checkbox"][aria-checked="true"] > span { background-color: @red !important; color: @surface0 !important; }
+
+/* cards + library rows */
+.main-card-card { background-color: @surface0 !important; }
+.main-card-card:hover { background-color: @lav !important; }
+.main-yourLibraryX-listItem:hover, .main-yourLibraryX-libraryItemContainer:hover,
+.main-trackList-trackListRow:hover { background-color: @bubble !important; }
+.main-trackList-trackListRow[aria-selected="true"] { background-color: @lav !important; }
+
+/* playback: purple play, colorful controls, rainbow progress */
+[data-testid="control-button-playpause"] { background-color: @mauve !important; color: @surface0 !important; }
+[data-testid="control-button-playpause"] svg { fill: @surface0 !important; }
+[data-testid="control-button-shuffle"] { color: @green !important; }
+[data-testid="control-button-skip-back"], [data-testid="control-button-skip-forward"] { color: @blue !important; }
+[data-testid="control-button-repeat"] { color: @peach !important; }
+.main-playButton-PlayButton button > span {
+  background-color: @red !important; color: @surface0 !important;
+}
+.x-progressBar-fillColor, .x-progressBar-progressFillColor {
+  background: linear-gradient(90deg, @mauve, @red, @peach) !important;
+}
+.x-progressBar-progressBarBg { background-color: @surface2 !important; }
+.main-nowPlayingBar-container, .Root__now-playing-bar { background-color: @surface0 !important; }
+::selection { background: @butter; color: @text; }
+
+/* ---- v2: no dark blobs ---- */
+/* album-colored areas (lyrics card, banners, home header) → pastel with dark text */
+.Root__right-sidebar, .Root__right-sidebar *, .main-view-container, .main-view-container * {
+  --lyrics-color-background: @lav !important; --lyrics-color-active: @text !important;
+  --lyrics-color-inactive: @subtext0 !important; --lyrics-color-passed: @overlay1 !important;
+  --background-color: @base !important; --dynamic-color: @lav !important;
+}
+.encore-over-media-set, .encore-announcement-set {
+  --text-base: @text !important; --text-subdued: @subtext0 !important; --essential-base: @text !important;
+  --background-base: @lav !important; --background-highlight: @bubble !important;
+}
+.Root__right-sidebar [style*="background"] { background: @lav !important; background-image: none !important; color: @text !important; }
+.Root__right-sidebar [style*="color"] { color: @text !important; }
+.main-home-content [style*="background-color"], .main-home-content [style*="gradient"],
+.main-view-container__scroll-node-child > div > [style*="background-color"] {
+  background: @sky !important; background-image: none !important;
+}
+.main-home-content [style*="background-color"] :is(h1,h2,h3,p,span,a,div) { color: @text !important; }
+.main-home-content [style*="background-color"] button,
+.main-home-content [data-testid*="banner"] button, .main-home-content [data-testid*="promo"] button {
+  background: @hot !important; color: @text !important;
+}
+/* re-assert rainbow tiles over the rule above */
+.view-homeShortcutsGrid-shortcut:nth-child(6n+1) { background: @lav !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+2) { background: @mint !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+3) { background: @sky !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+4) { background: @butter !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+5) { background: @peachy !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+6) { background: @bubble !important; }
+
+/* play buttons: candy pink circle, dark icon */
+[data-testid="control-button-playpause"], [data-testid="control-button-playpause"] > span,
+[data-testid="control-button-playpause"] [class*="ButtonInner"],
+[data-testid="play-button"]:not(:is(.view-homeShortcutsGrid-PlayButtonContainer, .main-card-PlayButtonContainer) *) > span {
+  background-color: @hot !important; color: @text !important;
+}
+[data-testid="control-button-playpause"] svg, [data-testid="play-button"] svg { fill: @text !important; color: @text !important; }
+.encore-inverted-light-set { --background-base: @hot !important; --essential-base: @text !important; --text-base: @text !important; }
+/* selected filter chip: candy pink, dark text */
+button[role="checkbox"][aria-checked="true"] > span { background-color: @hot !important; color: @text !important; }
+
+/* ---- v3: targeted from Spotify's source ---- */
+/* home header band: Spotify paints a dark #0009 gradient over the album color */
+.h1AjDPMDbQn9UTUl6owY {
+  background-image: linear-gradient(@lav 0%, @base 100%) !important; background-color: @lav !important;
+}
+/* lyrics card in the now-playing panel */
+[data-testid="lyrics-npv-section"] {
+  --lyrics-color-background: @lav !important; --lyrics-color-active: @text !important;
+  --lyrics-color-inactive: @subtext0 !important; --lyrics-color-passed: @overlay1 !important;
+  background-color: @lav !important; color: @text !important;
+}
+[data-testid="lyrics-npv-section"] * { color: @text !important; }
+/* album-colored banners / promo cards on home */
+[data-testid="home-page"] [style*="background-color"]:not(img):not(.view-homeShortcutsGrid-shortcut),
+[data-testid="home-page"] [style*="--background"]:not(img):not(.view-homeShortcutsGrid-shortcut) {
+  background: @sky !important; background-image: none !important;
+  --background-base: @sky !important; --background-highlight: @bubble !important;
+  --text-base: @text !important; --text-subdued: @subtext0 !important; --essential-base: @text !important;
+}
+[data-testid="home-page"] [style*="background-color"]:not(.view-homeShortcutsGrid-shortcut) :is(h1,h2,h3,p,span,a,div) { color: @text !important; }
+[data-testid="home-page"] [style*="background-color"] button:not([data-testid="play-button"]),
+[data-testid="home-page"] button[style*="background"], [data-testid="home-page"] a[style*="background"] {
+  background: @hot !important; color: @text !important;
+}
+[data-testid="home-page"] [style*="background-color"] button * { color: @text !important; }
+
+/* ---- v4: Spotify's dark overlay gradients + album-colored card backgrounds (from xpui CSS) ---- */
+.R_IyRUmgPHh3N1dJWRGA, .YvU02CoZ9ouOpZGBv1Fe, .B7aJyU64qkdxz8lQJJ22, .OREJ6umvY7YxeHwQSmhP,
+.p5t1U2kM9CX6QZ_5myFb::after, .BdIn51j4LL1yhShvJJgr::after, ._cardLink_16wgz_215._withBackgroundGradient_16wgz_231::after,
+.FBhDTxAzWggCUgjJluMU, .T2XRKvkWneSSMSOCEo40 {
+  background: none !important; background-image: none !important;
+}
+.FBhDTxAzWggCUgjJluMU, .T2XRKvkWneSSMSOCEo40 { background-image: linear-gradient(@lav 0%, @base 100%) !important; }
+.QQ2AC35nzC3a91SGtADg, .xuOo_KEHj_ijJpHnw0GT { background-color: @sky !important; }
+.zi6RmqyvWkAXQRvZQrty { --color-from: @sky !important; --color-to: transparent !important; }
+:root, .encore-dark-theme, .encore-dark-theme * { --background-base-high-contrast: @sky !important; }
+/* bright-accent buttons (hover play on tiles/cards): candy pink, dark icon */
+.encore-bright-accent-set, .encore-dark-theme .encore-bright-accent-set {
+  --background-base: @hot !important; --background-highlight: @bubble !important; --background-press: @lav !important;
+  --essential-base: @text !important; --text-base: @text !important;
+}
+
+/* ---- v5: hover states were navy ---- */
+[data-testid="play-button"]:hover, [data-testid="play-button"]:hover > span,
+button:hover > [class*="homeShortcutsGrid-playButton"], [class*="homeShortcutsGrid-playButton"]:hover,
+[data-testid="control-button-playpause"]:hover, [data-testid="control-button-playpause"]:hover > span {
+  background-color: @bubble !important; color: @text !important;
+}
+.main-home-content [data-testid*="promo"] button, .main-home-content [data-testid*="banner"] button { background: @hot !important; color: @text !important; }
+:root, .encore-dark-theme { --text-announcement: @mauve !important; }
+/* entity headers (playlist / album / artist): pastel instead of the album color + black fade */
+.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background,
+[data-testid="playlist-page"] [style*="background-color"]:not(img), [data-testid="album-page"] [style*="background-color"]:not(img),
+[data-testid="artist-page"] [style*="background-color"]:not(img) {
+  background-color: @lav !important; background-image: linear-gradient(@lav, @base) !important;
+}
+.playlist-playlist-mixingBackground::after { --radial-color-to: @base !important; }
+
+/* ---- v6: tile play buttons only appear on hover (no empty pink dots) ---- */
+[class*="homeShortcutsGrid-playButton"] { background-color: transparent !important; }
+.view-homeShortcutsGrid-shortcut:hover [class*="homeShortcutsGrid-playButton"],
+.view-homeShortcutsGrid-shortcut:focus-within [class*="homeShortcutsGrid-playButton"] {
+  background-color: @hot !important; color: @text !important;
+}
+.view-homeShortcutsGrid-shortcut button:hover > [class*="homeShortcutsGrid-playButton"] { background-color: @bubble !important; }
+.view-homeShortcutsGrid-shortcut [class*="homeShortcutsGrid-playButton"] svg { fill: @text !important; color: @text !important; }
+
+/* ---- v7: no grey/black shadows ---- */
+:root, .encore-dark-theme, .encore-light-theme {
+  --encore-overlay-box-shadow: 0 4px 14px rgba(155,14,71,.12) !important;
+  --encore-overlay-drop-shadow: 0 4px 8px rgba(155,14,71,.10) !important;
+  --user-edit-shadow: 0 4px 14px rgba(155,14,71,.12) !important;
+}
+
+/* ---- v8: Your Library header shadow — soft candy pink, not grey ---- */
+.qdBsKrqtlUFVKYdSs4yQ.qdBsKrqtlUFVKYdSs4yQ, .dbCEqrgHDm7nCSa9z4wx.ArYNryqh06R_kwk2dIXe.ArYNryqh06R_kwk2dIXe,
+[class*="yourLibraryX"] [class*="ShadowWrapper"] { box-shadow: 0 6px 12px rgba(214, 64, 128, .28) !important; }

@@ -235,7 +235,7 @@ PanelWindow {
         // Música (ancho fijo: los nombres largos se recortan)
         Rectangle {
             id: musicBox
-            Layout.preferredWidth: 168
+            Layout.preferredWidth: 200
             Layout.preferredHeight: 36
             Layout.alignment: Qt.AlignVCenter
             radius: 3
@@ -250,10 +250,14 @@ PanelWindow {
                 spacing: 5
 
                 Text {
+                    id: musicNote
                     text: "\uf001"
                     color: "#dcefff"
                     font.family: "JetBrainsMono Nerd Font"
                     font.pixelSize: 12
+                    property bool k: false
+                    transform: Translate { y: musicNote.k ? 1 : -1 }
+                    Timer { interval: 450; repeat: true; running: true; onTriggered: musicNote.k = !musicNote.k }
                 }
                 Text {
                     Layout.fillWidth: true
@@ -273,17 +277,17 @@ PanelWindow {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: (mouse) => {
                     if (mouse.button === Qt.LeftButton)
-                        Quickshell.execDetached(["mpc", "toggle"]);
+                        Quickshell.execDetached(["qs", "-c", "music", "ipc", "call", "music", "toggle"]);
                     else if (mouse.button === Qt.RightButton)
-                        Quickshell.execDetached(["mpc", "next"]);
+                        Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/music-pill.sh", "--toggle"]);
                     else
-                        Quickshell.execDetached(["mpc", "prev"]);
+                        Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/music-pill.sh", "--next"]);
                 }
             }
 
             ExecText {
                 id: music
-                command: "state=$(mpc status '%state%' 2>/dev/null); if [ \"$state\" = \"playing\" ] || [ \"$state\" = \"paused\" ]; then f=$(mpc current -f '%file%' 2>/dev/null); printf '%s' \"${f##*/}\"; else printf '%s' 'sin música'; fi"
+                command: "$HOME/.config/hypr/scripts/music-pill.sh --plain"
                 interval: 1000
             }
         }

@@ -1,0 +1,52 @@
+{
+  "theme": {
+    "fontFamily": "Pixelon UI",
+    "borderRadius": 24,
+    "activePreset": "Rhodochrosite Light",
+    "matugen": false,
+    "mode": "dark",
+    "colors": {
+      "crust": "#36202a",
+      "mantle": "#3f2531",
+      "base": "#482a37",
+      "surface0": "#5c3647",
+      "surface1": "#6d4254",
+      "surface2": "#7f4f62",
+      "overlay0": "#bd7f93",
+      "overlay1": "#d295a8",
+      "overlay2": "#e3abbc",
+      "subtext0": "#f2c6d3",
+      "subtext1": "#f8d8e2",
+      "text": "#fff2f6",
+      "red": "#ff8fb1",
+      "blue": "#ff8fb1",
+      "sapphire": "#ffa6c1",
+      "maroon": "#ff8a99",
+      "pink": "#ffc8e6",
+      "green": "#ffc8e6",
+      "mauve": "#dcbdff",
+      "peach": "#ffc39f",
+      "yellow": "#fbe5b8",
+      "teal": "#a3e6da"
+    },
+    "blurBackground": false,
+    "blurStyle": "blur",
+    "elementOpacity": 73,
+    "christmasDecorations": false,
+    "apps": [
+      "cava",
+      "fastfetch",
+      "firefox",
+      "fuzzel",
+      "fzf",
+      "gtk",
+      "kitty",
+      "neovim",
+      "qt",
+      "starship",
+      "vim",
+      "wofi",
+      "zen-browser"
+    ]
+  }
+}

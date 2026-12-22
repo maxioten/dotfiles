@@ -1,0 +1,37 @@
+#!/bin/bash
+T="$1"
+F=/usr/lib/zapzap/zapzap/core/theme/theme_manager.py
+CSS="$HOME/.local/share/ZapZap/customizations/global/css"
+OFF="$HOME/.local/share/ZapZap/customizations/global/css-off"
+
+case "$T" in
+  cotton-candy) OTHER=serpantinum ;;
+  serpantinum)  OTHER=cotton-candy ;;
+  *) echo "usage: zapzap-theme cotton-candy | serpantinum"; exit 1 ;;
+esac
+
+S=$(mktemp)
+add() { echo "/_DARK_PALETTE_COLORS/,/theme_changed/ s|\"$1\": \"#[0-9a-fA-F]*\"|\"$1\": \"$2\"|" >> "$S"; }
+
+if [ "$T" = cotton-candy ]; then
+  add window "#ffd9ec"; add text "#3d2a6b"; add base "#fff3f8"
+  add alternate_base "#ffe3f0"; add button "#ffd9ec"; add button_text "#3d2a6b"
+  add highlight "#ff8fc7"; add highlighted_text "#ffffff"
+  add mid "#f6cfe4"; add placeholder_text "#8f7fb0"; add bright_text "#f57396"
+else
+  add window "#210d12"; add text "#fce5eb"; add base "#18090d"
+  add alternate_base "#3d1822"; add button "#210d12"; add button_text "#fce5eb"
+  add highlight "#f57396"; add highlighted_text "#100608"
+  add mid "#592331"; add placeholder_text "#dc9cb0"; add bright_text "#f57396"
+fi
+
+pkill -x zapzap
+sudo sed -i -f "$S" "$F" && echo "palette: $T"
+rm -f "$S"
+
+mkdir -p "$OFF"
+[ -f "$CSS/$OTHER.css" ] && mv "$CSS/$OTHER.css" "$OFF/"
+[ -f "$OFF/$T.css" ] && mv "$OFF/$T.css" "$CSS/"
+echo "css: $T"
+
+setsid zapzap >/dev/null 2>&1 &

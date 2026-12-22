@@ -1,0 +1,47 @@
+#!/bin/bash
+# Focus mode (Super+Z): do not disturb on, desktop widgets hidden, screen kept awake, bunny timer in the bar (counts up; click it for pomodoro etc).
+#   focus-mode [toggle]   start or end      focus-mode off       end
+#   focus-mode status     what's running    focus-mode restore   put settings back after a crash/reboot (run at login)
+# What was on before is remembered, so ending puts things back exactly as they were. Times: ~/.config/quickshell/focus/focus.json
+state="${XDG_STATE_HOME:-$HOME/.local/state}/focus-mode"
+S="$HOME/.local/bin/cute-set"      # my settings (was Serpantinum)
+running() { qs -c focus ipc call focus status 2>/dev/null | grep '^{'; }
+widgets_hidden() { qs -c meter ipc call meter isHidden 2>/dev/null | grep -o 'true\|false' | head -1; }
+caffeine() { "$S" get awake; }
+restore() {
+    [ -f "$state" ] || return
+    read -r dnd hidden caf < "$state"; rm -f "$state"
+    [ "$dnd" = false ] && "$S" dnd off >/dev/null
+    # (toggleAll, because qs reads "show" as its own subcommand)
+    [ "$hidden" = false ] && [ "$(widgets_hidden)" = true ] && qs -c meter ipc call meter toggleAll >/dev/null 2>&1
+    [ "$caf" = false ] && "$S" awake off >/dev/null
+    return 0
+}
+start() {
+    if [ ! -f "$state" ]; then
+        dnd=$("$S" get dnd)
+        hidden=$(widgets_hidden); caf=$(caffeine)
+        mkdir -p "$(dirname "$state")"; echo "${dnd:-true} ${hidden:-true} ${caf:-true}" > "$state"
+    fi
+    "$S" dnd on >/dev/null
+    [ "$(caffeine)" = true ] || "$S" awake on >/dev/null
+    qs -c meter ipc call meter hide >/dev/null 2>&1
+    env MALLOC_CONF=background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0,narenas:2 __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json qs -c focus -d >/dev/null 2>&1 || { restore; notify-send "Focus mode" "couldn't start"; exit 1; }
+}
+stop() {
+    info=$(running); qs kill -c focus >/dev/null 2>&1; restore
+    [ -n "$info" ] && "$HOME/.local/bin/focus-log" add "$info" >/dev/null 2>&1   # Study/Focus Log.md (keeps 7 days)
+    [ -n "$info" ] && notify-send -a "Focus mode" "Focus mode off ♡" "$(python3 -c '
+import json,sys
+m=json.loads(sys.argv[1])["focused"]//60
+print(f"{m//60} h {m%60} min of focus, nice work!" if m>=60 else f"{m} minute{"s" if m!=1 else ""} of focus, nice work!" if m else "see you next time")' "$info")"
+}
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/focus-mode.lock"; flock -w 8 9 || exit 1
+case "${1:-toggle}" in
+    toggle) if [ -n "$(running)" ]; then stop; else start 9>&-; fi ;;
+    off) stop ;;
+    status) running || echo off ;;
+    awake) [ -f "$state" ] && read -r _ _ caf < "$state" && [ "$caf" = false ] && "$S" awake "${2:-on}" >/dev/null ;;   # used by pause
+    restore) "$HOME/.local/bin/focus-log" prune >/dev/null 2>&1; [ -n "$(running)" ] || restore ;;   # also clears old focus-log days
+    *) sed -n '2,5s/^# *//p' "$0"; exit 2 ;;
+esac

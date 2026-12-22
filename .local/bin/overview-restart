@@ -1,0 +1,7 @@
+#!/bin/bash
+# Restart my bar shell (qs -c overview) the same way autostart starts it.
+# Used by DripLayer's watchdog when Hyprland has dropped the shell's event connection (quickshell doesn't reconnect).
+logger -t overview-restart "restarting qs -c overview: ${1:-asked}"
+pkill -xf 'qs -c overview -d'; sleep 0.8
+env MALLOC_CONF=background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0,narenas:2 \
+    __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json setsid -f qs -c overview -d >/dev/null 2>&1

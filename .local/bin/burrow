@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# burrow [PATH or file:// URI]: open my pixel file manager (a mole's burrow) there. A file opens its folder with it picked.
+#   burrow --window [PATH]   always a new window
+new=0; [ "$1" = "--window" ] && { new=1; shift; }
+p="${1:-$HOME}"
+case "$p" in file://*) p="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.unquote(urllib.parse.urlparse(sys.argv[1]).path))' "$p")" ;; esac
+[ -e "$p" ] || p="$HOME"
+p="$(realpath -- "$p")"
+if ! qs -c burrow ipc call burrow status >/dev/null 2>&1; then
+    setsid -f qs -c burrow >/dev/null 2>&1
+    for i in $(seq 50); do qs -c burrow ipc call burrow status >/dev/null 2>&1 && break; sleep 0.1; done
+fi
+if [ $new = 1 ]; then qs -c burrow ipc call burrow window "$p" >/dev/null
+elif [ -d "$p" ]; then qs -c burrow ipc call burrow open "$p" >/dev/null
+else qs -c burrow ipc call burrow reveal "$p" >/dev/null; fi

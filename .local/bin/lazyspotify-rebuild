@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Rebuild the patched lazyspotify + lazyspotify-bridge.
+#   - lazyspotify -> ~/.local/bin/lazyspotify (comes before /usr/bin in PATH).
+#     Same version as the installed lazyspotify-bin package, plus
+#     ~/.local/share/lazyspotify-patched/lazyspotify.patch: readable hint colours
+#     and the two playback permissions the bridge needs.
+#   - bridge      -> ~/.local/share/lazyspotify-patched/lazyspotify-bridge
+#     (plays through the Spotify desktop app; see README.md there).
+# Run again after `yay` updates lazyspotify-bin.
+set -euo pipefail
+DIR="$HOME/.local/share/lazyspotify-patched"
+PATCH="$DIR/lazyspotify.patch"
+DAEMON=/usr/lib/lazyspotify/lazyspotify-librespot
+VER=$(/usr/bin/lazyspotify --version | sed -n 's/^version=//p')
+WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
+
+git clone -q --depth 1 --branch "v$VER" https://github.com/dubeyKartikay/lazyspotify "$WORK/src"
+cd "$WORK/src"
+git apply "$PATCH"
+COMMIT=$(git rev-parse HEAD)
+go build -trimpath -o "$WORK/lazyspotify" -ldflags "-s -w \
+  -X github.com/dubeyKartikay/lazyspotify/buildinfo.Version=$VER-patched \
+  -X github.com/dubeyKartikay/lazyspotify/buildinfo.Commit=$COMMIT \
+  -X github.com/dubeyKartikay/lazyspotify/buildinfo.BuildDate=$(date -u +%FT%TZ) \
+  -X github.com/dubeyKartikay/lazyspotify/buildinfo.PackagedDaemonPath=$DAEMON" \
+  ./cmd/lazyspotify
+install -Dm755 "$WORK/lazyspotify" "$HOME/.local/bin/lazyspotify"
+
+cd "$DIR/bridge"
+go build -trimpath -ldflags '-s -w' -o "$DIR/lazyspotify-bridge" .
+
+"$HOME/.local/bin/lazyspotify" --version
+echo "bridge: $DIR/lazyspotify-bridge"

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Weather for my bar and calendar (Open-Meteo, no key). Writes ~/.cache/cute/weather.json in the shape the
+panels read (the same shape Serpantinum used). Place: ~/.config/cute/place.json {"lat":..,"lon":..}.
+cute-weather [--force]   (skips if the file is younger than 25 min)"""
+import json, os, sys, time, urllib.request, datetime
+H = os.path.expanduser("~")
+OUT = H + "/.cache/cute/weather.json"
+PLACE = H + "/.config/cute/place.json"
+if "--force" not in sys.argv and os.path.exists(OUT) and time.time() - os.path.getmtime(OUT) < 25 * 60:
+    sys.exit(0)
+try:
+    p = json.load(open(PLACE))
+except Exception:
+    print("no place yet: put {\"lat\": .., \"lon\": ..} in " + PLACE); sys.exit(1)
+lat, lon = p["lat"], p["lon"]
+url = ("https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&timezone=auto&forecast_days=5"
+       "&current=temperature_2m,weather_code,is_day"
+       "&hourly=temperature_2m,precipitation_probability,weather_code"
+       "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,precipitation_probability_max,sunrise,sunset,wind_speed_10m_max,relative_humidity_2m_mean") % (lat, lon)
+try:
+    d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "cute-weather"}), timeout=20))
+except Exception as e:
+    print("weather: no answer (" + str(e) + ")"); sys.exit(1)
+
+def look(code):
+    if code <= 1: return "󰖙", "#f9e2af", "Clear"
+    if code <= 3: return "󰖐", "#cdd6f4", "Cloudy"
+    if code <= 48: return "󰖑", "#bac2de", "Fog"
+    if code <= 67 or 80 <= code <= 82: return "󰖗", "#74c7ec", "Rainy"
+    if code <= 77 or 85 <= code <= 86: return "󰖘", "#cdd6f4", "Snow"
+    return "󰖓", "#cba6f7", "Storm"
+
+c, dl, hr = d["current"], d["daily"], d["hourly"]
+days = []
+for i, day in enumerate(dl["time"]):
+    dt = datetime.date.fromisoformat(day)
+    code = int(dl["weather_code"][i] or 0); ic, hx, desc = look(code)
+    hourly = []
+    for k, t in enumerate(hr["time"]):
+        if t.startswith(day) and int(t[11:13]) % 3 == 0:
+            ic2, hx2, _ = look(int(hr["weather_code"][k] or 0))
+            hourly.append({"time": t[11:16], "pop": int(hr["precipitation_probability"][k] or 0), "temp": "%.1f" % hr["temperature_2m"][k], "icon": ic2, "hex": hx2})
+    f = lambda x: "%.1f" % (x or 0)
+    days.append({"id": str(i), "day": dt.strftime("%a"), "day_full": dt.strftime("%A"), "date": dt.strftime("%d %b").lstrip("0"),
+                 "max": f(dl["temperature_2m_max"][i]), "min": f(dl["temperature_2m_min"][i]), "feels_like": f(dl["apparent_temperature_max"][i]),
+                 "wind": str(round(dl["wind_speed_10m_max"][i] or 0)), "humidity": str(round(dl["relative_humidity_2m_mean"][i] or 0)),
+                 "pop": str(int(dl["precipitation_probability_max"][i] or 0)), "sunrise": dl["sunrise"][i][11:16], "sunset": dl["sunset"][i][11:16],
+                 "icon": ic, "hex": hx, "code": code, "desc": desc, "hourly": hourly})
+code = int(c["weather_code"] or 0); ic, hx, _ = look(code)
+out = {"latitude": lat, "longitude": lon, "fetched_at": int(time.time()), "lang": "en", "unit": "metric", "unit_sym": "°C",
+       "current_temp": "%.1f" % c["temperature_2m"], "current_temp_formatted": "%.1f°C" % c["temperature_2m"], "current_icon": ic, "current_hex": hx,
+       "current_code": code, "current_is_day": int(c["is_day"]), "forecast": days}
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+tmp = OUT + ".tmp"; json.dump(out, open(tmp, "w")); os.replace(tmp, OUT)
+print("weather: %s°C, %s" % (out["current_temp"], days[0]["desc"] if days else "?"))

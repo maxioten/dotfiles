@@ -1,0 +1,105 @@
+
+/* ===== LIGHT "CANDY": WhatsApp ===== */
+:root, html, body, .dark, body.dark, html.dark {
+  color-scheme: light !important;
+  /* bubbles: yours lavender, theirs soft cream-pink */
+  --WDS-systems-bubble-surface-outgoing: @lav !important; --WDS-systems-bubble-surface-outgoing-RGB: 226, 205, 250 !important;
+  --WDS-systems-bubble-surface-incoming: @surface0 !important; --WDS-systems-bubble-surface-incoming-RGB: 251, 219, 230 !important;
+  --bubbleContentUserBackgroundColor: @lav !important;
+  /* text */
+  --WDS-content-default: @text !important; --WDS-content-default-RGB: 44, 15, 31 !important;
+  --WDS-content-deemphasized: @subtext0 !important; --WDS-content-deemphasized-RGB: 85, 38, 63 !important;
+  --primary-text: @text !important; --text-primary-strong: @text !important; --secondary-text: @subtext0 !important;
+  --text-muted: @overlay1 !important;
+  --WDS-content-external-link: @blue !important; --WDS-content-read: @blue !important; --icon-ack: @blue !important;
+  /* accents */
+  --WDS-accent: @red !important; --accent: @red !important; --text-action: @red !important;
+  --WDS-content-action-default: @red !important; --WDS-content-action-emphasized: @red !important;
+  --WDS-content-on-accent: @surface0 !important;
+  --unread-marker-background: @green !important; --unread-marker-text: @surface0 !important;
+  --badge-success-background-color: @green !important; --primary: @green !important; --primary-strong: @green !important;
+  /* surfaces */
+  --WDS-surface-highlight: @bubble !important; --WDS-surface-pressed: @lav !important;
+  --panel-input-background: @surface0 !important; --text-input-bar-background: @surface0 !important;
+  --buttonSendBackgroundColor: @mauve !important; --primary-button-background: @red !important;
+  --primary-button-text: @surface0 !important; --primary-button-icon: @surface0 !important;
+  --button-tonal-primary-background: @lav !important; --button-tonal-primary-text: @mauve !important;
+  --button-tonal-primary-icon: @mauve !important;
+  --icon: @subtext0 !important; --icon-high-emphasis: @text !important; --primary-icon: @text !important;
+  --secondary-icon: @overlay1 !important;
+}
+h1, header h1, [data-icon*="wordmark"] { color: @text !important; fill: @text !important; }
+
+/* left icon rail: each icon its own color */
+header [role="button"]:nth-of-type(6n+1) [data-icon], nav [role="button"]:nth-of-type(6n+1) [data-icon] { color: @red !important; }
+header [role="button"]:nth-of-type(6n+2) [data-icon], nav [role="button"]:nth-of-type(6n+2) [data-icon] { color: @blue !important; }
+header [role="button"]:nth-of-type(6n+3) [data-icon], nav [role="button"]:nth-of-type(6n+3) [data-icon] { color: @green !important; }
+header [role="button"]:nth-of-type(6n+4) [data-icon], nav [role="button"]:nth-of-type(6n+4) [data-icon] { color: @mauve !important; }
+header [role="button"]:nth-of-type(6n+5) [data-icon], nav [role="button"]:nth-of-type(6n+5) [data-icon] { color: @peach !important; }
+header [role="button"]:nth-of-type(6n+6) [data-icon], nav [role="button"]:nth-of-type(6n+6) [data-icon] { color: @teal !important; }
+
+/* chat filter chips (All / Unread / Favorites / Groups) */
+[role="tablist"] [role="tab"]:nth-of-type(5n+1), #side [role="tablist"] button:nth-of-type(5n+1) { background-color: @lav !important; }
+[role="tablist"] [role="tab"]:nth-of-type(5n+2), #side [role="tablist"] button:nth-of-type(5n+2) { background-color: @mint !important; }
+[role="tablist"] [role="tab"]:nth-of-type(5n+3), #side [role="tablist"] button:nth-of-type(5n+3) { background-color: @sky !important; }
+[role="tablist"] [role="tab"]:nth-of-type(5n+4), #side [role="tablist"] button:nth-of-type(5n+4) { background-color: @butter !important; }
+[role="tablist"] [role="tab"]:nth-of-type(5n+5), #side [role="tablist"] button:nth-of-type(5n+5) { background-color: @peachy !important; }
+[role="tablist"] [role="tab"] *, #side [role="tablist"] button * { color: @text !important; }
+[role="tablist"] [role="tab"][aria-selected="true"] { background-color: @red !important; }
+[role="tablist"] [role="tab"][aria-selected="true"] * { color: @surface0 !important; }
+
+/* chat list rows */
+#pane-side [role="listitem"]:hover, #pane-side [role="row"]:hover { background-color: @bubble !important; }
+#pane-side [aria-selected="true"] { background-color: @lav !important; }
+/* header icons */
+#main header [data-icon*="video"] { color: @blue !important; }
+#main header [data-icon*="voice"], #main header [data-icon*="call"] { color: @green !important; }
+#main header [data-icon*="search"] { color: @mauve !important; }
+/* composer */
+footer [data-icon*="plus"] { color: @blue !important; }
+footer [data-icon*="emoji"], footer [data-icon*="expressions"] { color: @peach !important; }
+footer [data-icon*="ptt"], footer [data-icon*="mic"] { color: @red !important; }
+::selection { background: @butter; color: @text; }
+
+/* ---- v2: no dark blobs — pastel fills, deep icons ---- */
+:root, html, body, .dark, body.dark, html.dark {
+  --primary-button-background: @hot !important; --primary-button-text: @text !important; --primary-button-icon: @text !important;
+  --primary-button-background-on-color: @hot !important; --primary-button-text-on-color: @text !important;
+  --primary-button-icon-on-color: @text !important;
+  --buttonSendBackgroundColor: @lav !important; --WDS-content-on-accent: @text !important;
+  --unread-marker-background: @mint !important; --unread-marker-background-rgb: 198, 239, 220 !important;
+  --unread-marker-text: @green !important; --badge-success-background-color: @mint !important;
+  --primary: @green !important; --primary-strong: @green !important; --primary-stronger: @green !important;
+  --WDS-accent: @hot !important; --accent: @red !important;
+}
+[aria-label="New chat"], [title="New chat"], button:has([data-icon*="new-chat"]), button:has([data-icon="plus-rounded"]) {
+  background-color: @hot !important; color: @text !important;
+}
+[aria-label="New chat"] *, button:has([data-icon*="new-chat"]) * { color: @text !important; fill: @text !important; }
+[aria-label="Send"], button:has([data-icon*="send"]), span:has(> [data-icon*="send"]) {
+  background-color: @lav !important; color: @mauve !important;
+}
+[data-icon*="send"], [data-icon*="send"] * { color: @mauve !important; fill: @mauve !important; }
+span[aria-label*="unread"], span[aria-label*="Unread"], div[aria-label*="unread"] > span, span[data-icon="unread-count"] {
+  background-color: @mint !important; color: @green !important;
+}
+span[aria-label*="unread"] *, span[aria-label*="Unread"] * { color: @green !important; }
+
+/* ---- v3: "Draft:" and unread times were candy pink on pink ---- */
+:root, html, body, .dark, body.dark, html.dark {
+  --WDS-accent: @red !important; --WDS-accent-RGB: 155, 14, 71 !important;
+  --WDS-content-action-emphasized: @red !important; --text-danger: @red !important;
+}
+#pane-side span[title^="Draft"], #pane-side span:has(> span[title^="Draft"]),
+[data-testid*="draft"], #pane-side [aria-label*="Draft"] { color: @red !important; font-weight: 600 !important; }
+
+/* ---- v4: notifications are GREEN everywhere (WhatsApp's own meaning): mint badges with green numbers,
+   clear green dots / status rings, green unread times. No pink badges. ---- */
+:root, html, body, .dark, body.dark, html.dark {
+  --WDS-accent-emphasized: @green !important; --WDS-persistent-always-branded: #2fae66 !important;
+  --WDS-secondary-positive: #2fae66 !important; --status-ring-unread: #2fae66 !important;
+  --notification-badge: #2fae66 !important; --new-notification-background: #2fae66 !important;
+  --WDS-green-450: #2fae66 !important; --wa-accent: #2fae66 !important;
+}
+.xfmgztn, .xyp3urf, .x1qe8gl4 { background-color: @mint !important; color: @green !important; box-shadow: inset 0 0 0 1.5px #2fae66 !important; }
+.xfmgztn *, .xyp3urf *, .x1qe8gl4 * { color: @green !important; }

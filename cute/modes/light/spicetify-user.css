@@ -1,0 +1,612 @@
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --accent: #c81956;
+}
+
+@keyframes cute-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg) scale(1.15); }
+  50% { transform: rotate(12deg) scale(1.15); }
+  75% { transform: rotate(-6deg) scale(1.1); }
+}
+@keyframes cute-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(200,25,86,.5); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(200,25,86,0); }
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* bouncy pop on every button, squish when pressed */
+button, [role="button"] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+              background-color .2s ease, color .2s ease !important;
+}
+button:hover, [role="button"]:hover { transform: scale(1.06) !important; }
+button:active, [role="button"]:active { transform: scale(.9) !important; }
+
+/* icons wiggle on hover */
+button:hover svg,
+[role="button"]:hover svg,
+.Root__nav-bar a:hover svg {
+  animation: cute-wiggle .5s ease !important;
+}
+
+/* cards bounce up */
+.main-card-card {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+              box-shadow .2s ease !important;
+}
+.main-card-card:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  box-shadow: 0 12px 28px rgba(252, 228, 238, 0.7);
+}
+
+/* track and library rows slide over a little */
+.main-trackList-trackListRow,
+.main-yourLibraryX-listItem,
+.main-yourLibraryX-libraryItemContainer {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+              background-color .2s ease !important;
+}
+.main-trackList-trackListRow:hover,
+.main-yourLibraryX-listItem:hover,
+.main-yourLibraryX-libraryItemContainer:hover {
+  transform: translateX(5px) !important;
+  background-color: #f9d5e4;
+}
+
+/* liked heart softly pulses */
+[data-testid="control-button-heart"][aria-checked="true"] {
+  animation: cute-pulse 2.4s ease-in-out 3 !important;
+  border-radius: 50%;
+}
+
+/* page fade in */
+.main-view-container__scroll-node-child > section,
+.main-view-container__scroll-node-child > div {
+  animation: pageIn 350ms var(--ease) both;
+}
+
+/* scrollbar */
+::-webkit-scrollbar-thumb {
+  background-color: #f2c0d6;
+  border-radius: 8px;
+  transition: background-color .2s ease;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
+
+/* respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* sidebar library items and playlist page rows */
+[data-testid="rootlist-item"],
+[data-testid="tracklist-row"],
+[data-encore-id="listRow"],
+[role="row"][aria-rowindex] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+              background-color .2s ease !important;
+}
+[data-testid="rootlist-item"]:hover,
+[data-testid="tracklist-row"]:hover,
+[data-encore-id="listRow"]:hover,
+[role="row"][aria-rowindex]:hover {
+  transform: translateX(5px) !important;
+  background-color: #f9d5e4 !important;
+}
+
+/* cards on Home and Search */
+[data-encore-id="card"],
+[data-testid="card-click-handler"] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+              box-shadow .2s ease !important;
+}
+[data-encore-id="card"]:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  box-shadow: 0 12px 28px rgba(252, 228, 238, 0.7);
+}
+
+/* filter pills (All, Music, Podcasts, Audiobooks) */
+[class*="Chip"],
+[data-encore-id="chip"] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+              background-color .2s ease !important;
+}
+[class*="Chip"]:hover,
+[data-encore-id="chip"]:hover {
+  transform: scale(1.08) !important;
+}
+[class*="Chip"]:active,
+[data-encore-id="chip"]:active {
+  transform: scale(.92) !important;
+}
+
+/* replace Spotify green on hover and press */
+:root {
+  --essential-bright-accent: #c81956 !important;
+  --text-bright-accent: #c81956 !important;
+  --background-press: #b8285a !important;
+  --background-tinted-highlight: #f9d5e4 !important;
+}
+[data-testid="play-button"] {
+  background-color: #c81956 !important;
+}
+[data-testid="play-button"]:hover {
+  background-color: #bc237c !important;
+  transform: scale(1.1) !important;
+}
+[data-testid="play-button"]:active {
+  background-color: #b8285a !important;
+  transform: scale(.92) !important;
+}
+
+/* Home shortcut tiles: gentle lift, no background change */
+[class*="homeShortcutsGrid-shortcut"] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1) !important;
+}
+[class*="homeShortcutsGrid-shortcut"]:hover {
+  transform: translateY(-2px) !important;
+}
+
+
+/* play button accent: rose instead of green */
+.encore-bright-accent-set {
+  --background-base: #c81956 !important;
+  --background-highlight: #bc237c !important;
+  --background-press: #b8285a !important;
+  --text-base: #fce4ee !important;
+  --text-bright-accent: #c81956 !important;
+}
+[class*="homeShortcutsGrid-playButton"] {
+  background-color: #c81956 !important;
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), background-color .2s ease !important;
+}
+button:hover > [class*="homeShortcutsGrid-playButton"] {
+  background-color: #bc237c !important;
+  transform: scale(1.1);
+}
+button:active > [class*="homeShortcutsGrid-playButton"] {
+  background-color: #b8285a !important;
+  transform: scale(.92);
+}
+
+/* ===== LIGHT "CANDY": repaint Spotify's built-in dark layer ===== */
+.encore-dark-theme, .encore-dark-theme .encore-base-set, .encore-light-theme, .encore-light-theme .encore-base-set,
+.encore-dark-theme .encore-inverted-light-set, .encore-dark-theme .encore-muted-accent-set {
+  color-scheme: light !important;
+  --background-base: #fdedf3 !important; --background-highlight: #fdd7e8 !important; --background-press: #f9d5e4 !important;
+  --background-elevated-base: #fff7fa !important; --background-elevated-highlight: #fdd7e8 !important;
+  --background-elevated-press: #f9d5e4 !important;
+  --background-tinted-base: rgba(44,15,31,.07) !important; --background-tinted-highlight: rgba(44,15,31,.12) !important;
+  --background-tinted-press: rgba(44,15,31,.17) !important;
+  --text-base: #3d1233 !important; --text-subdued: #663257 !important; --text-bright-accent: #c81956 !important;
+  --essential-base: #3d1233 !important; --essential-subdued: #8f5179 !important; --essential-bright-accent: #c81956 !important;
+  --decorative-base: #3d1233 !important; --decorative-subdued: #f2c0d6 !important; --text-announcement: #2f63d2 !important;
+}
+.encore-dark-theme > *, .encore-dark-theme .encore-base-set > * { --parents-essential-base: #3d1233 !important; }
+
+/* right sidebar: now playing, lyrics card */
+.Root__right-sidebar, .Root__right-sidebar > *, .Root__right-sidebar aside,
+.Root__right-sidebar [data-testid*="NPV"], .Root__right-sidebar [class*="nowPlaying"] {
+  background: #fff7fa !important; color: #3d1233 !important;
+}
+.Root__right-sidebar div[style*="background"], .Root__right-sidebar section[style*="background"] {
+  background: #ebdcfd !important; background-image: none !important;
+}
+.Root__right-sidebar :is(h1, h2, h3, p, span, a):not([class*="badge"]) { color: #3d1233 !important; }
+.Root__right-sidebar [style*="color"] *, .Root__right-sidebar div[style*="color"] { color: #3d1233 !important; }
+
+/* home banners with their own dark gradient */
+.main-home-content section[style*="background"], .main-home-content div[style*="--background-base"],
+.main-home-content [data-testid*="promo"], .main-home-content [data-testid*="banner"] {
+  background: #d9e7fd !important; background-image: none !important;
+}
+.main-home-content [data-testid*="promo"] *, .main-home-content [data-testid*="banner"] *,
+.main-home-content section[style*="background"] :is(h1,h2,h3,p,span,a) { color: #3d1233 !important; }
+.main-home-content [data-testid*="promo"] button, .main-home-content [data-testid*="banner"] button {
+  background: #2f63d2 !important; color: #fff7fa !important;
+}
+
+/* home shortcut tiles: rainbow pastels */
+.view-homeShortcutsGrid-shortcut:nth-child(6n+1) { background-color: #ebdcfd !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+2) { background-color: #d2f4e8 !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+3) { background-color: #d9e7fd !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+4) { background-color: #fdefc4 !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+5) { background-color: #fde0cc !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+6) { background-color: #fdd7e8 !important; }
+.view-homeShortcutsGrid-shortcut * { color: #3d1233 !important; }
+
+/* filter chips: each a different pastel, selected = raspberry */
+button[role="checkbox"]:nth-of-type(5n+1) > span { background-color: #ebdcfd !important; color: #3d1233 !important; }
+button[role="checkbox"]:nth-of-type(5n+2) > span { background-color: #d2f4e8 !important; color: #3d1233 !important; }
+button[role="checkbox"]:nth-of-type(5n+3) > span { background-color: #d9e7fd !important; color: #3d1233 !important; }
+button[role="checkbox"]:nth-of-type(5n+4) > span { background-color: #fdefc4 !important; color: #3d1233 !important; }
+button[role="checkbox"]:nth-of-type(5n+5) > span { background-color: #fde0cc !important; color: #3d1233 !important; }
+button[role="checkbox"][aria-checked="true"] > span { background-color: #c81956 !important; color: #fff7fa !important; }
+
+/* cards + library rows */
+.main-card-card { background-color: #fff7fa !important; }
+.main-card-card:hover { background-color: #ebdcfd !important; }
+.main-yourLibraryX-listItem:hover, .main-yourLibraryX-libraryItemContainer:hover,
+.main-trackList-trackListRow:hover { background-color: #fdd7e8 !important; }
+.main-trackList-trackListRow[aria-selected="true"] { background-color: #ebdcfd !important; }
+
+/* playback: purple play, colorful controls, rainbow progress */
+[data-testid="control-button-playpause"] { background-color: #7a3dd6 !important; color: #fff7fa !important; }
+[data-testid="control-button-playpause"] svg { fill: #fff7fa !important; }
+[data-testid="control-button-shuffle"] { color: #167a3c !important; }
+[data-testid="control-button-skip-back"], [data-testid="control-button-skip-forward"] { color: #2f63d2 !important; }
+[data-testid="control-button-repeat"] { color: #b6460b !important; }
+.main-playButton-PlayButton button > span {
+  background-color: #c81956 !important; color: #fff7fa !important;
+}
+.x-progressBar-fillColor, .x-progressBar-progressFillColor {
+  background: linear-gradient(90deg, #7a3dd6, #c81956, #b6460b) !important;
+}
+.x-progressBar-progressBarBg { background-color: #f2c0d6 !important; }
+.main-nowPlayingBar-container, .Root__now-playing-bar { background-color: #fff7fa !important; }
+::selection { background: #fdefc4; color: #3d1233; }
+
+/* ---- v2: no dark blobs ---- */
+/* album-colored areas (lyrics card, banners, home header) → pastel with dark text */
+.Root__right-sidebar, .Root__right-sidebar *, .main-view-container, .main-view-container * {
+  --lyrics-color-background: #ebdcfd !important; --lyrics-color-active: #3d1233 !important;
+  --lyrics-color-inactive: #663257 !important; --lyrics-color-passed: #8f5179 !important;
+  --background-color: #fdedf3 !important; --dynamic-color: #ebdcfd !important;
+}
+.encore-over-media-set, .encore-announcement-set {
+  --text-base: #3d1233 !important; --text-subdued: #663257 !important; --essential-base: #3d1233 !important;
+  --background-base: #ebdcfd !important; --background-highlight: #fdd7e8 !important;
+}
+.Root__right-sidebar [style*="background"] { background: #ebdcfd !important; background-image: none !important; color: #3d1233 !important; }
+.Root__right-sidebar [style*="color"] { color: #3d1233 !important; }
+.main-home-content [style*="background-color"], .main-home-content [style*="gradient"],
+.main-view-container__scroll-node-child > div > [style*="background-color"] {
+  background: #d9e7fd !important; background-image: none !important;
+}
+.main-home-content [style*="background-color"] :is(h1,h2,h3,p,span,a,div) { color: #3d1233 !important; }
+.main-home-content [style*="background-color"] button,
+.main-home-content [data-testid*="banner"] button, .main-home-content [data-testid*="promo"] button {
+  background: #e64c92 !important; color: #3d1233 !important;
+}
+/* re-assert rainbow tiles over the rule above */
+.view-homeShortcutsGrid-shortcut:nth-child(6n+1) { background: #ebdcfd !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+2) { background: #d2f4e8 !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+3) { background: #d9e7fd !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+4) { background: #fdefc4 !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+5) { background: #fde0cc !important; }
+.view-homeShortcutsGrid-shortcut:nth-child(6n+6) { background: #fdd7e8 !important; }
+
+/* play buttons: candy pink circle, dark icon */
+[data-testid="control-button-playpause"], [data-testid="control-button-playpause"] > span,
+[data-testid="control-button-playpause"] [class*="ButtonInner"],
+[data-testid="play-button"]:not(:is(.view-homeShortcutsGrid-PlayButtonContainer, .main-card-PlayButtonContainer) *) > span {
+  background-color: #e64c92 !important; color: #3d1233 !important;
+}
+[data-testid="control-button-playpause"] svg, [data-testid="play-button"] svg { fill: #3d1233 !important; color: #3d1233 !important; }
+.encore-inverted-light-set { --background-base: #e64c92 !important; --essential-base: #3d1233 !important; --text-base: #3d1233 !important; }
+/* selected filter chip: candy pink, dark text */
+button[role="checkbox"][aria-checked="true"] > span { background-color: #e64c92 !important; color: #3d1233 !important; }
+
+/* ---- v3: targeted from Spotify's source ---- */
+/* home header band: Spotify paints a dark #0009 gradient over the album color */
+.h1AjDPMDbQn9UTUl6owY {
+  background-image: linear-gradient(#ebdcfd 0%, #fdedf3 100%) !important; background-color: #ebdcfd !important;
+}
+/* lyrics card in the now-playing panel */
+[data-testid="lyrics-npv-section"] {
+  --lyrics-color-background: #ebdcfd !important; --lyrics-color-active: #3d1233 !important;
+  --lyrics-color-inactive: #663257 !important; --lyrics-color-passed: #8f5179 !important;
+  background-color: #ebdcfd !important; color: #3d1233 !important;
+}
+[data-testid="lyrics-npv-section"] * { color: #3d1233 !important; }
+/* album-colored banners / promo cards on home */
+[data-testid="home-page"] [style*="background-color"]:not(img):not(.view-homeShortcutsGrid-shortcut),
+[data-testid="home-page"] [style*="--background"]:not(img):not(.view-homeShortcutsGrid-shortcut) {
+  background: #d9e7fd !important; background-image: none !important;
+  --background-base: #d9e7fd !important; --background-highlight: #fdd7e8 !important;
+  --text-base: #3d1233 !important; --text-subdued: #663257 !important; --essential-base: #3d1233 !important;
+}
+[data-testid="home-page"] [style*="background-color"]:not(.view-homeShortcutsGrid-shortcut) :is(h1,h2,h3,p,span,a,div) { color: #3d1233 !important; }
+[data-testid="home-page"] [style*="background-color"] button:not([data-testid="play-button"]),
+[data-testid="home-page"] button[style*="background"], [data-testid="home-page"] a[style*="background"] {
+  background: #e64c92 !important; color: #3d1233 !important;
+}
+[data-testid="home-page"] [style*="background-color"] button * { color: #3d1233 !important; }
+
+/* ---- v4: Spotify's dark overlay gradients + album-colored card backgrounds (from xpui CSS) ---- */
+.R_IyRUmgPHh3N1dJWRGA, .YvU02CoZ9ouOpZGBv1Fe, .B7aJyU64qkdxz8lQJJ22, .OREJ6umvY7YxeHwQSmhP,
+.p5t1U2kM9CX6QZ_5myFb::after, .BdIn51j4LL1yhShvJJgr::after, ._cardLink_16wgz_215._withBackgroundGradient_16wgz_231::after,
+.FBhDTxAzWggCUgjJluMU, .T2XRKvkWneSSMSOCEo40 {
+  background: none !important; background-image: none !important;
+}
+.FBhDTxAzWggCUgjJluMU, .T2XRKvkWneSSMSOCEo40 { background-image: linear-gradient(#ebdcfd 0%, #fdedf3 100%) !important; }
+.QQ2AC35nzC3a91SGtADg, .xuOo_KEHj_ijJpHnw0GT { background-color: #d9e7fd !important; }
+.zi6RmqyvWkAXQRvZQrty { --color-from: #d9e7fd !important; --color-to: transparent !important; }
+:root, .encore-dark-theme, .encore-dark-theme * { --background-base-high-contrast: #d9e7fd !important; }
+/* bright-accent buttons (hover play on tiles/cards): candy pink, dark icon */
+.encore-bright-accent-set, .encore-dark-theme .encore-bright-accent-set {
+  --background-base: #e64c92 !important; --background-highlight: #fdd7e8 !important; --background-press: #ebdcfd !important;
+  --essential-base: #3d1233 !important; --text-base: #3d1233 !important;
+}
+
+/* ---- v5: hover states were navy ---- */
+[data-testid="play-button"]:hover, [data-testid="play-button"]:hover > span,
+button:hover > [class*="homeShortcutsGrid-playButton"], [class*="homeShortcutsGrid-playButton"]:hover,
+[data-testid="control-button-playpause"]:hover, [data-testid="control-button-playpause"]:hover > span {
+  background-color: #fdd7e8 !important; color: #3d1233 !important;
+}
+.main-home-content [data-testid*="promo"] button, .main-home-content [data-testid*="banner"] button { background: #e64c92 !important; color: #3d1233 !important; }
+:root, .encore-dark-theme { --text-announcement: #7a3dd6 !important; }
+/* entity headers (playlist / album / artist): pastel instead of the album color + black fade */
+.main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background,
+[data-testid="playlist-page"] [style*="background-color"]:not(img), [data-testid="album-page"] [style*="background-color"]:not(img),
+[data-testid="artist-page"] [style*="background-color"]:not(img) {
+  background-color: #ebdcfd !important; background-image: linear-gradient(#ebdcfd, #fdedf3) !important;
+}
+.playlist-playlist-mixingBackground::after { --radial-color-to: #fdedf3 !important; }
+
+/* ---- v6: tile play buttons only appear on hover (no empty pink dots) ---- */
+[class*="homeShortcutsGrid-playButton"] { background-color: transparent !important; }
+.view-homeShortcutsGrid-shortcut:hover [class*="homeShortcutsGrid-playButton"],
+.view-homeShortcutsGrid-shortcut:focus-within [class*="homeShortcutsGrid-playButton"] {
+  background-color: #e64c92 !important; color: #3d1233 !important;
+}
+.view-homeShortcutsGrid-shortcut button:hover > [class*="homeShortcutsGrid-playButton"] { background-color: #fdd7e8 !important; }
+.view-homeShortcutsGrid-shortcut [class*="homeShortcutsGrid-playButton"] svg { fill: #3d1233 !important; color: #3d1233 !important; }
+
+/* ---- v7: no grey/black shadows ---- */
+:root, .encore-dark-theme, .encore-light-theme {
+  --encore-overlay-box-shadow: 0 4px 14px rgba(155,14,71,.12) !important;
+  --encore-overlay-drop-shadow: 0 4px 8px rgba(155,14,71,.10) !important;
+  --user-edit-shadow: 0 4px 14px rgba(155,14,71,.12) !important;
+}
+
+/* ---- v8: Your Library header shadow — soft candy pink, not grey ---- */
+.qdBsKrqtlUFVKYdSs4yQ.qdBsKrqtlUFVKYdSs4yQ, .dbCEqrgHDm7nCSa9z4wx.ArYNryqh06R_kwk2dIXe.ArYNryqh06R_kwk2dIXe,
+[class*="yourLibraryX"] [class*="ShadowWrapper"] { box-shadow: 0 6px 12px rgba(214, 64, 128, .28) !important; }
+
+/* ---- auto: Spotify dark layers (generated from installed xpui CSS) ---- */
+.B7aJyU64qkdxz8lQJJ22,
+.Bcqneg1wU_PVzir1bL6Z,
+.BdIn51j4LL1yhShvJJgr,
+.BdIn51j4LL1yhShvJJgr:after,
+.BiXIbZH8DHLQfHxh4l10,
+.DJgsXZyLUHJA2PbEDsDc.seYV6CF2y7uRUP969n9Q:before,
+.FBhDTxAzWggCUgjJluMU,
+.GNR8NTsBuCpJYwrJT6nj:active,
+.GNR8NTsBuCpJYwrJT6nj:focus,
+.GNR8NTsBuCpJYwrJT6nj:focus-visible,
+.GNR8NTsBuCpJYwrJT6nj:hover,
+.JAqFwQzhVsvnypqQ62UZ,
+.OREJ6umvY7YxeHwQSmhP,
+.OhgUuK8WwE4c_Hc7qZNc:before,
+.R_IyRUmgPHh3N1dJWRGA,
+.YvU02CoZ9ouOpZGBv1Fe,
+.YzwZ0GABZkE_bOpgQlwG.G2miCS0FVcDvCs7TqLbL:before,
+._cardLink_16wgz_215._withBackgroundGradient_16wgz_231:after,
+._vsoFSy72M4L16aiB74g,
+.ftoaShn1bwyKrFplV2dN,
+.gWSB1xsU4oKvBA_XGX70,
+.h1AjDPMDbQn9UTUl6owY,
+.hap0LCVDul0QOKRaQe_g,
+.ibw5iBr_9rfIbUq535zM,
+.jCKFbCcm_6mnRL5_QLUf,
+.jS4BIRBsF_eZyU3pAswd:before,
+.jmITedgpEL8CthXa_TIA,
+.kJAclpx8movXGBm0HNMh:before,
+.main-actionBarBackground-background,
+.main-entityHeader-overlay,
+.p5t1U2kM9CX6QZ_5myFb.e39YdGOJVC7tgnyfU3P0:hover:after,
+.p5t1U2kM9CX6QZ_5myFb:after,
+.p9hYIEVdy1wqqlSn_gvO,
+.playlist-playlist-promoRow,
+.r2puRS3RqXxDB_S9ir5O,
+.usYLunwsz1YLTPaWkRf9,
+.vMc4wJdeYowb6Nq7rMB_,
+.xQQG0BS88Wzq_jAmeWfj {
+  background-image: none !important;
+}
+.ARdTwt0PuIoYx7R0BrJz,
+.ARdTwt0PuIoYx7R0BrJz.WsdunABITSgNQxdUqiGg,
+.AkB6Kt91wdGHJJ1bFOX8,
+.BGQUj93PWnyjA6UFXG86.BGQUj93PWnyjA6UFXG86,
+.CZzgG60s2HexlCHwEcxw,
+.CmF1tOUG8DHjDLiHTZsD.zWBAdu5H0JQuifgR1KKy .cNqpU1je4aHR791roPUP,
+.Czy8vPjpgy9nPFDXizjI,
+.DaFzhRDyNpM9dr4DBTM9.yWcUXGl4e5ZmkcWnVpkA:after,
+.DvYzyAFLFA_bJORxwEQS,
+.EJx2gYV0Kps5e8V_tK8Y .Lna_9GfntFWIIUjx_k5Q,
+.EQ0G2YMcxh9KbIfElY_K,
+.Eyq8ahyfQ8HdEpilMKHw.Eyq8ahyfQ8HdEpilMKHw,
+.GH3HE5rmrJVK9KhBOzZY,
+.H8lReuQBVHs9RkLTO7KF,
+.HJtBmta3bv8_3hcfoRbI,
+.HK15UZ5B9vdv2jrDGHlE,
+.HqMdXruh9zyNiIJDx8Zr:hover,
+.IXql28Srf30CD3k3P61O,
+.IXql28Srf30CD3k3P61O .zDXEbl_9rGs8BaOUz9gB,
+.Iu5uAlBxDvEfVxIOuUH8,
+.Iz9vGTBBSiALL1YM5B9N::backdrop,
+.J4faJlr1l3J5YxUTsMEc,
+.JDIbXwYAlJfGW63mTf8w,
+.JTWpd5xL7UEdepspzdaC:before,
+.KBQE6SsDMDd1ah3U1Gdu,
+.KjMbI0SojmeTgO1b7UAq,
+.KpijcHkjj2mQVCAbgbra,
+.LAaGNDj_hLBneUthmBdz,
+.LsyE0FUZzy_3UhghgqWw,
+.M2aN4pyfb9dRgMr_yhLg,
+.M2aN4pyfb9dRgMr_yhLg .dh30hSGCfsHyxbEPEXE7,
+.M2aN4pyfb9dRgMr_yhLg:hover,
+.NAGyMlVMM0CLN4kX18FI,
+.NVPgjZXRMQNILjTKUE6r,
+.O8gHC9DMqbNBsQNlbbea,
+.OTp45c6uPQSJAt5WCUhZ,
+.PTYE2EUE0UTy_nQ7Sk5t,
+.PeEaF3tMvFgiV9M6gDsU,
+.RWxGtSlBcJvmhMCyrc_e,
+.UZChsQE7bJUpAiqDpNCj,
+.W1rsCxPaPmYyiCQbcznA,
+.WKPRYqgpAvzlWFvpOsUx,
+.WOF4cqStevo36HJXMvpr,
+.XKQ5sxarJ77msdoWVxln,
+.XKQ5sxarJ77msdoWVxln:hover,
+.XbVk4lknigmOU29LmMCy,
+.XtQjwM4ajPV9FdKFBGve,
+.Y7Rx94NGMGt1MO8Q8UZq .WXGKpNicI_DwC22wsEwc,
+.ZcsbcpDysRKV5l0pFqzJ .S7nZk5GYMT3fOVzOETUc,
+.ZusAEenTL_1ScpeAHmys,
+.Zuua2dzgP1SAKxOyyczh,
+.aY5C1lxCZd1NnDO4KeSs[open],
+.aY5C1lxCZd1NnDO4KeSs[open]::backdrop,
+.addQkgT7_QinqElmi3i_,
+.bODEn9igtlZi_eZWVMtZ,
+.bV8it1_eiWt4hUBAOBVB:after,
+.bWXrnnw8nnC3MP5zb1cW,
+.ddzZ4sxPyxvtdAmivt8m:before,
+.dh30hSGCfsHyxbEPEXE7,
+.dh30hSGCfsHyxbEPEXE7.EDMUKGe7kjEgF1KNVsmi,
+.dialog,
+.e-101111-backdrop,
+.enWuZpsrESn22ibOdlps,
+.h88h4n1xnmClovgT6XyT,
+.header-wrapper--sticky .header,
+.iFWFqmdxDf6x2_xgiClB,
+.iWjxBuhFu40dslYWIEL0::backdrop,
+.jTzLN6rtdO0m8h407qAe,
+.lyrics-config-button,
+.main-entityHeader-container.GBmEAo_xWY4d00aBehAY.Es8C4KD7dZG8aSamYhGA,
+.main-topBar-historyButtons .main-topBar-button,
+.main-topBar-overlay,
+.main-trackList-rowImageWithPlay .main-trackList-rowImagePlayPauseButton,
+.n7BS2oAfcAoFbbqZ2YkA,
+.n7BS2oAfcAoFbbqZ2YkA.WsdunABITSgNQxdUqiGg,
+.nDDAXB8bMfOrgyvPcr7s,
+.o54__mMFt_HC9bA5KeLQ,
+.oU38LjUBxBe05TYCVdgJ .MP3OcTCVyk4GtxdNnINd,
+.oooK8QpMUdhm5IexwtSY,
+.oooK8QpMUdhm5IexwtSY._EioSO_uQPI7i8RZ8Vcw:after,
+.osIZ3rYytfARQLm2EKvh,
+.pELhQtCSq_h3RqKlZgQw,
+.pJzEySp94LfBdRnz_AUI,
+.pt7mae_WPybPd17meaxA:before,
+.r1VVJfIG71xC1BwQ1k6Y,
+.rsJ86koR5nLc5o5XKt3_::backdrop,
+.scSzXzQmiTYfP68M909s,
+.spotify__container--is-desktop ._MzIqkUqvXnFzs6PC5GL,
+.ubTx7a4vfXg9ZY4EPQaA,
+.vDiQ6b52fRWInpT0pEyI,
+.vDtX9s8_ZuXQ18HgC9Ws,
+.vLdT9gBRThI5xD5QoIHz,
+.vRbMQQ_XW1RWhOWlJR2w,
+.y1Ds7UnX53jvSX0e4UpC .CQWN2XMV9_DgweRyOtK_,
+.y82G9i1GkaXZ1E2pPeRg,
+dialog::backdrop {
+  background-color: rgba(255,255,255,.38) !important;
+}
+.ADec3iFa9wi50o2u4_Mw,
+.BZtenCo63gr6Pz1mZxrC,
+.DArzgMkgnEhXS7R64nWP,
+.DfFAmymNZblegdFF0Ox1,
+.EBkOT2dTTIePmqvflQ9b,
+.ECkMwkHFUQLc3qDSx6OP,
+.EJ2l0UmHxeTeGyIfOaHo,
+.EYxODy7gJQGeAzMO5tnA,
+.EpVe2xIVc9Wldy4pVnpD,
+.FBmeHCzjoKnxjDTTXLG5,
+.FNFrQ72aiE3vYKNNeaiw,
+.GtMsGYOcmE6za33joXKW,
+.H5Zo0PRyTxeigxE3UVWe,
+.HOrkThqeACLv5cF0FFIt,
+.HPlSLSUXsn_u97TzPzWy,
+.HpkUiDywdpx8qhmfYJ6n,
+.HrbnNN7vkqezs06y4T6p,
+.INkoCV0JA0oktX36GH8q:has(textarea:focus-within),
+.IONFNJEEt2QOXDs1hWn4 .j69wILIBL801KwBZMo_f>img,
+.IdSBvPRlGUkiBvoC79fs,
+.IyKduSdyxTr1P31UR6Zx>*,
+.JjmeLEJApy3Myri4_Vvc,
+.ModaYZrWN_yyQ0lAXQ_0,
+.OP7673sCP8atd3CVeJmu .main-nowPlayingWidget-coverArtContainer,
+.Pgg5ljIps5kUdGW1zu7K,
+.QvWLxeGYFYVlpgyk_B7D,
+.VPx0ZgJrxFghbEbAivTA,
+.WsdunABITSgNQxdUqiGg .QvWLxeGYFYVlpgyk_B7D,
+.XMI5lxjdDkSL5HCFjPYq,
+.XoRKe4tnbxMQkGsKZVTP,
+.ZLr3XMwH2DDfY_kxfvSN,
+.ZQYP06Jt0JvCzAHgMZDw,
+._4avQfyfs_Ik95jX_PHvg,
+._image-container_1ysjf_7,
+.aGXPJS6NnosAHuAP9PWG,
+.bJekl_NaFXodigB5l3XH.ziCB4DUS692BT5CHDS83,
+.cover-art,
+.dbCEqrgHDm7nCSa9z4wx.ArYNryqh06R_kwk2dIXe,
+.e6PVZarQhu6pSNEdLjQQ,
+.eLojFDuutvzJM3TlmNQ8,
+.f1RpzcF0rRmkMAwySyLZ,
+.gSknk6ufllIpiCruOZkz>img,
+.hSRNeGZLrNvceg6eQQyQ.cpXIHirTYFnapjg6LvR3,
+.iFWFqmdxDf6x2_xgiClB,
+.jYQzVuYZ4w0AC4otKEQ5,
+.kSk28UuD4u3PEmAH9BUy,
+.lgxc4bYrBht5_NNQdz70,
+.m4CThywYjgUqSXeuZbiQ,
+.mC2r6RL8uS4TGXDPUYuF,
+.mD_LMcCe1p_194yO2CPA:before,
+.maIWU4TQAH2E43a_BqLb,
+.main-card-PlayButtonContainer,
+.main-cardImage-imageWrapper,
+.main-contextMenu-menu,
+.main-entityHeader-shadow,
+.main-yourLibraryX-libraryItemContainer .os-scrollbar-vertical:active .os-scrollbar-handle[data-group-by]:after,
+.mx06WjROm3aZaozTFsRP,
+.n3HEmP_MIyEP0AJFxA33,
+.nFCBTG4WGOz0wTFeFJgN,
+.nPtwcg1czlSbKSUrVqaD:not(.IYAEvmk2X6DsFGXBY9bB,
+.nlDRzpd1uAfoLvbbtbjY,
+.o_1nrVNGEWiYy4iHwFOR.o_1nrVNGEWiYy4iHwFOR,
+.oe96ZqgN98ycvriCtT5w,
+.oooK8QpMUdhm5IexwtSY,
+.orWtrPE8uZ_3bMXgrDGP,
+.p9hYIEVdy1wqqlSn_gvO,
+.playlist-playlist-promoImage,
+.progress-bar__slider,
+.pusbAKIOgY9NTk_lUTvL.pusbAKIOgY9NTk_lUTvL,
+.q1Bk_UOLn9dxibMwOwww,
+.q1ywjNK6x7el6eUQOlDq,
+.qZH81nCuZ0uboyhmEG9u,
+.qdBsKrqtlUFVKYdSs4yQ,
+.qv2TOpIYknZFMgRjOQPW,
+.rP2r2RefwjQ16xtgObmO,
+.rdQr9uwhK_gfXR6nBEYL .pQF226XzLzgWvFmLdaj9>img,
+.rtNBSsHNvgi4B7bMaPfg:after,
+.sBQ5bFG7edoChAlWxzvN,
+.sK3Zj0KeNpcV_gofKPcM>div,
+.sShZm2pq77MnFPB0FG_w:has(textarea:focus-within),
+.smkG_r_fLlfq31bimc3z,
+.sv_FUPt8YyipEHM7EPnJ:has(textarea:focus-within),
+.svkwA2IlmQCImZKANrdx,
+.tEaXTID3UJnkcVPMTWlF,
+.tVaakwH3zQu8OKdpC22r,
+.tippy-box[data-theme~=activation],
+.usX61GkqWGn5dzR5gCJ0,
+.v6i4cN0MWAwUn_HgWG8f,
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-PlayButtonContainer .view-homeShortcutsGrid-playButton,
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-imageWrapper,
+.wzUZzA_L5jGJ4lAynQ7h,
+.xkNvxoXjLkBSSFBmfo7w,
+.xtyLWTpKAA3A_uubrO7P,
+.xvFCFCJMcvaVQSuKY3B2,
+.y0Tbc9SsJ2nauGKcwgfc .fGgMnb6wuEr_AJXr60Ep>img,
+.yJI3UahqhxFKxblTPZhE,
+.yYpV4vkKpfv0ukwxirUY) img,
+.z9AlAGXRLipz_QtN3d_0 .FFNGIXCf36RWspq0o9cR,
+.zP54nzJgG7e4lmWMBlYL>div,
+.zPswtH5lDsnzB6Xm2KQJ.zPswtH5lDsnzB6Xm2KQJ {
+  box-shadow: 0 4px 14px rgba(176,48,122,.12) !important;
+}

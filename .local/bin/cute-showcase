@@ -1,0 +1,81 @@
+#!/bin/bash
+# Showcase mode (Super+R, or the switch in quick settings): for recording and screenshots.
+# My shell shows make-believe notes, clipboard, pinned folders, calendar and letters instead of mine, pop-ups stay
+# quiet, and the keys I press show at the bottom of the screen. Nothing of mine is changed or thrown away.
+#   cute-showcase on | off | toggle | status
+#   cute-showcase watch     (user service cute-showcase.service) goes on by itself while OBS or my film records,
+#                           and off again after (unless I switched it on myself)
+# The make-believe: ~/.config/cute/showcase.json. The key helper: /usr/local/lib/cute-keys (cute-keys.service).
+st=${XDG_STATE_HOME:-$HOME/.local/state}/cute
+state=$st/showcase.json; held=$st/showcase.held; demo=$st/showcase; cfg=$HOME/.config/cute/showcase.json
+mkdir -p "$st"
+
+is_on() { grep -q '"on": *true' "$state" 2>/dev/null; }
+by() { sed -n 's/.*"by": *"\([a-z]*\)".*/\1/p' "$state" 2>/dev/null; }
+osd() { qs -c overview ipc call osd showcase "$1" >/dev/null 2>&1; }
+keys() { systemctl --no-ask-password "$1" cute-keys.service >/dev/null 2>&1; }
+
+seed() {        # fresh make-believe each time (my shell reads these instead of my real files)
+    rm -rf "$demo"; mkdir -p -m 700 "$demo/clip-pins"
+    python3 - "$cfg" "$demo" <<'EOF'
+import json, sys, os, time, hashlib, subprocess
+cfg, d = sys.argv[1:]
+try: j = json.load(open(cfg))
+except Exception: j = {}
+now = int(time.time() * 1000)
+notes = [{"id": "demo_%d" % i, "title": n.get("title", ""), "content": n.get("content", ""), "pinned": bool(n.get("pinned")),
+          "createdAt": now - i * 3600000, "updatedAt": now - i * 3600000} for i, n in enumerate(j.get("notes", []))]
+json.dump(notes, open(os.path.join(d, "notes.json"), "w"))
+for t in reversed(j.get("clips", [])):          # the first one in the file ends up newest
+    subprocess.run(["cliphist", "-db-path", os.path.join(d, "clips.db"), "store"], input=t.encode())
+for t in j.get("pinnedClips", []):
+    open(os.path.join(d, "clip-pins", hashlib.md5(t.encode()).hexdigest()), "w").write(t)
+EOF
+}
+on() {          # $1: key (by hand: a little pop-up says so) | obs (recording: no pop-up, it would be in the film)
+    rm -f "$held"
+    is_on && return
+    seed; printf '{"on": true, "by": "%s"}\n' "$1" > "$state"
+    keys start
+    [ "$1" = key ] && osd on
+}
+off() {
+    [ "$1" = key ] && recording && touch "$held"        # switched off by hand while filming: stay off until the film ends
+    is_on || return
+    printf '{"on": false}\n' > "$state"
+    keys stop
+    [ "$1" = key ] && osd off
+}
+
+recording() {   # OBS writing a video file, or my own film (cute-cam)
+    local p f fl rp="${XDG_CACHE_HOME:-$HOME/.cache}/cute/recording/rec_pid"
+    [ -s "$rp" ] && kill -0 "$(cat "$rp")" 2>/dev/null && return 0
+    for p in $(pgrep -x obs); do
+        for f in /proc/$p/fd/*; do
+            case $(readlink "$f" 2>/dev/null) in
+                *.mkv | *.mp4 | *.mov | *.flv | *.webm | *.ts | *.m4v | *.fragmented_mp4)
+                    fl=$(awk '/^flags/ {print $2}' "/proc/$p/fdinfo/${f##*/}" 2>/dev/null)
+                    [ -n "$fl" ] && (( 8#$fl & 3 )) && return 0 ;;      # open for writing, not a video it plays
+            esac
+        done
+    done
+    return 1
+}
+
+case $1 in
+    on) on key ;;
+    off) off key ;;
+    toggle) if is_on; then off key; else on key; fi ;;
+    status) is_on && echo "showcase mode is on ($(by))" || echo "showcase mode is off" ;;
+    watch)
+        while :; do
+            if recording; then
+                is_on || [ -e "$held" ] || on obs
+            else
+                rm -f "$held"
+                is_on && [ "$(by)" = obs ] && off obs
+            fi
+            sleep 2
+        done ;;
+    *) sed -n '2,7s/^# *//p' "$0"; exit 2 ;;
+esac

@@ -1,0 +1,43 @@
+#!/bin/bash
+# cute-cam [photo|edit|ocr|qr|video|full|full-edit|color]: screenshots with my own picker (~/.config/quickshell/overview/CuteCam.qml),
+# color = the chameleon colour picker (CuteDrop.qml); video = choose a part, then the clapperboard (sound, mic), 3-2-1, recording.
+# Saving/recording: ~/.local/share/cute-cam/shot.sh. While a film is being recorded, any of these stops it.
+# If my shell isn't there: a plain slurp selection instead (no film then).
+run="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"; me=$HOME/.local/share/cute-cam/shot.sh
+old() {           # my shell is down: choose with slurp, save with shot.sh
+    case "$1" in video) notify-send -a Recorder "My shell is not running" "Start it with Super+Ctrl+Alt+R, then film again"; exit 1 ;; esac
+    case "$1" in full|full-edit) g=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | "\(.x),\(.y) \((.width / .scale) | floor)x\((.height / .scale) | floor)"') ;; *) g=$(slurp) || exit 0 ;; esac
+    case "$1" in edit|full-edit) export PATH="$HOME/.local/share/cute-paint:$PATH"; exec bash "$me" --geometry "$g" --edit ;; ocr) exec bash "$me" --geometry "$g" --ocr ;;
+        qr) t="$run/cute_qr_$$.png"; grim -l 0 -g "$g" "$t" && "$HOME/.local/bin/snip" found "$t"; rm -f "$t"; exit ;; *) exec bash "$me" --geometry "$g" ;; esac
+}
+mon() { hyprctl monitors -j | python3 -c 'import json,sys; print(next((m["name"] for m in json.load(sys.stdin) if m["focused"]), ""))'; }
+mode=${1:-photo}
+case "$mode" in
+shoot)          # from CuteCam.qml: mode image x y w h  screen-w screen-h  screen-x screen-y  whole|part
+    shift; m=$1 img=$2 x=$3 y=$4 w=$5 h=$6 W=$7 H=$8
+    [ "${11}" = part ] && [ "$w$h" != "$W$H" ] && mkdir -p ~/.cache/cute && echo "$x,$y,$w,$h" > ~/.cache/cute/last_part
+    a=(--geometry "$((x + $9)),$((y + ${10})) ${w}x$h" --source "$img" --crop "$x,$y ${w}x$h" --logical-size "${W}x$H")
+    case "$m" in
+    edit) a+=(--edit); export PATH="$HOME/.local/share/cute-paint:$PATH" ;;      # my drawing desk stands in for satty
+    ocr) a+=(--ocr) ;;
+    qr) t="$run/cute_qr_$$.png"; trap 'rm -f "$t" "$img"' EXIT
+        read -r iw _ < <(magick identify -format '%w %h\n' "$img"); s=$(awk "BEGIN{print $iw / $W}")
+        magick "$img" -crop "$(awk "BEGIN{printf \"%dx%d+%d+%d\", $w*$s, $h*$s, $x*$s, $y*$s}")" +repage "$t"
+        if [ -n "$(zbarimg --raw -q "$t" 2>/dev/null)" ]; then "$HOME/.local/bin/snip" found "$t"; else notify-send -a "QR code" "No QR code there" "Try again, a bit closer around it"; fi
+        exit ;;
+    esac
+    exec bash "$me" "${a[@]}" ;;
+color)
+    qs -c overview ipc call drop busy 2>/dev/null | grep -q yes && { qs -c overview ipc call drop close; exit; }   # the same keys again: never mind
+    img="$run/cute_drop_$$.png"; m=$(mon)
+    grim ${m:+-o "$m"} -l 0 "$img" || exec hyprpicker -a
+    qs -c overview ipc call drop begin "$img" "$m" 2>/dev/null | grep -qx ok || { rm -f "$img"; exec hyprpicker -a; } ;;
+photo|edit|ocr|qr|video|full|full-edit)
+    p="${XDG_CACHE_HOME:-$HOME/.cache}/cute/recording/rec_pid"; [ -s "$p" ] && kill -0 "$(cat "$p")" 2>/dev/null && exec bash "$me"      # stops the film
+    qs -c overview ipc call cam busy 2>/dev/null | grep -q yes && { qs -c overview ipc call cam close; exit; }       # the same keys again: never mind
+    img="$run/cute_cam_$$.png"; m=$(mon)
+    grim ${m:+-o "$m"} -l 0 "$img" || old "$mode"
+    case "$mode" in full) f=whole; a=photo ;; full-edit) f=whole; a=edit ;; *) f=begin; a=$mode ;; esac
+    qs -c overview ipc call cam "$f" "$img" "$a" "$m" 2>/dev/null | grep -qx ok || { rm -f "$img"; old "$mode"; } ;;
+*) sed -n '2,3s/^# //p' "$0"; exit 2 ;;
+esac

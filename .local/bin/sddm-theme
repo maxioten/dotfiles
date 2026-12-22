@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# sddm-theme — pick / preview / switch the SDDM login theme.
+#   sddm-theme              fzf picker with screenshots (Enter = switch, Ctrl-P = live preview window)
+#   sddm-theme <name>       switch directly
+#   sddm-theme -p [name]    preview only (current theme if no name)
+#   sddm-theme -l           list themes
+#   sddm-theme -c           show current theme
+set -euo pipefail
+
+THEMES=/usr/share/sddm/themes
+CONF=/etc/sddm.conf.d/10-theme.conf
+ASTRO_COMPONENTS=$THEMES/sddm-astronaut-theme/components/
+
+list()    { for d in "$THEMES"/*/; do [ -f "$d/metadata.desktop" ] && basename "$d"; done; }
+current() { sed -n 's/^Current=//p' "$CONF"; }
+
+preview() {   # live greeter window (blocks until closed)
+    local t=${1:-$(current)}
+    [ -d "$THEMES/$t" ] || { echo "no such theme: $t" >&2; exit 1; }
+    # virtual keyboard only for astronaut (same as switch()); elsewhere it overlays the theme
+    local im=""; [ "$t" = sddm-astronaut-theme ] && im=qtvirtualkeyboard
+    QML2_IMPORT_PATH=$ASTRO_COMPONENTS QT_IM_MODULE=$im \
+        sddm-greeter-qt6 --test-mode --theme "$THEMES/$t" >/dev/null 2>&1 || true
+}
+
+live_bg() {  # from fzf: replace any open preview window, don't block fzf
+    pkill -f 'sddm-greeter-qt6 --test-mode' 2>/dev/null || true
+    setsid -f "$0" -p "$1" >/dev/null 2>&1 </dev/null
+}
+
+norm_img() { # scale any image to the same 1600x900 (16:9, crop-to-fill), cached
+    local src=$1 cache=${XDG_CACHE_HOME:-$HOME/.cache}/theme-previews
+    mkdir -p "$cache"
+    local out=$cache/$(printf '%s' "$src" | md5sum | cut -c1-16)-$(stat -c %Y "$src").png
+    [ -f "$out" ] || magick "$src[0]" -resize '1600x900^' -gravity center -extent 1600x900 "$out" 2>/dev/null || out=$src
+    printf '%s' "$out"
+}
+
+shot() {     # screenshot shown in fzf's preview pane
+    local d=$THEMES/$1 img=""
+    if [ "$1" = sddm-astronaut-theme ]; then   # show the variant actually in use
+        local cf; cf=$(sed -n 's/^ConfigFile=//p' "$d/metadata.desktop")
+        local bg; bg=$(sed -n 's/^BackgroundPlaceholder="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$d/$cf" 2>/dev/null)
+        [ -n "$bg" ] && img=$d/$bg
+    fi
+    if [ -z "$img" ] || [ ! -f "$img" ]; then
+        img=$d/$(sed -n 's/^Screenshot=//p' "$d/metadata.desktop" | head -1)
+    fi
+    [ -f "$img" ] || { echo "(no screenshot)"; return; }
+    local k="kitten"; command -v kitten >/dev/null || k="kitty +kitten"
+    $k icat --clear --transfer-mode=memory --unicode-placeholder --stdin=no \
+        --place="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0" "$(norm_img "$img")" 2>/dev/null \
+        | sed '$d' | sed $'$s/$/\e[m/' || echo "$img"
+}
+
+switch() {
+    local t=$1
+    [ -d "$THEMES/$t" ] || { echo "no such theme: $t" >&2; exit 1; }
+    # astronaut needs the Qt virtual keyboard; on qylock themes it pops up over the UI
+    local im=""
+    [ "$t" = sddm-astronaut-theme ] && im=qtvirtualkeyboard
+    sudo tee "$CONF" >/dev/null <<EOF
+[Theme]
+Current=$t
+ThemeDir=$THEMES
+
+[General]
+DisplayServer=x11
+InputMethod=$im
+GreeterEnvironment=QML2_IMPORT_PATH=$ASTRO_COMPONENTS,QT_IM_MODULE=$im
+EOF
+    echo "SDDM theme → $t  (shows at next logout/reboot)"
+}
+
+case "${1:-}" in
+    -l) list ;;
+    -c) current ;;
+    -p) preview "${2:-}" ;;
+    --shot) shot "$2" ;;
+    --live) live_bg "$2" ;;
+    -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
+    "")
+        cur=$(current)
+        pick=$(list | fzf --prompt="SDDM theme (now: $cur) > " --reverse --border \
+            --preview "$0 --shot {}" --preview-window=right:65% \
+            --header="Enter: switch · Ctrl-P: live preview window · Esc: cancel" \
+            --bind "ctrl-p:execute-silent($0 --live {})" ) || { pkill -f 'sddm-greeter-qt6 --test-mode' || true; exit 0; }
+        pkill -f 'sddm-greeter-qt6 --test-mode' 2>/dev/null || true
+        switch "$pick"
+        ;;
+    *) switch "$1" ;;
+esac

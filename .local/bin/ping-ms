@@ -1,0 +1,5 @@
+#!/bin/sh
+# Prints round-trip latency in whole ms to a host (default 1.1.1.1), or "--" if unreachable.
+host="${1:-1.1.1.1}"
+ms=$(ping -n -c1 -W1 "$host" 2>/dev/null | sed -n 's/.*time=\([0-9.]*\) ms.*/\1/p')
+if [ -n "$ms" ]; then printf '%.0f\n' "$ms"; else echo "--"; fi

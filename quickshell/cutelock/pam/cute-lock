@@ -1,0 +1,3 @@
+# my lock screen: the normal password check (includes faillock: 3 wrong = 10 min wait)
+auth     include  /etc/pam.d/system-auth
+account  include  /etc/pam.d/system-auth

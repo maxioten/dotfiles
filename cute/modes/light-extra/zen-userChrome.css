@@ -1,0 +1,34 @@
+
+/* ===== LIGHT "CANDY": Zen ===== */
+#navigator-toolbox, #zen-sidebar-top-buttons, #TabsToolbar, #zen-appcontent-navbar-container { background: @mantle !important; }
+.tabbrowser-tab, .tab-label, .tab-text, #tabbrowser-tabs, #navigator-toolbox, #zen-sidebar-top-buttons,
+#zen-current-workspace-indicator, .zen-workspace-tabs-section, #tabs-newtab-button, #zen-tabs-wrapper {
+  color: @text !important; fill: @text !important;
+}
+.tab-label { opacity: 1 !important; }
+.tab-background[selected=""], .tabbrowser-tab[selected] .tab-background { background-color: @lav !important; }
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) { background-color: @bubble !important; }
+/* little rainbow stripe on each tab */
+.tabbrowser-tab:nth-child(6n+1) .tab-background { box-shadow: inset 3px 0 0 @red !important; }
+.tabbrowser-tab:nth-child(6n+2) .tab-background { box-shadow: inset 3px 0 0 @blue !important; }
+.tabbrowser-tab:nth-child(6n+3) .tab-background { box-shadow: inset 3px 0 0 @green !important; }
+.tabbrowser-tab:nth-child(6n+4) .tab-background { box-shadow: inset 3px 0 0 @mauve !important; }
+.tabbrowser-tab:nth-child(6n+5) .tab-background { box-shadow: inset 3px 0 0 @peach !important; }
+.tabbrowser-tab:nth-child(6n+6) .tab-background { box-shadow: inset 3px 0 0 @teal !important; }
+#tabs-newtab-button, .zen-tab-new-button, #tabs-newtab-button .toolbarbutton-text { color: @green !important; }
+/* address bar: sky */
+#urlbar-background { background-color: @sky !important; border-color: @blue !important; }
+#urlbar-input, #urlbar { color: @text !important; }
+#urlbar-input::placeholder { color: @subtext0 !important; opacity: 1 !important; }
+#urlbar[focused] #urlbar-background, #urlbar[open] #urlbar-background { background-color: @surface0 !important; }
+.urlbarView-row[selected] { background-color: @lav !important; color: @text !important; }
+/* toolbar icons: colorful */
+#back-button { color: @blue !important; } #forward-button { color: @blue !important; }
+#reload-button, #stop-button { color: @green !important; }
+#zen-sidebar-top-buttons toolbarbutton:nth-child(odd), #zen-sidebar-bottom-buttons toolbarbutton:nth-child(odd) { color: @mauve !important; }
+#zen-sidebar-top-buttons toolbarbutton:nth-child(even), #zen-sidebar-bottom-buttons toolbarbutton:nth-child(even) { color: @red !important; }
+#unified-extensions-button { color: @peach !important; }
+/* menus */
+menupopup, panel { --panel-background: @surface0 !important; --panel-color: @text !important; }
+menupopup > menuitem:not([disabled]):hover, menupopup > menu:not([disabled]):hover,
+.subviewbutton:not([disabled]):hover { background-color: @lav !important; color: @text !important; }

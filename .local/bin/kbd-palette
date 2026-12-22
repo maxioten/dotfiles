@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+# Keyboard backlight slowly drifts through the Serpantinum palette.
+# The firmware only does static / 2-colour breathe, so we send a new static colour ~8x a second
+# over asusd's D-Bus (one persistent connection, no process spawning).
+# LED-friendly versions of the theme colours: pastels wash out to white on RGB LEDs.
+import math, signal, sys, time
+from gi.repository import Gio, GLib
+
+PALETTE = [
+    (0xff, 0x4f, 0x8f),  # pink        (#ff8fb1 accent)
+    (0xff, 0x6e, 0xc8),  # blush       (#ffc8e6)
+    (0xb0, 0x6c, 0xff),  # lavender    (#e6c6ff)
+    (0xff, 0x3a, 0x6e),  # rose        (#ffb3c7)
+    (0xff, 0x7a, 0x48),  # peach       (#ffd6b8)
+]
+HOLD = 2.5      # seconds resting on each colour
+FADE = 5.0      # seconds blending to the next
+HZ = 8          # updates per second while fading
+
+bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+
+def find_keyboard():
+    """asusd renumbers its aura objects (19b6_3_4 became 19b6_4_4), so look the keyboard (USB id 19b6) up."""
+    try:
+        xml = bus.call_sync("xyz.ljones.Asusd", "/xyz/ljones/aura", "org.freedesktop.DBus.Introspectable", "Introspect",
+                            None, GLib.VariantType("(s)"), Gio.DBusCallFlags.NONE, 2000, None).unpack()[0]
+        names = [n for n in Gio.DBusNodeInfo.new_for_xml(xml).nodes if n.path]
+        names = [n.path for n in names]
+        pick = next((n for n in names if n.startswith("19b6")), names[0] if names else None)
+        return "/xyz/ljones/aura/" + pick if pick else None
+    except GLib.Error:
+        return None
+
+OBJ = find_keyboard()
+
+def send(rgb):
+    global OBJ
+    if OBJ is None:
+        OBJ = find_keyboard()
+        if OBJ is None:
+            time.sleep(30); return
+    r, g, b = (max(0, min(255, round(v))) for v in rgb)
+    val = GLib.Variant("(uu(yyy)(yyy)ss)", (0, 0, (r, g, b), (0, 0, 0), "Med", "Right"))
+    try:
+        bus.call_sync("xyz.ljones.Asusd", OBJ, "org.freedesktop.DBus.Properties", "Set",
+                      GLib.Variant("(ssv)", ("xyz.ljones.Aura", "LedModeData", val)),
+                      None, Gio.DBusCallFlags.NONE, 2000, None)
+    except GLib.Error as e:
+        print("kbd-palette:", e.message, file=sys.stderr)
+        time.sleep(30)                   # asusd restarting or renumbering: wait, then look the keyboard up again
+        OBJ = find_keyboard() or OBJ
+
+def ease(t):  # smooth in and out
+    return 0.5 - 0.5 * math.cos(math.pi * t)
+
+signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+i = 0
+while True:
+    a, b = PALETTE[i], PALETTE[(i + 1) % len(PALETTE)]
+    send(a)
+    time.sleep(HOLD)
+    steps = int(FADE * HZ)
+    for s in range(1, steps + 1):
+        k = ease(s / steps)
+        send(tuple(a[c] + (b[c] - a[c]) * k for c in range(3)))
+        time.sleep(1 / HZ)
+    i = (i + 1) % len(PALETTE)

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Arranca la barra correspondiente al tema activo, dejando una sola.
 set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
 
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 STATE_FILE="$CONFIG_DIR/waybar/.current-theme"
@@ -27,9 +28,18 @@ if [[ "$theme" == "aero" ]]; then
         exit 1
     fi
     QS_THEME=aero nohup "$QS_BIN" -p "$AERO_CONFIG" >>"$LOG_FILE" 2>&1 &
+elif [[ "$theme" == "pinxie" ]]; then
+    # Tema 0: barra + widgets + fondo + helpers de pinxie (solo mientras el tema está activo).
+    "$CONFIG_DIR/hypr/scripts/pinxie-session.sh" start >>"$LOG_FILE" 2>&1
 else
     nohup waybar \
         -c "$CONFIG_DIR/waybar/config" \
         -s "$CONFIG_DIR/waybar/style.css" \
         >>"$LOG_FILE" 2>&1 &
 fi
+
+# Ventana de musica tematizada (temas 1-9; en pinxie el script no hace nada).
+"$CONFIG_DIR/hypr/scripts/music-shell.sh" start >>"$LOG_FILE" 2>&1 || true
+
+# Equalizer global (cute-eq): disponible en todos los temas (en pinxie tambien lo asegura pinxie-session).
+setsid -f "$CONFIG_DIR/hypr/scripts/music-eq.sh" >/dev/null 2>&1 || true

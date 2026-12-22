@@ -1,0 +1,59 @@
+#!/bin/bash
+# My wallpaper (~/.config/quickshell/wall).
+#   cute-wall on | off | status         which one draws the wallpaper
+#   cute-wall set FILE | next | random  change it
+#   cute-wall sky auto|day|sunset|night the light in the pixel room (auto = the real sun)
+#   cute-wall pick                      the chooser (Super+W)         list, reel, start: used by the chooser and at login
+W=$HOME/.config/quickshell/wall; flag=$W/wall.json; C=$HOME/.cache/cute/wallpaper; T=$HOME/.cache/cute-wall
+dir=${CUTE_WALL_DIR:-$HOME/Pictures/Wallpapers}; sun=$HOME/.config/cute/daynight/daynight.json
+mine() { grep -q true "$flag" 2>/dev/null; }
+files() { find -L "$dir" -maxdepth 1 -type f -regextype posix-extended -iregex '.*\.(jpe?g|png|webp|gif|bmp|avif|mp4|mkv|mov|webm)' | sort; }
+video() { [[ ${1,,} =~ \.(mp4|mkv|mov|webm)$ ]]; }
+frame() { ffmpeg -nostdin -y -v error -ss 1 -i "$1" -frames:v 1 "${@:3}" "$2" 2>/dev/null && [ -s "$2" ] || ffmpeg -nostdin -y -v error -i "$1" -frames:v 1 "${@:3}" "$2" 2>/dev/null; }
+put() { printf '%s' "$2" > "$1.new" && mv "$1.new" "$1"; }
+start() {
+    pgrep -xf 'qs -c wall -d' >/dev/null && return
+    # both FFMPEG lines matter: without the second one Qt opens the NVIDIA card and keeps it awake
+    env MALLOC_CONF=background_thread:true,dirty_decay_ms:0,muzzy_decay_ms:0,narenas:1 __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json \
+        QT_FFMPEG_DECODING_HW_DEVICE_TYPES=vaapi QT_FFMPEG_ENCODING_HW_DEVICE_TYPES=vaapi qs -c wall -d >/dev/null 2>&1
+}
+setit() {
+    local f n m s; f=$(realpath -e -- "$1" 2>/dev/null) || { echo "no such file: $1" >&2; exit 1; }
+    [[ ${f,,} =~ \.(jpe?g|png|webp|gif|bmp|avif|mp4|mkv|mov|webm)$ ]] || { echo "not a picture or video: $1" >&2; exit 1; }
+    n=$(basename -- "$f"); mkdir -p "$C"
+    for m in $(hyprctl -j monitors | jq -r '.[].name'); do put "$C/current_${m}_name" "$n"; put "$C/current_$m" "$f"; done
+    { echo "$n"; grep -vFx -- "$n" "$C/history.txt" 2>/dev/null | head -49; } > "$C/history.new"; mv "$C/history.new" "$C/history.txt"
+    # a still copy, for my panels
+    s=$C/current_wallpaper.new.png
+    if video "$f" || [[ ${f,,} != *.png ]]; then frame "$f" "$s"; else cp -f -- "$f" "$s"; fi
+    [ -s "$s" ] && { for m in $(hyprctl -j monitors | jq -r '.[].name'); do cp -f "$s" "$C/current_wallpaper_$m.png"; done; mv "$s" "$C/current_wallpaper.png"; }
+}
+now() { cat "$C/current_$(hyprctl -j monitors | jq -r '[.[]|select(.focused)][0].name')" 2>/dev/null; }
+case ${1:-status} in
+    set) setit "$2" ;;
+    next) setit "$(files | awk -v c="$(now)" 'NR==1{f=$0} p{print; d=1; exit} $0==c{p=1} END{if(!d)print f}')" ;;
+    random) setit "$(files | grep -vFx -- "$(now)" | shuf -n1)" ;;
+    sky)
+        case $2 in auto) e=null ;; day) e=50 ;; sunset) e=2 ;; night) e=-30 ;; *) echo "sky auto|day|sunset|night"; exit 2 ;; esac
+        j=$(jq -c ".elev=$e" "$sun") && [ -n "$j" ] && echo "$j" > "$sun" ;;
+    list)                               # path, small picture, is it the current one
+        mkdir -p "$T"; c=$(now)
+        while IFS= read -r f; do
+            t=$T/$(printf '%s' "$f" | md5sum | cut -c1-16)-$(stat -Lc %Y "$f")-v2.jpg
+            [ -s "$t" ] || frame "$f" "$t" -vf "scale=640:360:force_original_aspect_ratio=increase,crop=640:360" &
+            printf '%s\t%s\t%s\n' "$f" "$t" "$([ "$f" = "$c" ] && echo 1)"
+        done < <(files); wait ;;
+    reel)                               # 3 seconds of a video as one big sheet of 24 little pictures, for the chooser's TV
+        video "$2" || [[ ${2,,} == *.gif ]] || exit 1; mkdir -p "$T"
+        t=$T/$(printf '%s' "$2" | md5sum | cut -c1-16)-$(stat -Lc %Y "$2")-reel.jpg
+        [ -s "$t" ] || { n=$T/.$$.jpg; nice ffmpeg -nostdin -y -v error -stream_loop 4 -ss 1 -t 3.2 -i "$2" -vf "fps=8,scale=640:360:force_original_aspect_ratio=increase,crop=640:360,tile=4x6" -frames:v 1 -q:v 4 "$n" 2>/dev/null && mv "$n" "$t"; rm -f "$n"; }
+        [ -s "$t" ] && echo "$t" ;;
+    pick) qs -c overview ipc call walls toggle >/dev/null 2>&1 ;;
+    start) mine && start ;;
+    on) echo '{"on":true}' > "$flag"; start ;;
+    off) echo '{"on":false}' > "$flag"; qs kill -c wall >/dev/null 2>&1 ;;
+    pause | play) qs -c wall ipc call wall "$1" ;;
+    status) ;;
+    *) sed -n 2,6p "$0" | cut -c3-; exit 2 ;;
+esac
+case ${1:-status} in on | off | status) mine && echo "my wallpaper is on" || echo "no wallpaper (cute-wall on)" ;; esac

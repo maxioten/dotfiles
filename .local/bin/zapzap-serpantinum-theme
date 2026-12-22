@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+# Recolors ZapZap's dark Qt palette to the serpantinum shell palette.
+import re, shutil, sys
+p = "/usr/lib/zapzap/zapzap/core/theme/theme_manager.py"
+src = open(p).read()
+start = src.index("_DARK_PALETTE_COLORS")
+end = src.index("theme_changed = pyqtSignal")
+block = src[start:end]
+new = {
+ "window": "#210d12", "text": "#fce5eb", "base": "#18090d",
+ "alternate_base": "#3d1822", "button": "#210d12", "button_text": "#fce5eb",
+ "highlight": "#f57396", "highlighted_text": "#100608", "mid": "#592331",
+ "placeholder_text": "#dc9cb0", "bright_text": "#f57396",
+ "accent": "#f57396", "accent_text": "#100608", "accent_hover": "#f38ba8", "accent_border": "#752e41",
+ "success": "#f57396", "success_text": "#100608", "success_hover": "#f38ba8", "success_border": "#752e41",
+ "activity": "#94e2d5",
+ "warning": "#fab387", "warning_text": "#100608", "warning_hover": "#f9e2af", "warning_border": "#e5a050",
+ "danger": "#e64553", "danger_text": "#fce5eb", "danger_hover": "#f57396", "danger_border": "#c93545",
+}
+for k, v in new.items():
+    block = re.sub(r'("%s":\s*)"#[0-9a-fA-F]{6,8}"' % k, r'\1"%s"' % v, block)
+open(p, "w").write(src[:start] + block + src[end:])
+print("patched", p)

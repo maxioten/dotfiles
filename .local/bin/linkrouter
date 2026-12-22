@@ -1,0 +1,11 @@
+#!/bin/sh
+url="$1"
+case "$url" in
+  https://open.spotify.com/*)
+    p=${url#https://open.spotify.com/}
+    p=${p%%\?*}
+    p=$(echo "$p" | sed 's#^intl-[a-z-]*/##' | tr '/' ':')
+    exec spotify --uri="spotify:$p" ;;
+  *)
+    exec firefox "$url" ;;
+esac

@@ -1,0 +1,19 @@
+#!/bin/bash
+# snip qr   select an area, scan the QR codes / barcodes in it (popup: copy or open)
+# snip ocr  select an area, copy the text in it
+# snip found IMAGE   (run after every screenshot) notify if the picture has a QR code
+# qr/ocr go through my camera (cute-cam).
+case "$1" in
+qr|ocr)
+    exec "$HOME/.local/bin/cute-cam" "$1" ;;
+found)
+    text=$(timeout 10 zbarimg --raw -q "$2" 2>/dev/null | head -1)
+    [ -n "$text" ] || exit 0
+    show=$(printf '%s' "${text:0:200}" | tr -d '<>')      # no markup from a stranger's QR code
+    # only web links can be opened, and only when you click; everything else is copied
+    if [[ $text =~ ^https?://[^[:space:]]+$ ]]; then act="Open link"; else act="Copy text"; fi
+    r=$(notify-send -a "QR code" -A "default=$act" -- "QR code in your screenshot ♡" "$show")
+    [ "$r" = default ] || exit 0
+    if [ "$act" = "Open link" ]; then xdg-open "$text"; else printf '%s' "$text" | wl-copy; fi ;;
+*) sed -n '2,5s/^# //p' "$0"; exit 2 ;;
+esac

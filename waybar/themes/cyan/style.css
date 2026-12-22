@@ -256,3 +256,15 @@ window#waybar.hidden {
     color: #ffffff;
     text-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
 }
+
+/* Pill de musica: la nota late mientras suena (clase playing que manda music-pill.sh) */
+#custom-mpd.playing {
+    animation: music-pulse 0.9s ease-in-out infinite alternate;
+}
+#custom-mpd.paused {
+    opacity: 0.72;
+}
+@keyframes music-pulse {
+    from { color: #8ee7ff; }
+    to   { color: #00e5ff; }
+}

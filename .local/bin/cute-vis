@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Music bars for my desk skins: listens to what the speakers play (pw-record from the default sink's monitor)
+and prints one JSON list per frame, each bar 0..1.   cute-vis [--bars 32] [--framerate 20] [--sensitivity 150]"""
+import argparse, json, subprocess, sys, signal
+import numpy as np
+a = argparse.ArgumentParser(); a.add_argument("--bars", type=int, default=32); a.add_argument("--framerate", type=int, default=20); a.add_argument("--sensitivity", type=float, default=100)
+o = a.parse_args()
+RATE = 44100; hop = RATE // o.framerate; N = 4096 if hop <= 4096 else 8192
+sink = subprocess.run(["pactl", "get-default-sink"], capture_output=True, text=True).stdout.strip()
+cmd = ["pw-record", "-P", "{ stream.capture.sink = true node.name = cute-vis media.role = Music }", "--rate", str(RATE), "--channels", "1", "--format", "s16", "--latency", "50ms"]
+if sink: cmd += ["--target", sink]
+p = subprocess.Popen(cmd + ["-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+signal.signal(signal.SIGTERM, lambda *_: (p.terminate(), sys.exit(0)))
+edges = np.geomspace(50, 12000, o.bars + 1); freqs = np.fft.rfftfreq(N, 1 / RATE)
+idx = [np.where((freqs >= edges[i]) & (freqs < edges[i + 1]))[0] for i in range(o.bars)]
+idx = [ix if len(ix) else np.array([np.argmin(abs(freqs - edges[i]))]) for i, ix in enumerate(idx)]
+win = np.hanning(N); buf = np.zeros(N); prev = np.zeros(o.bars); peak = 1e-3; tilt = np.linspace(0.8, 1.6, o.bars)
+try:
+    while True:
+        raw = p.stdout.read(hop * 2)
+        if not raw or len(raw) < hop * 2: break
+        buf = np.roll(buf, -hop); buf[-hop:] = np.frombuffer(raw, dtype=np.int16) / 32768.0
+        mag = np.abs(np.fft.rfft(buf * win))
+        v = np.array([mag[ix].mean() for ix in idx]) * tilt
+        v = np.log1p(v * o.sensitivity / 10)
+        peak = max(peak * 0.995, v.max(), 0.4)
+        v = np.clip(v / peak, 0, 1)
+        prev = np.where(v > prev, v, prev * 0.8 + v * 0.2)
+        print(json.dumps([round(float(x), 3) for x in prev]), flush=True)
+except (BrokenPipeError, KeyboardInterrupt):
+    pass
+finally:
+    p.terminate()

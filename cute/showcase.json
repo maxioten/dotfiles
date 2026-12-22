@@ -1,0 +1,106 @@
+{
+ "_about": "showcase mode (Super+R): what my shell shows instead of my real stuff while I record or take screenshots. Change anything here, it's only make-believe. Events: \"in\" = days from today. moods: [feeling, what happened] for the mood check-in's month and days tabs.",
+ "notes": [
+  {
+   "title": "grocery list ♡",
+   "content": "strawberries\nmilk\nmochi (for mochi)\nsprinkles!!",
+   "pinned": true
+  },
+  {
+   "title": "cookie recipe",
+   "content": "200g butter\n150g sugar\n1 egg\n250g flour\nbake 12 min at 180°"
+  },
+  {
+   "title": "today",
+   "content": "- [x] water the plant\n- [x] feed mochi\n- [ ] draw a bunny\n- [ ] nap"
+  }
+ ],
+ "clips": [
+  "(｡•ᴗ•｡)♡",
+  "https://github.com/chiezuru/pinxie",
+  "#f5a3c7",
+  "remember to drink water <3",
+  "good morning sunshine ☀"
+ ],
+ "pinnedClips": [
+  "my pink pixel room ✿"
+ ],
+ "events": [
+  {
+   "in": 2,
+   "title": "picnic"
+  },
+  {
+   "in": 5,
+   "time": "15:00",
+   "title": "bake day"
+  },
+  {
+   "in": 9,
+   "title": "art club"
+  }
+ ],
+ "pins": [
+  "art",
+  "games",
+  "recipes"
+ ],
+ "letters": [
+  {
+   "app": "mochi",
+   "title": "snack time!",
+   "body": "mochi wants a strawberry 🍓"
+  },
+  {
+   "app": "oven",
+   "title": "cookies are ready",
+   "body": "they smell sooo good"
+  }
+ ],
+ "moods": [
+  [
+   "Happy",
+   "baked strawberry cookies and they came out perfect"
+  ],
+  [
+   "Happy",
+   "mochi napped on my lap all afternoon"
+  ],
+  [
+   "Happy",
+   "finished a new pixel drawing <3"
+  ],
+  [
+   "Sad",
+   "rainy day, missed the sun"
+  ],
+  [
+   "Sad",
+   "my plant lost a leaf"
+  ],
+  [
+   "Angry",
+   "the bus was late again >:("
+  ],
+  [
+   "Scared",
+   "big thunderstorm tonight"
+  ],
+  [
+   "Surprised",
+   "found a cute café around the corner!"
+  ],
+  [
+   "Disgusted",
+   "stepped in a puddle with socks on"
+  ],
+  [
+   "Not Sure",
+   "kind of a meh day, not good not bad"
+  ],
+  [
+   "Happy",
+   "long walk + iced tea"
+  ]
+ ]
+}

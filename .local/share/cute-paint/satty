@@ -1,0 +1,21 @@
+#!/bin/bash
+# Stands in for satty, only when cute-cam's "draw on it" runs Serpantinum's screenshot.sh (cute-cam puts this folder first
+# on PATH). Opens my drawing desk (~/.config/quickshell/overview/PaintDesk.qml) and waits until it's done; the script then
+# copies and announces the picture as always. If my desk can't open, the real satty does the job.
+args=("$@") in="" out=""
+while [ $# -gt 0 ]; do case $1 in --filename) in=$2; shift ;; --output-filename) out=$2; shift ;; esac; shift; done
+real() { exec /usr/bin/satty "${args[@]}"; }
+[ -n "$in" ] && [ -n "$out" ] || real
+done="${XDG_RUNTIME_DIR:-/tmp}/cute-paint-$$.done"; rm -f "$done"
+qs -c overview ipc call paint open "$in" "$out" "$done" 2>/dev/null | grep -qx ok || real
+n=0
+until [ -s "$done" ]; do
+    sleep 0.25; n=$((n + 1))
+    # every few seconds: is the desk still there? (if my shell stopped, give up without saving)
+    if [ $((n % 12)) -eq 0 ] && ! qs -c overview ipc call paint busy 2>/dev/null | grep -qx yes; then sleep 0.5; [ -s "$done" ] || exit 0; fi
+done
+read -r how w h x y < "$done"; rm -f "$done"
+if [ "$how" = saved ] && [ -n "$w" ] && [ -s "$out" ]; then
+    magick "$out" -crop "${w}x${h}+${x}+${y}" +repage "$out.crop.png" && mv -f "$out.crop.png" "$out"
+fi
+exit 0

@@ -11,6 +11,7 @@ theme="${1:-}"
 if [[ -z "$theme" ]]; then
     current="$(cat "$STATE_FILE" 2>/dev/null || echo orange)"
     case "$current" in
+        pinxie|0|pixel|pixelroom|pixel-room) theme=0 ;;
         cyan|2) theme=2 ;;
         white|3) theme=3 ;;
         red|4) theme=4 ;;
@@ -24,6 +25,11 @@ if [[ -z "$theme" ]]; then
 fi
 
 case "$theme" in
+    0|pinxie|pixel|pixelroom|pixel-room)
+        # pinxie: los bordes van apagados (border_size = 0 en su config); color solo por si se usan.
+        active='{ colors = {"rgba(ff8fb1ff)", "rgba(c9a0ffff)"}, angle = 45 }'
+        inactive='rgba(5a3646aa)'
+        ;;
     1|orange|naranja)
         active='{ colors = {"rgba(ffb86cff)", "rgba(d3815bff)"}, angle = 45 }'
         inactive='rgba(8a5a44aa)'

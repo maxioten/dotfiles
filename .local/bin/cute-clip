@@ -1,0 +1,56 @@
+#!/bin/bash
+# The memory behind my clipboard (Super+C, ~/.config/quickshell/overview/CuteClips.qml). Uses cliphist.
+#   cute-clip on | off | status      remember what I copy, or not
+#   list, copy ID, drop ID, pin ID, thumb ID FILE, send ID, wipe     used by the window (send = to my phone, LocalSend). ID is a number, or p:NAME for a pinned one
+#   store text|image                 called by wl-paste for everything you copy (passwords marked as secret are skipped)
+umask 077
+db=${CUTE_CLIP_DB:-$HOME/.cache/cliphist/db}; pins=${CUTE_CLIP_PINS:-$HOME/.local/state/cute-clipboard/pins}
+# showcase mode (cute-showcase): the board shows make-believe instead; what I copy meanwhile is still kept in my real list
+show=${XDG_STATE_HOME:-$HOME/.local/state}/cute/showcase
+if [ -z "$CUTE_CLIP_DB" ] && grep -qs '"on": *true' "$show.json" && [ -d "$show" ]; then
+    [ "$1" = store ] && also=$show/clips.db || { db=$show/clips.db; pins=$show/clip-pins; }
+fi
+flag=$HOME/.config/quickshell/overview/clip.json
+C() { cliphist -db-path "$db" -max-items 300 -preview-width 300 "$@"; }
+pinfile() { local n=${1#p:}; [[ $n =~ ^[0-9a-f]{32}$ ]] && echo "$pins/$n"; }
+get() { case $1 in p:*) cat "$(pinfile "$1")" ;; *[!0-9]* | "") return 1 ;; *) printf '%s\t' "$1" | C decode ;; esac; }
+mkdir -p "$pins" "$(dirname "$db")"
+case $1 in
+    store)
+        case $CLIPBOARD_STATE in sensitive | nil | clear) exit 0 ;; esac
+        # a copied picture often brings a text version along: only keep the picture
+        [ "$2" = text ] && wl-paste --list-types 2>/dev/null | grep -q '^image/' && exit 0
+        if [ -n "$also" ]; then t=$(mktemp); cat > "$t"; C store < "$t"; cliphist -db-path "$also" store < "$t"; rm -f "$t"; else C store; fi ;;
+    list)
+        for f in $(ls -t "$pins"); do
+            t=$(file -b --mime-type "$pins/$f")
+            case $t in
+                image/*) printf 'p:%s\t[[ binary data %s %s %s ]]\n' "$f" "$(numfmt --to=iec-i --suffix=B --format='%.0f' "$(stat -c %s "$pins/$f")" | sed 's/\([0-9]\)\([A-Z]\)/\1 \2/')" "${t#image/}" "$(magick identify -format '%wx%h' "$pins/$f[0]" 2>/dev/null)" ;;
+                *) printf 'p:%s\t%s\n' "$f" "$(head -c 1200 "$pins/$f" | tr -s '\n\t\r ' ' ' | cut -c1-300)" ;;
+            esac
+        done
+        C list 2>/dev/null; true ;;
+    copy) get "$2" | wl-copy ;;
+    thumb) get "$2" > "$3.part" && mv "$3.part" "$3" ;;
+    send)                                           # to my phone with LocalSend; the copies are cleared after a day
+        d=$HOME/.cache/cute/to-phone; mkdir -p "$d"; find "$d" -type f -mmin +1440 -delete 2>/dev/null
+        f="$d/clip-$(date +%H%M%S)"; get "$2" > "$f" || exit 1
+        t=$(file -b --mime-type "$f"); case $t in image/*) ext=${t#image/} ;; *) ext=txt ;; esac
+        mv "$f" "$f.$ext"; f="$f.$ext"
+        chmod 644 "$f"; setsid -f localsend "$f" >/dev/null 2>&1 ;;
+    pin)
+        case $2 in
+            p:*) f=$(pinfile "$2") && [ -f "$f" ] && C store < "$f" && rm "$f" ;;       # unpin: back to the normal list
+            *) t=$(mktemp -p "$pins" .new.XXXX) && get "$2" > "$t" && [ -s "$t" ] && mv "$t" "$pins/$(md5sum < "$t" | cut -c1-32)" && printf '%s\t' "$2" | C delete; rm -f "$t" ;;
+        esac ;;
+    drop) case $2 in p:*) f=$(pinfile "$2") && rm -f "$f" ;; *[!0-9]* | "") exit 1 ;; *) printf '%s\t' "$2" | C delete ;; esac ;;
+    wipe) C wipe; true ;;       # pinned ones stay
+    on)
+        [ -s "$db" ] || rm -f "$db"      # first time: bring the old list along
+        echo '{"on":true}' > "$flag"; echo "my clipboard is on" ;;
+    off) echo '{"on":false}' > "$flag"; echo "clipboard history is off" ;;
+    status) grep -q true "$flag" 2>/dev/null && echo "my clipboard is on, $(C list 2>/dev/null | wc -l) things" || echo "clipboard history is off" ;;
+    toggle)                                         # Super+C
+        qs -c overview ipc call clips toggle >/dev/null 2>&1 ;;
+    *) sed -n '2,5s/^# *//p' "$0"; exit 2 ;;
+esac

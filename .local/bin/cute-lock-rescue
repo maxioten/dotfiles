@@ -1,0 +1,11 @@
+#!/bin/bash
+# If the lock screen ever gets stuck (red "lock crashed" screen, or no password box):
+#   press Ctrl+Alt+F3, log in, run:  cute-lock-rescue   then press Ctrl+Alt+F1 and type your password.
+# It stops the stuck lock and starts a fresh one inside the Hyprland session.
+sig=$(ls -t "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/hypr 2>/dev/null | head -1)
+[ -n "$sig" ] || { echo "Hyprland isn't running"; exit 1; }
+export HYPRLAND_INSTANCE_SIGNATURE=$sig
+pkill -f "qs -n -p $HOME/.config/quickshell/cutelock"; sleep 1
+hyprctl keyword misc:allow_session_lock_restore true >/dev/null
+hyprctl dispatch "hl.dsp.exec_cmd('$HOME/.local/bin/cute-lock')"
+echo "a fresh lock screen is up: press Ctrl+Alt+F1 "

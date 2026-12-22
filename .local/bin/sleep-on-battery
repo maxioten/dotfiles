@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run by my idle shell (~/.config/quickshell/idle) "Sleep on battery" after 15 idle minutes; "stop" runs when you're back.
+# Sleeps only on battery. If the charger is in, it keeps watching, so unplugging while idle still leads to sleep.
+#   sleep-on-battery [stop|--dry-run]
+pidf="${XDG_RUNTIME_DIR:-/tmp}/sleep-on-battery.pid"
+stop() { [ -f "$pidf" ] && kill "$(cat "$pidf")" 2>/dev/null; rm -f "$pidf"; }
+on_ac() { [ "$(cat "${AC_FILE:-/sys/class/power_supply/ACAD/online}" 2>/dev/null)" = "1" ]; }
+stop
+[ "$1" = stop ] && exit 0
+echo $$ > "$pidf"
+while on_ac; do sleep "${POLL:-30}"; done
+rm -f "$pidf"
+if [ "$1" = --dry-run ]; then echo "would sleep now"; else exec systemctl suspend; fi     # my idle shell locks first (PrepareForSleep)

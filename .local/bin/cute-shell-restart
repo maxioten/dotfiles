@@ -1,0 +1,9 @@
+#!/bin/bash
+# Restart my overview shell (bar, panels, pop-ups). Checks every file loads first, so a typo can't take the bar down.
+O=$HOME/.config/quickshell/overview
+bad=$(for f in "$O"/*.qml; do /usr/lib/qt6/bin/qmllint --bare "$f" 2>&1 | grep -E "Expected token|syntax error|duplicated id" | sed "s|^|$(basename "$f"): |"; done)
+[ -n "$bad" ] && { echo "not restarting, fix first:"; echo "$bad"; exit 1; }
+pkill -f "^qs -c overview" ; sleep 0.6
+pkill -f "^wl-paste --type (text|image) --watch $HOME/.local/bin/cute-clip"     # the old clipboard watchers stay behind otherwise
+setsid -f env MALLOC_CONF=background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0,narenas:2 __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json qs -c overview -d >/dev/null 2>&1
+sleep 2.5; hyprctl layers | grep -q cute-bar && echo "my shell is back" || echo "WARNING: no bar yet"

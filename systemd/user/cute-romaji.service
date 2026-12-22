@@ -1,0 +1,11 @@
+[Unit]
+Description=Romaji for my cached song lyrics (~/.cache/cute/lyrics)
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.config/quickshell/.venv/bin/python %h/.config/quickshell/scripts/romaji-watcher.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

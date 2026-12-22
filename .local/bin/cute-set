@@ -1,0 +1,27 @@
+#!/bin/bash
+# My own settings (~/.config/cute/settings.json), read by my shell (Cute.qml) and my idle/night-light helpers.
+#   cute-set dnd on|off|toggle      cute-set awake on|off|toggle     cute-set sfx on|off [VOL 0-100]
+#   cute-set ding on|off  bell FILE        cute-set night on|off|toggle     cute-set warmth 0-100
+#   cute-set nap dim|lock|dpms|suspend on|off [SECS]                 cute-set avatar FILE
+#   cute-set get [KEY]
+F=$HOME/.config/cute/settings.json
+[ -s "$F" ] || echo '{}' > "$F"
+set_() { local t; t=$(mktemp "$F.XXXX") && jq "$@" "$F" > "$t" && mv "$t" "$F"; }
+flag() { case "$1" in on|true|1) echo true;; off|false|0) echo false;; toggle) [ "$(jq -r ".$2 == true" "$F")" = true ] && echo false || echo true;; *) echo "say on, off or toggle" >&2; exit 1;; esac; }
+case "$1" in
+  dnd)    v=$(flag "$2" dnd) || exit 1; set_ ".dnd = $v" ;;
+  awake)  v=$(flag "$2" awake) || exit 1; set_ ".awake = $v" ;;
+  night)  v=$(flag "$2" night) || exit 1; set_ ".night = $v"; "$HOME/.local/bin/cute-night" >/dev/null 2>&1 ;;
+  warmth) v=$(( ${2:-45} )); set_ ".warmth = $v"; "$HOME/.local/bin/cute-night" >/dev/null 2>&1 ;;
+  sfx)    v=$(flag "$2" sfx) || exit 1; vol=${3:-$(jq -r '.sfxVol // 100' "$F")}; set_ ".sfx = $v | .sfxVol = $vol" ;;
+  ding)   v=$(flag "$2" ding) || exit 1; set_ ".ding = $v" ;;
+  bell)   set_ --arg f "$2" '.bell = $f' ;;
+  avatar) set_ --arg f "$2" '.avatar = $f' ;;
+  nap)    case "$2" in dim|lock|dpms|suspend) ;; *) echo "nap: dim, lock, dpms or suspend" >&2; exit 1;; esac
+          v=$(flag "$3") || exit 1; s=${4:-0}
+          [ "$s" -gt 0 ] 2>/dev/null && set_ ".naps.$2 = {on: $v, secs: $s}" || set_ ".naps.$2.on = $v"
+          true ;;            # my idle shell notices the change by itself
+  get)    [ -n "$2" ] && jq -c ".$2" "$F" || jq -c . "$F"; exit 0 ;;
+  *)      sed -n '2,6p' "$0"; exit 1 ;;
+esac
+echo ok

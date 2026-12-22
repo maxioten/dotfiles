@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Toggle the desktop between Rhodochrosite (soft dark) and Rhodochrosite Soft Day (light).
+
+Usage: theme-toggle [dark|light]     (no argument = switch to the other one)
+Palettes + app themes made from scratch live in ~/.config/cute/modes/{dark,light}/.
+"""
+import json, os, re, shutil, subprocess, sys, time
+
+H = os.path.expanduser("~")
+MODES = H + "/.config/cute/modes"
+SETTINGS = H + "/.config/cute/theme.json"
+FILES = json.load(open(MODES + "/files.json"))
+
+
+def lum(hexc):
+    r, g, b = (int(hexc.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+settings = json.load(open(SETTINGS))
+theme = settings["theme"]
+current = "light" if lum(theme["colors"]["base"]) > 0.5 else "dark"
+target = sys.argv[1] if len(sys.argv) > 1 else ("dark" if current == "light" else "light")
+if target not in ("dark", "light"):
+    sys.exit("usage: theme-toggle [dark|light]")
+
+# modes/{dark,light}/ are the sources of truth (light is built by modes/build/build3.py)
+
+preset = json.load(open(f"{MODES}/{target}/colors.json"))
+theme["colors"] = preset["colors"]
+theme["activePreset"] = preset["name"]
+theme["mode"] = target
+tmp = SETTINGS + ".tmp"
+with open(tmp, "w") as f:
+    json.dump(settings, f, indent=2)
+os.replace(tmp, SETTINGS)
+os.makedirs(H + "/.config/cute", exist_ok=True)
+with open(H + "/.config/cute/colors.json", "w") as f:  # my own shell reads this (+ its pastel fills in light mode)
+    json.dump(dict(theme["colors"], **({"pastel": preset["pastel"]} if preset.get("pastel") else {})), f, indent=2)
+subprocess.run([H + "/.local/bin/cute-apptheme"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)   # kitty, gtk, qt, zen... from the new colours
+
+for name, live in FILES.items():
+    src = f"{MODES}/{target}/{name}"
+    if os.path.exists(src) and os.path.isdir(os.path.dirname(live)):
+        shutil.copy(src, live)
+
+# ZapZap's own Qt chrome (menu bar, sidebar) + WhatsApp's light/dark mode
+zz = H + "/.config/ZapZap/ZapZap.conf"
+if os.path.exists(zz):
+    lines = open(zz).read().splitlines()
+    lines = [f"theme={target}" if l.startswith("theme=") else l for l in lines]
+    open(zz, "w").write("\n".join(lines) + "\n")
+
+# btop: colorful themes made from scratch (candy-dark / candy-light)
+bt = H + "/.config/btop/btop.conf"
+if os.path.exists(bt):
+    lines = open(bt).read().splitlines()
+    lines = [f'color_theme = "candy-{target}"' if l.startswith("color_theme") else l for l in lines]
+    open(bt, "w").write("\n".join(lines) + "\n")
+    subprocess.run(["pkill", "-USR2", "-x", "btop"])
+
+# System light/dark preference: Zen (and websites, GTK4/libadwaita apps) follow this live
+subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
+                "prefer-light" if target == "light" else "prefer-dark"], stderr=subprocess.DEVNULL)
+
+
+
+def running(name):
+    return subprocess.run(["pgrep", "-x", name], stdout=subprocess.DEVNULL).returncode == 0
+
+
+def restart(proc, cmd, reuse_args=False):
+    """Spotify / ZapZap only read their CSS + Qt palette at startup: restart them if open."""
+    if not running(proc):
+        return
+    pid = subprocess.run(["pgrep", "-o", "-x", proc], capture_output=True, text=True).stdout.split()[0]
+    try:
+        if not reuse_args:
+            raise OSError
+        # relaunch with the same command line it was started with (e.g. Spotify's wayland flags)
+        args = [a for a in open(f"/proc/{pid}/cmdline").read().split("\0") if a]
+        if len(args) == 1:  # Chromium/Electron rewrite argv into one space-joined string
+            args = args[0].split()
+        if args and os.path.exists(args[0]):
+            cmd = args
+    except OSError:
+        pass
+    subprocess.run(["pkill", "-x", proc])
+    for _ in range(50):
+        if not running(proc):
+            break
+        time.sleep(0.1)
+    subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     stdin=subprocess.DEVNULL, start_new_session=True)
+
+
+# the quick part first: everything that changes live (kitty, my shells already follow colors.json)
+# kitty: solid in light mode (see-through light paper over the dark wallpaper looks grey)
+kc = H + "/.config/kitty/kitty.conf"
+if os.path.exists(kc):
+    t = open(kc).read()
+    t = re.sub(r"(?m)^background_opacity .*$", "background_opacity " + ("1.0" if target == "light" else "0.94"), t)
+    open(kc, "w").write(t)
+# wallpaper room: daytime sky in light mode; dark mode gets back whatever it had (real sun, or a fixed sky)
+dn, keep = H + "/.config/cute/daynight/daynight.json", MODES + "/daynight-before-light.json"
+try:
+    d = json.load(open(dn))
+    if target == "light":
+        if not os.path.exists(keep):
+            json.dump({"elev": d.get("elev")}, open(keep, "w"))
+        d["elev"] = 30
+    elif os.path.exists(keep):
+        d["elev"] = json.load(open(keep)).get("elev")
+        os.remove(keep)
+    open(dn, "w").write(json.dumps(d))
+except (OSError, ValueError):
+    pass
+op = 1.0 if target == "light" else 0.9      # light windows solid, so the dark wallpaper doesn't grey them
+subprocess.run(["hyprctl", "eval", f"hl.config({{ decoration = {{ active_opacity = {op}, inactive_opacity = {op} }} }})"],
+               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+subprocess.run(["pkill", "-USR1", "kitty"])
+subprocess.Popen(["notify-send", "-a", "Theme", "Theme",
+                  "Pastel (light) 🌸" if target == "light" else "Rhodochrosite (dark) 🌙"],
+                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+print(f"switched to {target}")
+sys.stdout.flush()
+
+# the slow part after: Spotify's CSS, then restart the apps that only read colours at startup
+if os.fork() == 0:
+    os.setsid()
+    subprocess.run([os.path.expanduser("~/.spicetify/spicetify"), "refresh"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    restart("spotify", ["spotify"], reuse_args=True)
+    restart("zapzap", ["zapzap"])
+    os._exit(0)

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Night light from my settings (cute-set night on|off, cute-set warmth 0-100): warmth 0 = 6000 K, 100 = 2500 K.
+# Uses hyprsunset (pacman -S hyprsunset).   cute-night [apply|status]
+F=$HOME/.config/cute/settings.json
+on=$(jq -r '.night == true' "$F" 2>/dev/null); w=$(jq -r '.warmth // 45' "$F" 2>/dev/null)
+k=$(( 6000 - w * 35 ))
+case "${1:-apply}" in
+status) pgrep -x hyprsunset >/dev/null && echo "on" || echo "off" ;;
+apply)
+    pkill -x hyprsunset 2>/dev/null
+    if [ "$on" = true ]; then
+        command -v hyprsunset >/dev/null || { notify-send -a "Night light" "Night light needs hyprsunset" "Install it with: yay -S hyprsunset"; exit 1; }
+        sleep 0.2; setsid -f hyprsunset -t "$k" >/dev/null 2>&1
+    fi
+    echo ok ;;
+esac

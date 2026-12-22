@@ -1,0 +1,349 @@
+/**
+ * @name cute
+ * @version 1.0
+ */
+.theme-dark, .theme-light, .theme-darker, .theme-midnight {
+  /* surfaces */
+  --background-primary: #3f2531 !important;
+  --background-secondary: #482a37 !important;
+  --background-secondary-alt: #482a37 !important;
+  --background-tertiary: #36202a !important;
+  --background-floating: #482a37 !important;
+  --background-accent: #5c3647 !important;
+  --chat-background: #3f2531 !important;
+  --channeltextarea-background: #5c3647 !important;
+  --bg-base-primary: #3f2531 !important;
+  --bg-base-secondary: #482a37 !important;
+  --bg-base-tertiary: #36202a !important;
+  --background-base-low: #482a37 !important;
+  --background-base-lower: #442834 !important;
+  --background-base-lowest: #36202a !important;
+  --chat-background-default: #3f2531 !important;
+
+  /* hover, selected, borders */
+  --background-modifier-hover: rgba(255, 143, 177, 0.10) !important;
+  --background-modifier-selected: rgba(255, 143, 177, 0.18) !important;
+  --background-modifier-active: rgba(255, 143, 177, 0.24) !important;
+  --background-modifier-accent: #6d4254 !important;
+
+  /* text */
+  --text-normal: #fff2f6 !important;
+  --text-default: #fff2f6 !important;
+  --header-primary: #fff2f6 !important;
+  --header-secondary: #f2c6d3 !important;
+  --text-muted: #f2c6d3 !important;
+  --channels-default: #f2c6d3 !important;
+  --interactive-normal: #f2c6d3 !important;
+  --interactive-hover: #fff2f6 !important;
+  --interactive-active: #ffffff !important;
+  --text-link: #ffa6c1 !important;
+
+  /* accent */
+  --brand-experiment: #ff8fb1 !important;
+  --brand-experiment-560: #ffa6c1 !important;
+  --brand-500: #ff8fb1 !important;
+  --brand-530: #ffa6c1 !important;
+  --brand-560: #ffa6c1 !important;
+  --brand-600: #7f4f62 !important;
+  --mention-foreground: #ff8fb1 !important;
+  --mention-background: rgba(255, 143, 177, 0.15) !important;
+}
+
+::-webkit-scrollbar-thumb { background: #6d4254 !important; }
+::selection { background: #ff8fb1; color: #36202a; }
+
+/* buttons */
+.theme-dark, .theme-light, .theme-darker, .theme-midnight {
+  --button-secondary-background: #5c3647 !important;
+  --button-secondary-background-hover: #6d4254 !important;
+  --button-secondary-background-active: #7f4f62 !important;
+  --button-secondary-text: #fff2f6 !important;
+  --button-outline-primary-background: transparent !important;
+  --button-outline-primary-background-hover: #ff8fb1 !important;
+  --button-outline-primary-border: #ff8fb1 !important;
+  --button-outline-primary-text: #ff8fb1 !important;
+  --button-outline-primary-text-hover: #36202a !important;
+  --button-filled-brand-background: #ff8fb1 !important;
+  --button-filled-brand-background-hover: #ffa6c1 !important;
+  --button-filled-brand-background-active: #ff7f9f !important;
+  --button-filled-brand-text: #36202a !important;
+  --button-secondary-border: #6d4254 !important;
+  --control-secondary-background-default: #5c3647 !important;
+  --control-secondary-background-hover: #6d4254 !important;
+  --control-secondary-background-active: #7f4f62 !important;
+  --control-secondary-text-default: #fff2f6 !important;
+  --control-brand-foreground: #ff8fb1 !important;
+  --input-background: #5c3647 !important;
+  --background-mod-subtle: #5c3647 !important;
+  --background-mod-normal: #6d4254 !important;
+  --background-mod-strong: #7f4f62 !important;
+  --bg-mod-subtle: #5c3647 !important;
+  --bg-mod-strong: #6d4254 !important;
+}
+
+/* fallback for buttons that ignore variables */
+button[class*="colorPrimary"][class*="lookFilled"],
+button[class*="lookFilled"][class*="colorBrand"] {
+  background-color: #ff8fb1 !important;
+  color: #36202a !important;
+}
+button[class*="colorPrimary"][class*="lookFilled"]:hover { background-color: #ffa6c1 !important; }
+button[class*="lookFilled"][class*="colorPrimary"]:not([class*="colorBrand"]) {
+  background-color: #5c3647 !important;
+  color: #fff2f6 !important;
+}
+
+/* ===== high-contrast buttons ===== */
+.theme-dark, .theme-light, .theme-darker, .theme-midnight {
+  --background-modifier-selected: #7f4f62 !important;
+  --background-modifier-hover: #6d4254 !important;
+  --button-secondary-background: #7f4f62 !important;
+  --button-secondary-background-hover: #9c5870 !important;
+  --control-secondary-background-default: #7f4f62 !important;
+  --control-secondary-background-hover: #9c5870 !important;
+}
+
+/* selected DM / channel row */
+[class*="interactive_"][class*="selected"],
+[class*="interactiveSelected"] {
+  background-color: #7f4f62 !important;
+}
+[class*="interactiveSelected"] * { color: #ffffff !important; }
+
+/* round icon buttons: + (add server), compass (explore) */
+[class*="circleIconButton"] {
+  background-color: #ff8fb1 !important;
+  color: #36202a !important;
+}
+[class*="circleIconButton"] svg,
+[class*="circleIconButton"] path {
+  fill: #36202a !important;
+  color: #36202a !important;
+}
+
+/* "Find or start a conversation" */
+button[class*="searchBar"] {
+  background-color: #ff8fb1 !important;
+  color: #36202a !important;
+  font-weight: 600 !important;
+}
+
+/* bottom-left user controls (mic, headphones, settings) */
+[class*="panels"] button {
+  background-color: #7f4f62 !important;
+  color: #fff2f6 !important;
+  border-radius: 8px !important;
+}
+[class*="panels"] button:hover { background-color: #ff8fb1 !important; color: #36202a !important; }
+[class*="panels"] button svg { color: inherit !important; }
+
+/* ===== cards / surfaces (newer Discord variables) ===== */
+.theme-dark, .theme-light, :root, .theme-darker, .theme-midnight {
+  --background-surface-high: #5c3647 !important;
+  --background-surface-higher: #54303f !important;
+  --background-surface-highest: #6d4254 !important;
+  --background-base-lowest: #36202a !important;
+  --background-base-lower: #442834 !important;
+  --background-base-low: #482a37 !important;
+  --card-primary-bg: #5c3647 !important;
+  --card-background-default: #5c3647 !important;
+  --card-background-hover: #54303f !important;
+  --input-background-default: #301b24 !important;
+  --modal-background: #482a37 !important;
+  --bg-surface-raised: #5c3647 !important;
+  --bg-surface-overlay: #5c3647 !important;
+  --bg-overlay-1: #482a37 !important;
+  --bg-overlay-2: #5c3647 !important;
+  --bg-overlay-3: #54303f !important;
+  --bg-overlay-4: #6d4254 !important;
+  --bg-overlay-app-frame: #36202a !important;
+  --border-subtle: #6d4254 !important;
+  --border-normal: #7f4f62 !important;
+}
+
+/* Vencord's own cards (Themes / Plugins pages) */
+[class*="vc-card"], [class*="vc-settings-card"], [class*="vc-settings-theme-card"],
+[class*="vc-plugins-info-card"] {
+  background-color: #5c3647 !important;
+  border: 1px solid #7f4f62 !important;
+  color: #fff2f6 !important;
+}
+
+/* big buttons inside them (Open Themes Folder, etc.) */
+[class*="vc-settings"] button {
+  background-color: #7f4f62 !important;
+  color: #fff2f6 !important;
+}
+[class*="vc-settings"] button:hover { background-color: #ff8fb1 !important; color: #36202a !important; }
+
+/* ===== icons + small buttons ===== */
+.theme-dark, .theme-light, :root, .theme-darker, .theme-midnight {
+  --icon-default: #ff8fb1 !important;
+  --icon-secondary: #ff8fb1 !important;
+  --icon-tertiary: #f2c6d3 !important;
+  --icon-subtle: #f2c6d3 !important;
+  --interactive-icon-default: #ff8fb1 !important;
+  --interactive-icon-hover: #ffffff !important;
+  --interactive-normal: #ff8fb1 !important;
+  --interactive-hover: #ffffff !important;
+  --channel-icon: #ff8fb1 !important;
+  --channels-default: #f2c6d3 !important;
+  --header-secondary: #ff8fb1 !important;
+}
+
+/* sidebar icons (Friends, Nitro, Shop, Quests) */
+[class*="linkButton"] svg, [class*="channel"] > [class*="link"] svg,
+nav [class*="interactive"] svg {
+  color: #ff8fb1 !important;
+}
+
+/* header toolbar icons */
+[class*="toolbar"] svg, [class*="iconWrapper"] svg {
+  color: #ff8fb1 !important;
+}
+[class*="toolbar"] [class*="iconWrapper"]:hover svg { color: #ffffff !important; }
+
+/* message hover bar icons */
+[class*="hoverBarButton"] svg, [class*="buttonContainer"] svg {
+  color: #fff2f6 !important;
+}
+[class*="hoverBarButton"]:hover svg { color: #36202a !important; }
+
+/* PROMO / NEW pill badges */
+[class*="textBadge"], [class*="premiumBadge"], [class*="newBadge"], [class*="promoBadge"] {
+  background-color: #ff8fb1 !important;
+  color: #36202a !important;
+}
+[class*="textBadge"] svg, [class*="textBadge"] path { fill: #36202a !important; }
+
+/* ===== unboxed user panel buttons ===== */
+[class*="panels"] {
+  --control-secondary-background-default: transparent !important;
+  --control-secondary-background-hover: rgba(255, 143, 177, 0.18) !important;
+  --control-secondary-background-active: rgba(255, 143, 177, 0.28) !important;
+  --button-secondary-background: transparent !important;
+  --button-secondary-background-hover: rgba(255, 143, 177, 0.18) !important;
+}
+[class*="panels"] button,
+[class*="panels"] [role="button"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  color: #ff8fb1 !important;
+}
+[class*="panels"] button:hover,
+[class*="panels"] [role="button"]:hover {
+  background: rgba(255, 143, 177, 0.18) !important;
+  color: #ffffff !important;
+}
+[class*="panels"] button svg,
+[class*="panels"] [role="button"] svg {
+  color: inherit !important;
+}
+
+/* ===== smooth hover motion ===== */
+[class*="panels"] button,
+[class*="hoverBarButton"],
+[class*="toolbar"] [class*="iconWrapper"] {
+  transition: background-color .18s ease, color .18s ease, transform .18s ease !important;
+}
+[class*="panels"] button:hover,
+[class*="hoverBarButton"]:hover,
+[class*="toolbar"] [class*="iconWrapper"]:hover {
+  transform: translateY(-1px) scale(1.06);
+}
+
+/* ===== cute animations ===== */
+@keyframes cute-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg) scale(1.15); }
+  50% { transform: rotate(12deg) scale(1.15); }
+  75% { transform: rotate(-6deg) scale(1.1); }
+}
+@keyframes cute-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,143,177,.5); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(255,143,177,0); }
+}
+
+/* bouncy pop on every button, squish when pressed */
+button, [role="button"] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+              background-color .2s ease, color .2s ease !important;
+}
+button:hover, [role="button"]:hover { transform: scale(1.06) !important; }
+button:active, [role="button"]:active { transform: scale(.9) !important; }
+
+/* icons wiggle on hover */
+[class*="toolbar"] [class*="iconWrapper"]:hover svg,
+[class*="hoverBarButton"]:hover svg,
+[class*="panels"] button:hover svg,
+[class*="linkButton"]:hover svg {
+  animation: cute-wiggle .5s ease !important;
+}
+
+/* server icons bounce up */
+[data-list-item-id^="guildsnav"] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1) !important;
+}
+[data-list-item-id^="guildsnav"]:hover { transform: translateY(-3px) scale(1.08) !important; }
+
+/* DM rows slide over a little */
+[data-list-item-id^="private-channels"] {
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), background-color .2s ease !important;
+}
+[data-list-item-id^="private-channels"]:hover { transform: translateX(5px) !important; }
+
+/* unread / mention badges softly pulse */
+[class*="numberBadge"] { animation: cute-pulse 2.4s ease-in-out 3 !important; }
+
+/* respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+
+/* ===== title bar: help + inbox (color only) ===== */
+a[href*="support.discord.com"], a[href*="support.discord.com"] svg,
+[aria-label="Help"], [aria-label="Help"] svg,
+[aria-label="Inbox"], [aria-label="Inbox"] svg {
+  color: #ff8fb1 !important;
+}
+a[href*="support.discord.com"]:hover, a[href*="support.discord.com"]:hover svg,
+[aria-label="Help"]:hover, [aria-label="Help"]:hover svg {
+  color: #ffffff !important;
+}
+
+/* no hover transforms inside dialogs, popouts and menus */
+[role="dialog"] button:hover,
+[role="dialog"] [role="button"]:hover,
+[role="dialog"] button:active,
+[role="dialog"] [role="button"]:active,
+[aria-modal="true"] button:hover,
+[aria-modal="true"] [role="button"]:hover,
+[class*="layerContainer"] button:hover,
+[class*="layerContainer"] [role="button"]:hover,
+[class*="layerContainer"] [role="button"]:active,
+[class*="popout"] button:hover,
+[class*="popout"] [role="button"]:hover,
+[class*="menu"] [role="button"]:hover,
+[class*="menu"] [role="menuitem"]:hover {
+  transform: none !important;
+}
+[role="dialog"] svg,
+[aria-modal="true"] svg,
+[class*="layerContainer"] svg {
+  animation: none !important;
+}
+
+/* ===== user profile cards (Game Collection, Playing, Wishlist, toolbars) ===== */
+.theme-dark, .theme-light, .theme-darker, .theme-midnight, :root,
+.custom-user-profile-theme.theme-dark, .custom-user-profile-theme.theme-light {
+  --user-profile-overlay-background: #5c3647 !important;
+  --user-profile-overlay-background-hover: #6d4254 !important;
+  --user-profile-background-hover: #5c3647 !important;
+  --user-profile-border: #6d4254 !important;
+  --user-profile-toolbar-background: #482a37 !important;
+  --user-profile-toolbar-border: #6d4254 !important;
+  --user-profile-activity-toolbar-background: #482a37 !important;
+  --user-profile-note-background-focus: #36202a !important;
+}

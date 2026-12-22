@@ -36,6 +36,7 @@ dragon
 dunst
 efibootmgr
 elisa
+exfatprogs
 falkon
 fastfetch
 ffmpegthumbs
@@ -208,6 +209,8 @@ libva-utils
 linux
 linux-firmware
 linux-headers
+linux-zen
+linux-zen-headers
 linuxconsole
 logmein-hamachi
 lokalize
@@ -232,9 +235,12 @@ networkmanager
 networkmanager-dmenu
 noto-fonts-cjk
 noto-fonts-emoji
+ntfs-3g
 obs-studio
 okular
 opencode-beta
+pacman-contrib
+pacseek
 palapeli
 parley
 partitionmanager
@@ -267,6 +273,7 @@ skladnik
 slurp
 steam
 step
+streambooru-bin
 sudo
 svgpart
 swayosd

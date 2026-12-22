@@ -1,0 +1,13 @@
+#!/bin/bash
+S=$HOME/.config/cute/sudo-tui
+printf 'sudo TUI function: '
+if grep -q '^sudo()' "$HOME/.zshrc"; then echo ok
+elif [ -s "$S/zshrc-block.sh" ]; then
+  printf '\n' >> "$HOME/.zshrc"; cat "$S/zshrc-block.sh" >> "$HOME/.zshrc"; echo "RESTORED into ~/.zshrc (open a new shell)"
+else echo MISSING; fi
+for f in sudo-askpass sudo-askpass-tui; do
+  printf '%s: ' "$f"
+  if [ -x "$HOME/.local/bin/$f" ]; then echo ok
+  elif [ -s "$S/$f" ]; then cp "$S/$f" "$HOME/.local/bin/$f"; chmod +x "$HOME/.local/bin/$f"; echo RESTORED
+  else echo MISSING; fi
+done
